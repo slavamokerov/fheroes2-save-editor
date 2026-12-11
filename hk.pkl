@@ -58,7 +58,11 @@ hooks {
   }
   ["commit-msg"] {
     steps {
-      ["conventional-commit"] = Builtins.check_conventional_commit
+      // Default types plus "sync": the vendor-core sync commits use the
+      // "sync fh2core @<sha>" convention (homm2-screenshot AGENTS.md).
+      ["conventional-commit"] {
+        check = "hk util check-conventional-commit --allowed-types build,chore,ci,docs,feat,fix,perf,refactor,revert,style,test,sync {{ commit_msg_file }}"
+      }
     }
   }
 }
