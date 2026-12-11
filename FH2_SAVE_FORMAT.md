@@ -187,6 +187,9 @@ Note: the writer always stores all `maxNumOfPlayers = 6` records of races/unions
 `i32` — a bitmask of the game type. Determines the save extension:
 `.sav` = TYPE_STANDARD, `.savc` = TYPE_CAMPAIGN, `.savh` = TYPE_HOTSEAT, `.savm` = multiplayer.
 In the header it is usually: 1 (standard) or 2 (campaign), etc.
+`Game::TYPE_LOADFILE` (0x80) is **not stored** in the file — the engine sets it on
+`Settings::game_type` itself after loading (`Game::Load`, `SetGameType(GameType() | TYPE_LOADFILE)`),
+and `Settings::LoadedGameVersion()` checks that bit.
 
 ## 4. Compressed block and uncompressed stream
 
@@ -275,7 +278,7 @@ A hero record = HeroBase + the Heroes fields. The serialization order is exactly
 flowchart TB
     subgraph HB["HeroBase — stored before the name (§6.1)"]
         direction LR
-        A["attack · defense · knowledge · power<br/>(4 × i32)"] --> B["center (i16 × 2)<br/>modes · spell points · move points"] --> C["spell book<br/>(u32 count + spell ids)"] --> D["artifact bag<br/>(u32 count 0..14 + id/ext pairs)"]
+        A["attack · defense · knowledge · power<br/>(4 × i32)"] --> B["center (i16 × 2)<br/>modes · spell points · move points"] --> C["spell book<br/>(u32 count + spell ids)"] --> D["artifact bag<br/>(u32 count = 14 + id/ext pairs)"]
     end
     subgraph HR["Heroes fields — after HeroBase (§6.2)"]
         direction LR
@@ -297,7 +300,7 @@ flowchart TB
 | 7 | _spellPoints | u32 | 4 |
 | 8 | _movePoints | u32 | 4 |
 | 9 | _spellBook | vector<Spell>: u32 count + count × i32 spellId | variable (count 0..64) |
-| 10 | _bagArtifacts | vector<Artifact>: u32 count + count × (i32 id, i32 ext) | variable (**count 0..14**, not always 14!) |
+| 10 | _bagArtifacts | vector<Artifact>: u32 count + count × (i32 id, i32 ext) | variable; **the count is always 14** in engine saves — `BagArtifacts` is constructed as `std::vector<Artifact>(14, Artifact::UNKNOWN)`, `RemoveArtifact()` resets the slot to UNKNOWN (id 0, ext 0) and nothing shrinks the vector. A count < 14 still loads, but the engine never produces it |
 
 > Note: the position center is **two int16**, not two int32
 > (see `Maps::operator<<` in `src/fheroes2/maps/position.cpp`).
@@ -350,10 +353,11 @@ The algorithm is implemented in [src/savefile.cpp](src/savefile.cpp)
    armySize (u32 == 5), 5 slots (i32 id 0..72, u32 count ≤ 999999),
    spread (0/1), armyColor (0..63), _id (0..72), _portrait (0..72), _race (0..255).
 4. If everything matches — this is a hero record. Then HeroBase ([§6.1](#61-herobase)) is recovered by
-   **backward scanning** from the start of the name: bagArtifacts (count 0..14, size
-   4 + 8×count, strictly adjacent to the name; **iterate count from 14 DOWNWARD** — otherwise
-   at count=0 the ext of the last artifact (==0) is read and the bag is mistakenly
-   empty), spellBook (u32 count ≤ 64 + i32×count),
+   **backward scanning** from the start of the name: bagArtifacts (u32 count, **always 14** in
+   engine saves, then 14 × (i32 id, i32 ext) = 4 + 8×14 bytes, strictly adjacent to the name;
+   when scanning foreign saves, iterate the count from 14 DOWNWARD — otherwise at count=0 the
+   ext of the last artifact (==0) is read and the bag is mistakenly empty),
+   spellBook (u32 count ≤ 64 + i32×count),
    then the fixed movePoints, spellPoints, modes, center (i16×2), power,
    knowledge, defense, attack. Value validation (skills 0..99, center within the
    map, mana ≤ 9999) filters out false positives.
@@ -454,7 +458,7 @@ Not required for a hero army editor; for a full editor — see the castle.cpp so
 | 2 | _currentMapInfo | Maps::FileInfo (the full structure from [§3.2](#32-mapsfileinfo-serialization-order)!) |
 | 3 | _gameDifficulty | i32 |
 | 4 | game_type | i32 |
-| 5 | players | Players (system/players.cpp): u8 colors bitmask + u8 currentColor + one Player record per set bit of colors, in color order |
+| 5 | players | Players (system/players.cpp): u8 colors bitmask + u8 currentColor + one Player record per set bit of colors, **in `PlayerColorsVector` order: BLUE, GREEN, RED, YELLOW, ORANGE, PURPLE** (see `PlayerColorsVector` in `src/fheroes2/kingdom/color.cpp` — the records are NOT written in bit order) |
 
 A Player record (field order, Player::operator<<):
 
