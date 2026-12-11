@@ -24,7 +24,7 @@ jobs:
           - os: macos-15-intel
             qt: aqt
             aqt_spec: mac desktop 6.8.2 clang_64
-            aqt_suffix: Qt/6.8.2/clang_64
+            aqt_suffix: Qt/6.8.2/macos  # aqt's macOS arch folder is 'macos' for Qt >= 6.5
           - os: windows-latest
             qt: aqt
             aqt_spec: windows desktop 6.8.2 win64_msvc2022_64
@@ -115,8 +115,8 @@ jobs:
           # CI only needs the build tools; hk/typos/clang-format/tidy are for
           # local machines (hk has no macOS Intel build at all).
           install_args: "aqua:Kitware/CMake aqua:ninja-build/ninja"
-      - name: Install clang
-        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Install clang and Qt
+        run: sudo apt-get update && sudo apt-get install -y clang qt6-base-dev
       - name: Configure
         run: >
           cmake -S . -B build-fuzz -G Ninja -DFH2_FUZZ=ON
