@@ -129,4 +129,6 @@ jobs:
           # the default RSS limit; keep the quarantine small and the limit
           # generous.
           ASAN_OPTIONS: quarantine_size_mb=64
-        run: ./build-fuzz/fuzz_savefile -max_total_time=120 -rss_limit_mb=3072 tests/fixtures
+        run: >
+          cp -r tests/fixtures /tmp/fuzz-corpus &&
+          ./build-fuzz/fuzz_savefile -max_total_time=120 -rss_limit_mb=3072 /tmp/fuzz-corpus

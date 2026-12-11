@@ -3,6 +3,6 @@
 # CI runs, so a green local gate means a green CI build.
 set -euo pipefail
 
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Werror"
 cmake --build build -j 8
 ctest --test-dir build --output-on-failure

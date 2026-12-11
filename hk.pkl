@@ -9,6 +9,12 @@ local fast = new Mapping<String, Step> {
     fix = "clang-format -i {{files}}"
   }
   ["typos"] = Builtins.typos
+  // Fails on staged files with machine-layout paths or compiled artifacts
+  // (canonical script in agent-rules; keep the copies in sync).
+  ["public-content"] {
+    glob = List("**/*")
+    check = "bash scripts/check-public-content.sh {{files}}"
+  }
 }
 
 local all = (fast) {
