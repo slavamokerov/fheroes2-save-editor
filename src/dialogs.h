@@ -42,8 +42,8 @@ struct GameMessageElement {
 // --- Message (port of showStandardTextMessage + DialogElement) ---
 // Title and text wrap at width 260 (boxAreaWidthPx), lines are centered;
 // the window height is computed from the number of lines (Text::height).
-int showGameMessage( QWidget * parent, const Assets & assets, const QString & title, const QString & body, int buttons = MSG_OK,
-                     const GameMessageElement & element = {} );
+int showGameMessage( QWidget * parent, const Assets & assets, const QString & title, const QString & body,
+                     int buttons = MSG_OK, const GameMessageElement & element = {} );
 
 // Element in the top part of the count dialog (port of Dialog::SelectCount
 // with topUiElement, dialog_selectcount.cpp): skill/experience/monster picture.
@@ -61,8 +61,8 @@ struct SelectCountElement {
 
 // --- Count dialog (port of Dialog::SelectCount + ValueSelectionDialogElement) ---
 // Returns true if accepted; value — the selected value (0 on cancel).
-bool selectCountDialog( QWidget * parent, const Assets & assets, const QString & header, int min, int max, int & value, int step,
-                        const SelectCountElement & element = {} );
+bool selectCountDialog( QWidget * parent, const Assets & assets, const QString & header, int min, int max, int & value,
+                        int step, const SelectCountElement & element = {} );
 
 // --- Virtual numpad (port of openVirtualNumpad) ---
 bool openNumpad( QWidget * parent, const Assets & assets, int & value, int min, int max );
@@ -80,7 +80,8 @@ bool selectSecondarySkillDialog( QWidget * parent, const Assets & assets, int & 
                                  const std::vector<int> & excludeSkillIds = {} );
 
 // --- String input (port of Dialog::inputString) ---
-QString inputStringDialog( QWidget * parent, const Assets & assets, const QString & title, const QString & body, const QString & initial, int charLimit );
+QString inputStringDialog( QWidget * parent, const Assets & assets, const QString & title, const QString & body,
+                           const QString & initial, int charLimit );
 
 // --- Troop window (port of Dialog::ArmyInfo, BUTTONS|DISMISS mode) ---
 // Animated monster, stats, DISMISS/EXIT buttons. On «Dismiss» — a confirmation

@@ -12,42 +12,31 @@ namespace {
 
 // yellowTextTable — port from fheroes2 src/engine/pal.cpp (color index replacement).
 const uint8_t yellowTextTable[256] = {
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 114, 115, 115, 116, 117, 117,
-    118, 119, 119, 120, 121, 121, 122, 123, 123, 124, 125, 125, 126, 127, 127, 128,
-    129, 129, 130, 130, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   114, 115, 115, 116, 117, 117, 118, 119, 119, 120, 121, 121,
+    122, 123, 123, 124, 125, 125, 126, 127, 127, 128, 129, 129, 130, 130, 130, 0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
 };
 
 // grayTextTable — port from fheroes2 src/engine/pal.cpp (color index replacement).
 const uint8_t grayTextTable[256] = {
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 16, 17, 18, 19, 20,
-    21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36,
-    36, 36, 36, 36, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+    34, 35, 36, 36, 36, 36, 36, 36, 0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0, 0, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
 };
 
 // --- glyph operations (analogs of fheroes2 Sprite operations) ---
@@ -156,8 +145,9 @@ void gShadow( Glyph & g, int shadowY, bool connectCorners )
             const bool direct = sx >= 0 && sx < w && sy >= 0 && sy < h && g.img.pixelColor( sx, sy ).alpha() != 0;
             // Corners like in fheroes2 updateShadow (cornerOffsetX = −1, cornerOffsetY = +width):
             // both neighbors of the source — to the left (x, sy) and below (sx, sy+1) — are opaque.
-            const bool corner = connectCorners && x < w && sy >= 0 && sy < h && g.img.pixelColor( x, sy ).alpha() != 0
-                                && sx < w && sy + 1 < h && sy + 1 >= 0 && g.img.pixelColor( sx, sy + 1 ).alpha() != 0;
+            const bool corner = connectCorners && x < w && sy >= 0 && sy < h &&
+                                g.img.pixelColor( x, sy ).alpha() != 0 && sx < w && sy + 1 < h && sy + 1 >= 0 &&
+                                g.img.pixelColor( sx, sy + 1 ).alpha() != 0;
             if ( direct || corner ) {
                 g.img.setPixelColor( x, y, shadow );
                 if ( !g.idx.isNull() )
@@ -196,22 +186,16 @@ QImage tinted( const QImage & img, const QImage & idx, const Assets & assets, Ga
         return img;
     const uint8_t * table = nullptr;
     switch ( color ) {
-    case GameFont::Color::YELLOW:
-        table = yellowTextTable;
-        break;
-    case GameFont::Color::GRAY:
-        table = grayTextTable;
-        break;
-    default:
-        return img;
+    case GameFont::Color::YELLOW: table = yellowTextTable; break;
+    case GameFont::Color::GRAY: table = grayTextTable; break;
+    default: return img;
     }
     return tintedTable( img, idx, assets, table );
 }
 
 } // namespace
 
-GameFont::GameFont( const Assets * assets )
-    : _assets( assets )
+GameFont::GameFont( const Assets * assets ) : _assets( assets )
 {
     if ( !assets || !assets->valid() )
         return;
@@ -1940,10 +1924,8 @@ int GameFont::textWidth( const QString & text, Size size ) const
 int GameFont::lineHeight( Size size ) const
 {
     switch ( size ) {
-    case Size::SMALL:
-        return 11;
-    default:
-        return 17;
+    case Size::SMALL: return 11;
+    default: return 17;
     }
 }
 
@@ -1997,8 +1979,7 @@ QStringList GameFont::wrapLines( const QString & text, Size size, int maxWidth )
             if ( !line.isEmpty() && textWidth( candidate, size ) > maxWidth ) {
                 lines.push_back( line );
                 line = word;
-            }
-            else {
+            } else {
                 line = candidate;
             }
         }
@@ -2014,7 +1995,8 @@ int GameFont::textRows( const QString & text, Size size, int maxWidth ) const
     return static_cast<int>( wrapLines( text, size, maxWidth ).size() );
 }
 
-int GameFont::drawTextWrapped( QPainter & p, int x, int y, int maxWidth, const QString & text, Size size, Color color ) const
+int GameFont::drawTextWrapped( QPainter & p, int x, int y, int maxWidth, const QString & text, Size size,
+                               Color color ) const
 {
     if ( !_valid || text.isEmpty() )
         return 0;

@@ -27,10 +27,9 @@ struct HeroRecord;
 // Hero screen, a 1:1 port of the Hero Screen window from fheroes2
 // (src/fheroes2/heroes/heroes_dialog.cpp, map editor mode).
 // 640×480, natural scale. Drawing and hit tests are done manually.
-class HeroPanel : public QWidget
-{
+class HeroPanel : public QWidget {
     Q_OBJECT
-public:
+  public:
     explicit HeroPanel( const Assets * assets, QWidget * parent = nullptr );
     ~HeroPanel() override;
 
@@ -45,12 +44,12 @@ public:
 
     QSize screenSize() const;
 
-Q_SIGNALS:
+  Q_SIGNALS:
     void changed();
     void prevClicked();
     void nextClicked();
 
-protected:
+  protected:
     void paintEvent( QPaintEvent * event ) override;
     void mousePressEvent( QMouseEvent * event ) override;
     void mouseReleaseEvent( QMouseEvent * event ) override;
@@ -59,7 +58,7 @@ protected:
     void leaveEvent( QEvent * event ) override;
     void contextMenuEvent( QContextMenuEvent * event ) override;
 
-private:
+  private:
     enum HitArea {
         HIT_NONE = 0,
         HIT_TITLE,

@@ -15,9 +15,7 @@ constexpr int MIN_SUPPORTED_VERSION = 10032;
 constexpr int MAX_SUPPORTED_VERSION = 10034;
 
 struct SaveError : std::runtime_error {
-    explicit SaveError( const std::string & msg )
-        : std::runtime_error( msg )
-    {}
+    explicit SaveError( const std::string & msg ) : std::runtime_error( msg ) {}
 };
 
 struct MapInfo {
@@ -131,13 +129,12 @@ struct PlayerInfo {
     int personality = 0;
     int handicap = 0;
 
-    bool isHuman() const { return ( control & CONTROL_HUMAN ) != 0; }
-    bool isAI() const { return ( control & CONTROL_AI ) != 0; }
+    bool isHuman() const { return ( static_cast<uint32_t>( control ) & static_cast<uint32_t>( CONTROL_HUMAN ) ) != 0; }
+    bool isAI() const { return ( static_cast<uint32_t>( control ) & static_cast<uint32_t>( CONTROL_AI ) ) != 0; }
 };
 
-class SaveFile
-{
-public:
+class SaveFile {
+  public:
     static SaveFile load( const std::string & path );
     // Loads a save from memory (bytes of the original .sav file). name is
     // kept for diagnostics only. Used by the web (WASM) build.
@@ -227,13 +224,14 @@ public:
     bool isDirty() const { return _dirty; }
     void markClean() { _dirty = false; }
 
-private:
+  private:
     // Replaces the range [start, start+oldLen) with new bytes in the decompressed
     // stream, recalculating all hero offsets after the replaced region.
     // skipOwned: fields of the region "owner" that point INSIDE the region
     // itself and therefore must not be shifted (1 = artifactsOffset,
     // 2 = spellBookOffset).
-    void resizeRegion( size_t start, size_t oldLen, const std::vector<uint8_t> & newData, HeroRecord * owner, unsigned skipOwned = 0 );
+    void resizeRegion( size_t start, size_t oldLen, const std::vector<uint8_t> & newData, HeroRecord * owner,
+                       unsigned skipOwned = 0 );
     // Shifts all offsets of a single hero by delta (if they lie after from).
     static void shiftHeroOffsets( HeroRecord & hero, size_t from, ptrdiff_t delta, unsigned skipMask = 0 );
     // Shifts the cached World section offsets (kingdom resources, date) by delta.

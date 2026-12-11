@@ -14,9 +14,7 @@ namespace fh2 {
 inline constexpr int FH2CORE_VERSION = 3;
 
 struct WorldParseError : std::runtime_error {
-    explicit WorldParseError( const std::string & msg )
-        : std::runtime_error( msg )
-    {}
+    explicit WorldParseError( const std::string & msg ) : std::runtime_error( msg ) {}
 };
 
 // One object part of a tile (Maps::ObjectPart).

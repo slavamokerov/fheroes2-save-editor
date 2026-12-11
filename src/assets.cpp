@@ -114,7 +114,7 @@ IcnSprite Assets::loadIcn( const std::string & name, int index ) const
         // Some files in HEROES2X.AGG carry more frames than their HEROES2.AGG
         // counterparts (MINIPORT.ICN: 60 vs 71, PORTMEDI.ICN: 61 vs 72 — the
         // PoL hero portraits). Take the X version when the AGG copy is too short.
-        const size_t frameCount = static_cast<uint16_t>( body[0] ) | ( static_cast<uint16_t>( body[1] ) << 8 );
+        const size_t frameCount = static_cast<uint32_t>( body[0] ) | ( static_cast<uint32_t>( body[1] ) << 8 );
         if ( static_cast<size_t>( index ) >= frameCount )
             body.clear();
     }
@@ -142,15 +142,17 @@ int Assets::icnFrameCount( const std::string & name ) const
         // Prefer the HEROES2X.AGG copy when it carries more frames (PoL files).
         const std::vector<uint8_t> xbody = _aggX->read( name );
         if ( xbody.size() >= 2 ) {
-            const int aggCount = static_cast<uint16_t>( body[0] ) | ( static_cast<uint16_t>( body[1] ) << 8 );
-            const int xCount = static_cast<uint16_t>( xbody[0] ) | ( static_cast<uint16_t>( xbody[1] ) << 8 );
+            const int aggCount =
+                static_cast<int>( static_cast<uint32_t>( body[0] ) | ( static_cast<uint32_t>( body[1] ) << 8 ) );
+            const int xCount =
+                static_cast<int>( static_cast<uint32_t>( xbody[0] ) | ( static_cast<uint32_t>( xbody[1] ) << 8 ) );
             if ( xCount > aggCount )
                 body = xbody;
         }
     }
     if ( body.size() < 2 )
         return 0;
-    return static_cast<int>( static_cast<uint16_t>( body[0] ) | ( static_cast<uint16_t>( body[1] ) << 8 ) );
+    return static_cast<int>( static_cast<uint32_t>( body[0] ) | ( static_cast<uint32_t>( body[1] ) << 8 ) );
 }
 
 const IcnSprite & Assets::tilSprite( const std::string & name, int index ) const

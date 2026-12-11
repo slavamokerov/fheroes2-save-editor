@@ -11,10 +11,10 @@
 
 #include "assets.h"
 #include "constants.h"
-#include "gameui.h"
-#include "gettextmo.h"
 #include "dialogs.h"
 #include "gamedata.h"
+#include "gameui.h"
+#include "gettextmo.h"
 #include "savefile.h"
 #include "textutil.h"
 #include "translations.h"
@@ -60,9 +60,7 @@ QRect exitPatchDest() { return QRect( 589, 306, 51, 145 ); }
 
 } // namespace
 
-HeroPanel::HeroPanel( const Assets * assets, QWidget * parent )
-    : QWidget( parent )
-    , _assets( assets )
+HeroPanel::HeroPanel( const Assets * assets, QWidget * parent ) : QWidget( parent ), _assets( assets )
 {
     setFixedSize( screenSize() );
     setMouseTracking( true );
@@ -179,7 +177,6 @@ void HeroPanel::refreshAssets()
 
     for ( int i = 0; i < 6; ++i )
         _crest[i] = _assets->icnPixmap( ICN_CREST, i, SCREEN_SCALE );
-
 }
 
 void HeroPanel::setHero( SaveFile * saveFile, HeroRecord * hero )
@@ -226,7 +223,8 @@ QRect HeroPanel::secSkillRect( int i ) const { return QRect( 3 + i * 80, 233, 75
 // (like setInBetweenItemsOffset({15,15}) in the game's ArtifactsBar).
 QRect HeroPanel::artifactRect( int i ) const
 {
-    return QRect( 51 + ( i % 7 ) * ARTIFACT_CELL_STEP, 308 + ( i / 7 ) * ARTIFACT_CELL_STEP, ARTIFACT_CELL_W, ARTIFACT_CELL_H );
+    return QRect( 51 + ( i % 7 ) * ARTIFACT_CELL_STEP, 308 + ( i / 7 ) * ARTIFACT_CELL_STEP, ARTIFACT_CELL_W,
+                  ARTIFACT_CELL_H );
 }
 
 QRect HeroPanel::prevRect() const { return QRect( 0, 460, 22, 20 ); }
@@ -300,7 +298,8 @@ HeroPanel::Hit HeroPanel::hitTest( int x, int y ) const
 void HeroPanel::mousePressEvent( QMouseEvent * event )
 {
     const QPoint local = event->position().toPoint() - contentOffset();
-    const Hit hit = hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
+    const Hit hit =
+        hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
 
     if ( event->button() == Qt::LeftButton ) {
         _pressed = hit;
@@ -309,8 +308,7 @@ void HeroPanel::mousePressEvent( QMouseEvent * event )
             stopHold();
             Q_EMIT prevClicked();
             startHold( [this]() { Q_EMIT prevClicked(); } );
-        }
-        else if ( hit.area == HIT_NEXT && _navEnabled ) {
+        } else if ( hit.area == HIT_NEXT && _navEnabled ) {
             stopHold();
             Q_EMIT nextClicked();
             startHold( [this]() { Q_EMIT nextClicked(); } );
@@ -324,12 +322,8 @@ void HeroPanel::mousePressEvent( QMouseEvent * event )
             // As in the map editor: right click resets all skills to default values.
             resetPrimarySkillsToDefaults();
             break;
-        case HIT_EXP:
-            resetExperience();
-            break;
-        case HIT_MANA:
-            resetSpellPoints();
-            break;
+        case HIT_EXP: resetExperience(); break;
+        case HIT_MANA: resetSpellPoints(); break;
         case HIT_ARMY:
             // Like "reset unit" in the editor: right click resets the troop.
             if ( _hero && _saveFile ) {
@@ -346,15 +340,12 @@ void HeroPanel::mousePressEvent( QMouseEvent * event )
                     _saveFile->removeSecondarySkill( *_hero, hit.index );
                     Q_EMIT changed();
                     update();
-                }
-                catch ( const SaveError & e ) {
+                } catch ( const SaveError & e ) {
                     setStatus( QString::fromStdString( e.what() ) );
                 }
             }
             break;
-        case HIT_ARTIFACT:
-            clearArtifact( hit.index );
-            break;
+        case HIT_ARTIFACT: clearArtifact( hit.index ); break;
         case HIT_TITLE: {
             if ( !_hero || !_saveFile )
                 break;
@@ -366,8 +357,7 @@ void HeroPanel::mousePressEvent( QMouseEvent * event )
                 _saveFile->setName( *_hero, def );
                 Q_EMIT changed();
                 update();
-            }
-            else {
+            } else {
                 setStatus( editorText( "Default name length mismatch — reset unavailable" ) );
             }
             break;
@@ -382,8 +372,7 @@ void HeroPanel::mousePressEvent( QMouseEvent * event )
         case HIT_CREST:
             // The hero's race is not editable.
             break;
-        default:
-            break;
+        default: break;
         }
     }
 }
@@ -394,7 +383,8 @@ void HeroPanel::mouseReleaseEvent( QMouseEvent * event )
         return;
 
     const QPoint local = event->position().toPoint() - contentOffset();
-    const Hit releaseHit = hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
+    const Hit releaseHit =
+        hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
     const Hit pressedHit = _pressed;
     stopHold();
     _pressed = {};
@@ -402,24 +392,14 @@ void HeroPanel::mouseReleaseEvent( QMouseEvent * event )
 
     if ( releaseHit.area == pressedHit.area && releaseHit.index == pressedHit.index && pressedHit.area != HIT_NONE ) {
         switch ( pressedHit.area ) {
-        case HIT_TITLE:
-            editTitle();
-            break;
-        case HIT_PORTRAIT:
-            pickPortrait();
-            break;
+        case HIT_TITLE: editTitle(); break;
+        case HIT_PORTRAIT: pickPortrait(); break;
         case HIT_CREST:
             // The hero's race is not editable.
             break;
-        case HIT_PRIMARY:
-            editPrimarySkill( pressedHit.index );
-            break;
-        case HIT_EXP:
-            editExperience();
-            break;
-        case HIT_MANA:
-            editSpellPoints();
-            break;
+        case HIT_PRIMARY: editPrimarySkill( pressedHit.index ); break;
+        case HIT_EXP: editExperience(); break;
+        case HIT_MANA: editSpellPoints(); break;
         case HIT_ARMY:
             // As in the editor: click on an empty slot picks a monster and
             // count; on an occupied one selects it (a click on another slot
@@ -427,14 +407,9 @@ void HeroPanel::mouseReleaseEvent( QMouseEvent * event )
             if ( _hero && _saveFile )
                 clickArmySlot( pressedHit.index );
             break;
-        case HIT_SECSKILL:
-            editSecondarySkill( pressedHit.index );
-            break;
-        case HIT_ARTIFACT:
-            clickArtifactSlot( pressedHit.index );
-            break;
-        default:
-            break;
+        case HIT_SECSKILL: editSecondarySkill( pressedHit.index ); break;
+        case HIT_ARTIFACT: clickArtifactSlot( pressedHit.index ); break;
+        default: break;
         }
     }
 }
@@ -442,46 +417,29 @@ void HeroPanel::mouseReleaseEvent( QMouseEvent * event )
 void HeroPanel::mouseMoveEvent( QMouseEvent * event )
 {
     const QPoint local = event->position().toPoint() - contentOffset();
-    const Hit hit = hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
+    const Hit hit =
+        hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
     if ( hit.area != _hovered.area || hit.index != _hovered.index ) {
         _hovered = hit;
         update();
     }
     switch ( hit.area ) {
-    case HIT_PREV:
-        setStatus( _navEnabled ? gameText( "Show previous hero" )
-                               : gameText( "Hero Screen" ) );
-        break;
-    case HIT_NEXT:
-        setStatus( _navEnabled ? gameText( "Show next hero" )
-                               : gameText( "Hero Screen" ) );
-        break;
-    case HIT_TITLE:
-        setStatus( gameText( "Click to change hero's name. Right-click to reset to default." ) );
-        break;
-    case HIT_PORTRAIT:
-        setStatus( gameText( "Set hero's portrait. Right-click to reset to default." ) );
-        break;
+    case HIT_PREV: setStatus( _navEnabled ? gameText( "Show previous hero" ) : gameText( "Hero Screen" ) ); break;
+    case HIT_NEXT: setStatus( _navEnabled ? gameText( "Show next hero" ) : gameText( "Hero Screen" ) ); break;
+    case HIT_TITLE: setStatus( gameText( "Click to change hero's name. Right-click to reset to default." ) ); break;
+    case HIT_PORTRAIT: setStatus( gameText( "Set hero's portrait. Right-click to reset to default." ) ); break;
     case HIT_CREST:
         // The hero's race is not editable.
         setStatus( gameText( "Hero Screen" ) );
         break;
     case HIT_PRIMARY:
-        setStatus( replaceName( gameText( "Set %{skill} base value. Right-click to reset all skills to default." ), "%{skill}",
-                             QString::fromStdString( primarySkillName( hit.index ) ) ) );
+        setStatus( replaceName( gameText( "Set %{skill} base value. Right-click to reset all skills to default." ),
+                                "%{skill}", QString::fromStdString( primarySkillName( hit.index ) ) ) );
         break;
-    case HIT_EXP:
-        setStatus( gameText( "Change Experience value. Right-click to reset to default value." ) );
-        break;
-    case HIT_MANA:
-        setStatus( gameText( "Change Spell Points value. Right-click to reset to default value." ) );
-        break;
-    case HIT_MORALE:
-        setStatus( moraleLuckText( false ) );
-        break;
-    case HIT_LUCK:
-        setStatus( moraleLuckText( true ) );
-        break;
+    case HIT_EXP: setStatus( gameText( "Change Experience value. Right-click to reset to default value." ) ); break;
+    case HIT_MANA: setStatus( gameText( "Change Spell Points value. Right-click to reset to default value." ) ); break;
+    case HIT_MORALE: setStatus( moraleLuckText( false ) ); break;
+    case HIT_LUCK: setStatus( moraleLuckText( true ) ); break;
     case HIT_ARMY: {
         if ( !_hero ) {
             setStatus( gameText( "Hero Screen" ) );
@@ -493,24 +451,23 @@ void HeroPanel::mouseMoveEvent( QMouseEvent * event )
             // Port of ArmyBar::ActionBarCursor (army_bar.cpp:322).
             const int selId = _hero->slots[_armySelected].monsterId;
             if ( idx == _armySelected && mid != 0 ) {
-                setStatus( replaceName( gameText( "View %{name}" ), "%{name}", QString::fromStdString( monsterName( mid ) ) ) );
-            }
-            else if ( mid == 0 ) {
-                setStatus( replaceName( gameText( "Move the %{name} " ), "%{name}", QString::fromStdString( monsterName( selId ) ) ) );
-            }
-            else if ( mid == selId ) {
-                setStatus( replaceName( gameText( "Combine %{name} armies" ), "%{name}", QString::fromStdString( monsterName( mid ) ) ) );
-            }
-            else {
+                setStatus( replaceName( gameText( "View %{name}" ), "%{name}",
+                                        QString::fromStdString( monsterName( mid ) ) ) );
+            } else if ( mid == 0 ) {
+                setStatus( replaceName( gameText( "Move the %{name} " ), "%{name}",
+                                        QString::fromStdString( monsterName( selId ) ) ) );
+            } else if ( mid == selId ) {
+                setStatus( replaceName( gameText( "Combine %{name} armies" ), "%{name}",
+                                        QString::fromStdString( monsterName( mid ) ) ) );
+            } else {
                 setStatus( replaceName( replaceName( gameText( "Exchange %{name2} with %{name}" ), "%{name}",
-                                                 QString::fromStdString( monsterName( mid ) ) ),
-                                    "%{name2}", QString::fromStdString( monsterName( selId ) ) ) );
+                                                     QString::fromStdString( monsterName( mid ) ) ),
+                                        "%{name2}", QString::fromStdString( monsterName( selId ) ) ) );
             }
-        }
-        else if ( mid != 0 ) {
-            setStatus( replaceName( gameText( "Select %{name}" ), "%{name}", QString::fromStdString( monsterName( mid ) ) ) );
-        }
-        else {
+        } else if ( mid != 0 ) {
+            setStatus(
+                replaceName( gameText( "Select %{name}" ), "%{name}", QString::fromStdString( monsterName( mid ) ) ) );
+        } else {
             setStatus( gameText( "Set hero's Army. Right-click to reset unit." ) );
         }
         break;
@@ -518,12 +475,10 @@ void HeroPanel::mouseMoveEvent( QMouseEvent * event )
     case HIT_SECSKILL:
         if ( _hero && hit.index < static_cast<int>( _hero->skills.size() ) && _hero->skills[hit.index].first > 0 ) {
             setStatus( replaceName( gameText( "View %{skill} Info" ), "%{skill}",
-                             QString::fromStdString( skillName( _hero->skills[hit.index].first ) ) ) );
-        }
-        else if ( _hero && hit.index == static_cast<int>( _hero->skills.size() ) ) {
+                                    QString::fromStdString( skillName( _hero->skills[hit.index].first ) ) ) );
+        } else if ( _hero && hit.index == static_cast<int>( _hero->skills.size() ) ) {
             setStatus( editorText( "Set hero's Secondary Skills. Right-click to remove skill." ) );
-        }
-        else {
+        } else {
             setStatus( editorText( "Fill the previous skill slots first" ) );
         }
         break;
@@ -538,38 +493,32 @@ void HeroPanel::mouseMoveEvent( QMouseEvent * event )
             // Port of ArtifactsBar::ActionBarCursor (resource/artifact.cpp:1330).
             const int selId = _hero->artifacts[_artifactSelected].id;
             if ( idx == _artifactSelected && id != 0 ) {
-                setStatus( replaceName( gameText( "View %{name} Info" ), "%{name}", QString::fromStdString( artifactName( id ) ) ) );
-            }
-            else if ( id == ARTIFACT_MAGIC_BOOK ) {
+                setStatus( replaceName( gameText( "View %{name} Info" ), "%{name}",
+                                        QString::fromStdString( artifactName( id ) ) ) );
+            } else if ( id == ARTIFACT_MAGIC_BOOK ) {
                 setStatus( gameText( "Cannot move the Spellbook" ) );
-            }
-            else if ( id == 0 ) {
-                setStatus( replaceName( gameText( "Move %{name}" ), "%{name}", QString::fromStdString( artifactName( selId ) ) ) );
-            }
-            else {
+            } else if ( id == 0 ) {
+                setStatus( replaceName( gameText( "Move %{name}" ), "%{name}",
+                                        QString::fromStdString( artifactName( selId ) ) ) );
+            } else {
                 setStatus( replaceName( replaceName( gameText( "Exchange %{name2} with %{name}" ), "%{name}",
-                                                 QString::fromStdString( artifactName( id ) ) ),
-                                    "%{name2}", QString::fromStdString( artifactName( selId ) ) ) );
+                                                     QString::fromStdString( artifactName( id ) ) ),
+                                        "%{name2}", QString::fromStdString( artifactName( selId ) ) ) );
             }
-        }
-        else if ( id == ARTIFACT_MAGIC_BOOK ) {
+        } else if ( id == ARTIFACT_MAGIC_BOOK ) {
             setStatus( gameText( "View Spells" ) );
-        }
-        else if ( id != 0 ) {
-            setStatus( replaceName( gameText( "Select %{name}" ), "%{name}", QString::fromStdString( artifactName( id ) ) ) );
-        }
-        else if ( idx <= _hero->artifactCount ) {
+        } else if ( id != 0 ) {
+            setStatus(
+                replaceName( gameText( "Select %{name}" ), "%{name}", QString::fromStdString( artifactName( id ) ) ) );
+        } else if ( idx <= _hero->artifactCount ) {
             // An empty cell inside the bag (a hole) or the slot right after it.
             setStatus( gameText( "Set hero's Artifacts. Right-click to reset Artifact." ) );
-        }
-        else {
+        } else {
             setStatus( editorText( "Fill the previous artifact slots first" ) );
         }
         break;
     }
-    default:
-        setStatus( gameText( "Hero Screen" ) );
-        break;
+    default: setStatus( gameText( "Hero Screen" ) ); break;
     }
 }
 
@@ -583,7 +532,8 @@ void HeroPanel::mouseDoubleClickEvent( QMouseEvent * event )
         return;
     }
     const QPoint local = event->position().toPoint() - contentOffset();
-    const Hit hit = hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
+    const Hit hit =
+        hitTest( static_cast<int>( local.x() / SCREEN_SCALE ), static_cast<int>( local.y() / SCREEN_SCALE ) );
     stopHold();
     _pressed = {};
     switch ( hit.area ) {
@@ -595,8 +545,7 @@ void HeroPanel::mouseDoubleClickEvent( QMouseEvent * event )
         if ( _hero )
             showArtifactInfo( hit.index );
         break;
-    default:
-        break;
+    default: break;
     }
     update();
 }
@@ -643,7 +592,8 @@ void HeroPanel::editPrimarySkill( int index )
     // power/knowledge start at 1, attack/defense at 0.
     const int current = _hero->primary.value( index );
     const int min = ( index == 2 || index == 3 ) ? 1 : 0;
-    const QString title = replaceName( gameText( "Set %{skill} Skill:" ), "%{skill}", QString::fromStdString( primarySkillName( index ) ) );
+    const QString title = replaceName( gameText( "Set %{skill} Skill:" ), "%{skill}",
+                                       QString::fromStdString( primarySkillName( index ) ) );
     int value = current;
     SelectCountElement element;
     element.kind = SelectCountElement::PRIMARY_SKILL;
@@ -677,8 +627,8 @@ void HeroPanel::editExperience()
     // Experience icon above the selector (ExperienceDialogElement{0} in the engine).
     SelectCountElement element;
     element.kind = SelectCountElement::EXPERIENCE;
-    if ( !selectCountDialog( this, *_assets, gameText( "Set Experience value:" ), 0, 2990600, value, 1, element )
-         || value == static_cast<int>( _hero->experience ) )
+    if ( !selectCountDialog( this, *_assets, gameText( "Set Experience value:" ), 0, 2990600, value, 1, element ) ||
+         value == static_cast<int>( _hero->experience ) )
         return;
     _saveFile->setExperience( *_hero, static_cast<uint32_t>( value ) );
     Q_EMIT changed();
@@ -705,8 +655,8 @@ void HeroPanel::editSpellPoints()
         return;
     }
     int value = _hero->spellPoints;
-    if ( !selectCountDialog( this, *_assets, gameText( "Set Spell Points value:" ), 0, 9999, value, 1 )
-         || value == _hero->spellPoints )
+    if ( !selectCountDialog( this, *_assets, gameText( "Set Spell Points value:" ), 0, 9999, value, 1 ) ||
+         value == _hero->spellPoints )
         return;
     _saveFile->setSpellPoints( *_hero, value );
     Q_EMIT changed();
@@ -761,15 +711,16 @@ void HeroPanel::editTitle()
 {
     if ( !_hero || !_saveFile || !_assets )
         return;
-    const QString name = inputStringDialog( this, *_assets, gameText( "Enter hero's name:" ), QString(),
-                                             heroDisplayName( *_hero ), 64 );
+    const QString name =
+        inputStringDialog( this, *_assets, gameText( "Enter hero's name:" ), QString(), heroDisplayName( *_hero ), 64 );
     if ( name.isEmpty() )
         return;
     const std::string encoded = encodeCp1251( name );
     if ( encoded.size() != _hero->name.size() ) {
-        showGameMessage( this, *_assets, editorText( "Hero name" ),
-                         editorText( "The name must be the same length (%1 character(s)) to avoid shifting the save data." )
-                             .arg( _hero->name.size() ) );
+        showGameMessage(
+            this, *_assets, editorText( "Hero name" ),
+            editorText( "The name must be the same length (%1 character(s)) to avoid shifting the save data." )
+                .arg( _hero->name.size() ) );
         return;
     }
     if ( encoded == _hero->name )
@@ -823,7 +774,8 @@ void HeroPanel::pickMonsterForSlot( int slot )
     if ( mid <= 0 )
         return;
 
-    const QString title = replaceName( gameText( "Set %{monster} Count:" ), "%{monster}", QString::fromStdString( monsterName( mid ) ) );
+    const QString title =
+        replaceName( gameText( "Set %{monster} Count:" ), "%{monster}", QString::fromStdString( monsterName( mid ) ) );
     int count = 1;
     // Monster plate above the selector (MonsterDialogElement in the engine).
     SelectCountElement element;
@@ -848,8 +800,7 @@ void HeroPanel::clickArmySlot( int slot )
     if ( selected < 0 ) {
         if ( cur.monsterId == 0 ) {
             pickMonsterForSlot( slot );
-        }
-        else {
+        } else {
             // Select the troop (a click on another slot then swaps/moves).
             _armySelected = slot;
             update();
@@ -873,13 +824,11 @@ void HeroPanel::clickArmySlot( int slot )
         // Move the troop into the empty slot.
         _saveFile->setSlot( *_hero, slot, sel.monsterId, sel.count );
         _saveFile->setSlot( *_hero, selected, 0, 0 );
-    }
-    else if ( cur.monsterId == sel.monsterId ) {
+    } else if ( cur.monsterId == sel.monsterId ) {
         // Combine identical troops.
         _saveFile->setSlot( *_hero, slot, sel.monsterId, std::min<uint32_t>( 999999, sel.count + cur.count ) );
         _saveFile->setSlot( *_hero, selected, 0, 0 );
-    }
-    else {
+    } else {
         // Swap the troops.
         _saveFile->setSlot( *_hero, selected, cur.monsterId, cur.count );
         _saveFile->setSlot( *_hero, slot, sel.monsterId, sel.count );
@@ -940,8 +889,7 @@ void HeroPanel::editSecondarySkill( int slot )
         return;
     try {
         _saveFile->setSecondarySkill( *_hero, slot, skillId, level );
-    }
-    catch ( const SaveError & e ) {
+    } catch ( const SaveError & e ) {
         setStatus( QString::fromStdString( e.what() ) );
         return;
     }
@@ -993,8 +941,7 @@ void HeroPanel::pickArtifact( int slot )
         // An empty cell inside the bag replaces a hole; a slot after the bag —
         // appends to the end.
         _saveFile->setArtifact( *_hero, slot, id );
-    }
-    catch ( const SaveError & e ) {
+    } catch ( const SaveError & e ) {
         setStatus( QString::fromStdString( e.what() ) );
         return;
     }
@@ -1046,12 +993,10 @@ void HeroPanel::clickArtifactSlot( int slot )
                 // Move into the empty slot: the artifact goes to the chosen
                 // cell, the old place becomes empty.
                 _saveFile->moveArtifact( *_hero, selected, slot );
-            }
-            else {
+            } else {
                 _saveFile->swapArtifacts( *_hero, selected, slot );
             }
-        }
-        catch ( const SaveError & e ) {
+        } catch ( const SaveError & e ) {
             _artifactSelected = -1;
             setStatus( QString::fromStdString( e.what() ) );
             update();
@@ -1108,8 +1053,7 @@ void HeroPanel::clearArtifact( int slot )
     _artifactSelected = -1;
     try {
         _saveFile->setArtifact( *_hero, slot, 0 );
-    }
-    catch ( const SaveError & e ) {
+    } catch ( const SaveError & e ) {
         setStatus( QString::fromStdString( e.what() ) );
         return;
     }
@@ -1130,8 +1074,7 @@ void HeroPanel::editSpellBook()
         return;
     try {
         _saveFile->setSpells( *_hero, spells );
-    }
-    catch ( const SaveError & e ) {
+    } catch ( const SaveError & e ) {
         setStatus( QString::fromStdString( e.what() ) );
         return;
     }
@@ -1147,16 +1090,19 @@ QString HeroPanel::moraleLuckText( bool luck ) const
     // As in the game: short "%level Morale" / "%level Luck" (MoraleString/LuckString).
     // Levels are fheroes2 context keys (morale|X / luck|X in .po).
     const int value = moraleLuckValue( luck );
-    const QString level = luck
-                              ? ( value > 0 ? gameText( "luck|Good" )
-                                            : ( value < 0 ? gameText( "luck|Bad" ) : gameText( "luck|Normal" ) ) )
-                              : ( value > 1 ? gameText( "morale|Great" )
-                                            : ( value == 1 ? gameText( "morale|Good" )
-                                                           : ( value == 0 ? gameText( "morale|Normal" )
-                                                                          : ( value == -1 ? gameText( "morale|Poor" )
-                                                                                          : ( value == -2 ? gameText( "morale|Awful" )
-                                                                                                          : gameText( "morale|Treason" ) ) ) ) ) );
-    return luck ? gameText( "%{luck} Luck" ).replace( "%{luck}", level ) : gameText( "%{morale} Morale" ).replace( "%{morale}", level );
+    const QString level =
+        luck ? ( value > 0 ? gameText( "luck|Good" )
+                           : ( value < 0 ? gameText( "luck|Bad" ) : gameText( "luck|Normal" ) ) )
+             : ( value > 1
+                     ? gameText( "morale|Great" )
+                     : ( value == 1
+                             ? gameText( "morale|Good" )
+                             : ( value == 0 ? gameText( "morale|Normal" )
+                                            : ( value == -1 ? gameText( "morale|Poor" )
+                                                            : ( value == -2 ? gameText( "morale|Awful" )
+                                                                            : gameText( "morale|Treason" ) ) ) ) ) );
+    return luck ? gameText( "%{luck} Luck" ).replace( "%{luck}", level )
+                : gameText( "%{morale} Morale" ).replace( "%{morale}", level );
 }
 
 int HeroPanel::moraleLuckValue( bool luck ) const
@@ -1187,18 +1133,18 @@ int HeroPanel::moraleLuckValue( bool luck ) const
 
     int value = 0;
     int factions = 0;
-    int factionMask = 0;
+    uint32_t factionMask = 0;
     int troops = 0;
     for ( int i = 0; i < 5; ++i ) {
         const int f = factionOf( _hero->slots[i].monsterId );
         if ( _hero->slots[i].monsterId != 0 ) {
             ++troops;
             if ( f != 0 )
-                factionMask |= 1 << f;
+                factionMask |= 1u << static_cast<uint32_t>( f );
         }
     }
-    for ( int f = 1; f <= 6; ++f ) {
-        if ( factionMask & ( 1 << f ) )
+    for ( uint32_t f = 1; f <= 6; ++f ) {
+        if ( factionMask & ( 1u << f ) )
             ++factions;
     }
 
@@ -1215,11 +1161,10 @@ int HeroPanel::moraleLuckValue( bool luck ) const
             if ( id == 17 )
                 value -= 2;
         }
-    }
-    else if ( troops > 0 ) {
+    } else if ( troops > 0 ) {
         // Morale: an all-undead army is neutral; otherwise +1 for a single
         // faction, −1 for each additional one; the leadership skill gives +1..+3.
-        if ( ( factionMask & ~( 1 << 6 ) ) == 0 )
+        if ( ( factionMask & ~( 1u << 6u ) ) == 0 )
             value = 0;
         else if ( factions <= 1 )
             value = 1;
@@ -1241,10 +1186,7 @@ void HeroPanel::setStatus( const QString & text )
     update();
 }
 
-void HeroPanel::setStatusMessage( const QString & text )
-{
-    setStatus( text );
-}
+void HeroPanel::setStatusMessage( const QString & text ) { setStatus( text ); }
 
 // --- painting ---
 
@@ -1276,24 +1218,26 @@ void HeroPanel::paintEvent( QPaintEvent * )
         // The background EXIT button: cover it with a mirrored copy of the
         // column to the left of the artifacts (flipped horizontally — like the
         // right frame). The buffer uses raw coordinates; add the content offset.
-        const QImage patch = mirrorHorizontal( buf.copy( exitPatchSrc().translated( contentOffset().x(), contentOffset().y() ) ) );
+        const QImage patch =
+            mirrorHorizontal( buf.copy( exitPatchSrc().translated( contentOffset().x(), contentOffset().y() ) ) );
         p.drawImage( exitPatchDest().topLeft(), patch );
-    }
-    else if ( !_assets ) {
+    } else if ( !_assets ) {
         p.fillRect( rect(), QColor( "#7a6a5a" ) );
     }
 
     if ( _hero ) {
         // Title: "Name Class (Level N)" centered in the area (60,2,519,17).
         const int level = heroLevel( _hero->experience );
-        const QString title = replaceName( replaceName( gameText( "%{name} the %{race} (Level %{level})" )
-                                                       .replace( "%{level}", QString::number( level ) ),
-                                                    "%{name}", heroDisplayName( *_hero ) ),
-                                      "%{race}", QString::fromStdString( raceName( _hero->race ) ) );
+        const QString title = replaceName(
+            replaceName(
+                gameText( "%{name} the %{race} (Level %{level})" ).replace( "%{level}", QString::number( level ) ),
+                "%{name}", heroDisplayName( *_hero ) ),
+            "%{race}", QString::fromStdString( raceName( _hero->race ) ) );
         {
             const QRect tr_ = titleRect();
             const int w = _font->textWidth( title, GameFont::Size::NORMAL );
-            _font->drawText( p, tr_.x() + ( tr_.width() - w ) / 2, tr_.y() + 1, title, GameFont::Size::NORMAL, GameFont::Color::WHITE );
+            _font->drawText( p, tr_.x() + ( tr_.width() - w ) / 2, tr_.y() + 1, title, GameFont::Size::NORMAL,
+                             GameFont::Color::WHITE );
         }
 
         // Portrait.
@@ -1317,11 +1261,12 @@ void HeroPanel::paintEvent( QPaintEvent * )
                 p.drawPixmap( r.topLeft(), _primskil[i] );
             if ( _hero->heroBaseParsed ) {
                 const QString name = QString::fromStdString( primarySkillName( i ) );
-                _font->drawText( p, r.x() + ( r.width() - _font->textWidth( name, GameFont::Size::SMALL ) ) / 2, r.y() + 6, name,
-                                 GameFont::Size::SMALL, GameFont::Color::WHITE );
+                _font->drawText( p, r.x() + ( r.width() - _font->textWidth( name, GameFont::Size::SMALL ) ) / 2,
+                                 r.y() + 6, name, GameFont::Size::SMALL, GameFont::Color::WHITE );
                 const QString value = QString::number( _hero->primary.value( i ) );
                 const int w = _font->textWidth( value, GameFont::Size::NORMAL );
-                _font->drawText( p, r.x() + ( r.width() - w ) / 2, r.bottom() - 17, value, GameFont::Size::NORMAL, GameFont::Color::WHITE );
+                _font->drawText( p, r.x() + ( r.width() - w ) / 2, r.bottom() - 17, value, GameFont::Size::NORMAL,
+                                 GameFont::Color::WHITE );
             }
         }
 
@@ -1332,8 +1277,7 @@ void HeroPanel::paintEvent( QPaintEvent * )
                 int iconIdx = 6; // neutral
                 if ( !isLuck ) {
                     iconIdx = value > 0 ? 4 : ( value < 0 ? 5 : 7 );
-                }
-                else {
+                } else {
                     iconIdx = value > 0 ? 2 : ( value < 0 ? 3 : 6 );
                 }
                 if ( _hsicons[iconIdx].isNull() )
@@ -1367,27 +1311,34 @@ void HeroPanel::paintEvent( QPaintEvent * )
                 if ( _font->textWidth( expText, GameFont::Size::SMALL ) > 33 ) {
                     const uint32_t millions = _hero->experience / 1000000;
                     if ( _hero->experience < 10000000 )
-                        expText = QString( "%1.%2M" ).arg( millions ).arg( ( _hero->experience - millions * 1000000 ) / 10000, 2, 10, QLatin1Char( '0' ) );
+                        expText =
+                            QString( "%1.%2M" )
+                                .arg( millions )
+                                .arg( ( _hero->experience - millions * 1000000 ) / 10000, 2, 10, QLatin1Char( '0' ) );
                     else
-                        expText = QString( "%1.%2M" ).arg( millions ).arg( ( _hero->experience - millions * 1000000 ) / 100000, 1, 10, QLatin1Char( '0' ) );
+                        expText =
+                            QString( "%1.%2M" )
+                                .arg( millions )
+                                .arg( ( _hero->experience - millions * 1000000 ) / 100000, 1, 10, QLatin1Char( '0' ) );
                 }
                 const int ew = _font->textWidth( expText, GameFont::Size::SMALL );
-                _font->drawText( p, er.x() + ( er.width() - ew ) / 2, er.y() + 25, expText, GameFont::Size::SMALL, GameFont::Color::WHITE );
+                _font->drawText( p, er.x() + ( er.width() - ew ) / 2, er.y() + 25, expText, GameFont::Size::SMALL,
+                                 GameFont::Color::WHITE );
 
                 // Mana: "current/maximum" (maximum = 10×knowledge).
                 const int maxSp = _hero->heroBaseParsed ? std::max( 1, _hero->primary.knowledge * 10 ) : 0;
                 const QString spText = QString( "%1/%2" ).arg( _hero->spellPoints ).arg( maxSp );
                 const int sw = _font->textWidth( spText, GameFont::Size::SMALL );
                 if ( sw <= 33 ) {
-                    _font->drawText( p, mr.x() + ( mr.width() - sw ) / 2, mr.y() + 23, spText, GameFont::Size::SMALL, GameFont::Color::WHITE );
-                }
-                else {
+                    _font->drawText( p, mr.x() + ( mr.width() - sw ) / 2, mr.y() + 23, spText, GameFont::Size::SMALL,
+                                     GameFont::Color::WHITE );
+                } else {
                     const QString cur = QString::number( _hero->spellPoints );
                     const QString max = QString::number( maxSp );
-                    _font->drawText( p, mr.x() + ( mr.width() - _font->textWidth( cur, GameFont::Size::SMALL ) ) / 2, mr.y() + 14, cur,
-                                     GameFont::Size::SMALL, GameFont::Color::WHITE );
-                    _font->drawText( p, mr.x() + mr.width() - _font->textWidth( max, GameFont::Size::SMALL ) - 2, mr.y() + 24, max,
-                                     GameFont::Size::SMALL, GameFont::Color::WHITE );
+                    _font->drawText( p, mr.x() + ( mr.width() - _font->textWidth( cur, GameFont::Size::SMALL ) ) / 2,
+                                     mr.y() + 14, cur, GameFont::Size::SMALL, GameFont::Color::WHITE );
+                    _font->drawText( p, mr.x() + mr.width() - _font->textWidth( max, GameFont::Size::SMALL ) - 2,
+                                     mr.y() + 24, max, GameFont::Size::SMALL, GameFont::Color::WHITE );
                 }
             }
         }
@@ -1406,8 +1357,7 @@ void HeroPanel::paintEvent( QPaintEvent * )
                     // Empty slot placeholder.
                     if ( !_stripEmpty.isNull() )
                         p.drawPixmap( cell.topLeft(), _stripEmpty );
-                }
-                else {
+                } else {
                     if ( stripIdx >= 0 && stripIdx < 11 && !_strip[stripIdx].isNull() )
                         p.drawPixmap( cell.topLeft(), _strip[stripIdx] );
 
@@ -1459,14 +1409,13 @@ void HeroPanel::paintEvent( QPaintEvent * )
                     const int w = _font->textWidth( text, GameFont::Size::SMALL );
                     p.save();
                     p.setClipRect( cell );
-                    _font->drawText( p, cell.x() + ( cell.width() - w ) / 2 - 1, cell.y() + y, text, GameFont::Size::SMALL,
-                                     GameFont::Color::WHITE );
+                    _font->drawText( p, cell.x() + ( cell.width() - w ) / 2 - 1, cell.y() + y, text,
+                                     GameFont::Size::SMALL, GameFont::Color::WHITE );
                     p.restore();
                 };
                 drawCellText( QString::fromStdString( skillName( skillId ) ), 5 );
                 drawCellText( QString::fromStdString( skillLevelName( skillLvl ) ), 53 );
             }
-
         }
 
         // Artifacts 7×2: the cell backdrop for all 14 slots + the large
@@ -1476,8 +1425,7 @@ void HeroPanel::paintEvent( QPaintEvent * )
             const int artId = _hero->heroBaseParsed ? ( i < _hero->artifactCount ? _hero->artifacts[i].id : 0 ) : 0;
             if ( !_artifactCell.isNull() ) {
                 p.drawPixmap( cell.topLeft(), _artifactCell );
-            }
-            else {
+            } else {
                 p.fillRect( cell, QColor( 0, 0, 0, 60 ) );
             }
             if ( artId >= 1 && artId <= 82 ) {
@@ -1503,7 +1451,8 @@ void HeroPanel::paintEvent( QPaintEvent * )
             if ( _font->textWidth( text, GameFont::Size::NORMAL ) > bar.width() )
                 text = _font->elideText( text, GameFont::Size::NORMAL, bar.width() );
             const int w = _font->textWidth( text, GameFont::Size::NORMAL );
-            _font->drawText( p, bar.x() + ( bar.width() - w ) / 2, bar.y() + 3, text, GameFont::Size::NORMAL, GameFont::Color::WHITE );
+            _font->drawText( p, bar.x() + ( bar.width() - w ) / 2, bar.y() + 3, text, GameFont::Size::NORMAL,
+                             GameFont::Color::WHITE );
         }
 
         // Shadows of the prev/next buttons.

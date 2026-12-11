@@ -30,149 +30,125 @@ constexpr int FIRST_TRANSFORM_ROW = 2;
 constexpr int LAST_TRANSFORM_ROW = 9;
 
 const uint8_t transformRows[LAST_TRANSFORM_ROW - FIRST_TRANSFORM_ROW + 1][256] = {
-    { // transform 2
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  16,  17,  18,  19,  20,  21,
-         22,  23,  24,  25,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  36,
-         36,  36,  36,  36,  36,  43,  44,  45,  46,  47,  48,  49,  50,  51,  52,  53,
-         54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  62,  62,  62,  62,  68,
-         69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,
-         84,  84,  84,  84,  84,  91,  92,  93,  94,  95,  96,  97,  98,  99, 100, 101,
-        102, 103, 104, 105, 106, 107, 107, 107, 107, 107, 107, 107, 114, 115, 116, 117,
-        118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 130, 130,
-        130, 130, 130, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148,
-        149, 150, 151, 151, 151, 151, 151, 151, 158, 159, 160, 161, 162, 163, 164, 165,
-        166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 174, 174, 174, 174, 180,
-        181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196,
-        197, 197, 197, 197, 197, 197, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211,
-        212, 213, 213, 213, 213, 213, 214, 215, 216, 217, 218, 219, 220, 221, 225, 226,
-        227, 228, 229, 230, 230, 230, 230,  73,  75,  77,  79,  81,  76,  78,  74,  76,
-         78,  80, 244, 245, 245, 245,  73,  75,  77,  81, 250, 251, 252, 253,   0,   0,
+    {
+        // transform 2
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   16,  17,  18,  19,  20,  21,  22,  23,  24,  25,  26,  27,
+        28,  29,  30,  31,  32,  33,  34,  35,  36,  36,  36,  36,  36,  36,  36,  43,  44,  45,  46,  47,  48,  49,
+        50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  62,  62,  62,  62,  68,  69,  70,
+        71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  84,  84,  84,  84,  84,  91,  92,  93,
+        94,  95,  96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 107, 107, 107, 107, 107, 107, 114, 115,
+        116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 130, 130, 130, 130, 130, 136,
+        137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 151, 151, 151, 151, 151, 158, 159,
+        160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 174, 174, 174, 174, 180,
+        181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 197, 197, 197, 197, 197,
+        202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 213, 213, 213, 213, 214, 215, 216, 217, 218, 219,
+        220, 221, 225, 226, 227, 228, 229, 230, 230, 230, 230, 73,  75,  77,  79,  81,  76,  78,  74,  76,  78,  80,
+        244, 245, 245, 245, 73,  75,  77,  81,  250, 251, 252, 253, 0,   0,
     },
-    { // transform 3
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  14,  15,  16,  17,  18,  19,
-         20,  21,  22,  23,  24,  25,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,
-         36,  36,  36,  36,  36,  41,  42,  43,  44,  45,  46,  47,  48,  49,  50,  51,
-         52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  62,  62,  66,
-         67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,
-         83,  84,  84,  84,  84,  89,  90,  91,  92,  93,  94,  95,  96,  97,  98,  99,
-        100, 101, 102, 103, 104, 105, 106, 107, 107, 107, 107, 107, 112, 113, 114, 115,
-        116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130,
-        130, 130, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-        147, 148, 149, 150, 151, 151, 151, 151, 156, 157, 158, 159, 160, 161, 162, 163,
-        164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 174, 174, 178,
-        179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194,
-        195, 196, 197, 197, 197, 197, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210,
-        211, 212, 213, 213, 213, 213, 214, 215, 216, 217, 218, 219, 220, 221, 224, 225,
-        226, 227, 228, 229, 230, 230, 230,  76,  76,  76,  76,  76,  76,  76,  76,  76,
-         76,  78, 244, 245, 245, 245,  76,  76,  76,  76, 250, 251, 252, 253,   0,   0,
+    {
+        // transform 3
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   14,  15,  16,  17,  18,  19,  20,  21,  22,  23,  24,  25,
+        26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  36,  36,  36,  36,  41,  42,  43,  44,  45,  46,  47,
+        48,  49,  50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  62,  62,  66,  67,  68,
+        69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  84,  84,  84,  89,  90,  91,
+        92,  93,  94,  95,  96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 107, 107, 107, 107, 112, 113,
+        114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 130, 130, 130, 134,
+        135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 151, 151, 151, 156, 157,
+        158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 174, 174, 178,
+        179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 197, 197, 197,
+        201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 213, 213, 213, 214, 215, 216, 217, 218, 219,
+        220, 221, 224, 225, 226, 227, 228, 229, 230, 230, 230, 76,  76,  76,  76,  76,  76,  76,  76,  76,  76,  78,
+        244, 245, 245, 245, 76,  76,  76,  76,  250, 251, 252, 253, 0,   0,
     },
-    { // transform 4
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  12,  13,  14,  15,  16,  17,
-         18,  19,  20,  21,  22,  23,  24,  25,  26,  27,  28,  29,  30,  31,  32,  33,
-         34,  35,  36,  36,  36,  39,  40,  41,  42,  43,  44,  45,  46,  47,  48,  49,
-         50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  65,
-         66,  67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,
-         82,  83,  84,  84,  84,  87,  88,  89,  90,  91,  92,  93,  94,  95,  96,  97,
-         98,  99, 100, 101, 102, 103, 104, 105, 106, 107, 107, 107, 110, 111, 112, 113,
-        114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129,
-        130, 130, 130, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145,
-        146, 147, 148, 149, 150, 151, 151, 151, 154, 155, 156, 157, 158, 159, 160, 161,
-        162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 177,
-        178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193,
-        194, 195, 196, 197, 197, 197, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209,
-        210, 211, 212, 213, 213, 213, 214, 215, 216, 217, 218, 219, 220, 221, 223, 224,
-        225, 226, 227, 228, 229, 230, 230,  76,  76,  76,  76,  76,  76,  76,  76,  76,
-         76,  76, 243, 244, 245, 245,  76,  76,  76,  76, 250, 251, 252, 253,   0,   0,
+    {
+        // transform 4
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   12,  13,  14,  15,  16,  17,  18,  19,  20,  21,  22,  23,
+        24,  25,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  36,  36,  39,  40,  41,  42,  43,  44,  45,
+        46,  47,  48,  49,  50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  65,  66,  67,
+        68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  84,  84,  87,  88,  89,
+        90,  91,  92,  93,  94,  95,  96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 107, 107, 110, 111,
+        112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 130, 133,
+        134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 151, 151, 154, 155,
+        156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 177,
+        178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 197, 197,
+        200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 213, 213, 214, 215, 216, 217, 218, 219,
+        220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 230, 76,  76,  76,  76,  76,  76,  76,  76,  76,  76,  76,
+        243, 244, 245, 245, 76,  76,  76,  76,  250, 251, 252, 253, 0,   0,
     },
-    { // transform 5
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  11,  12,  13,  14,  15,  16,
-         17,  18,  19,  20,  21,  22,  23,  24,  25,  26,  27,  28,  29,  30,  31,  32,
-         33,  34,  35,  36,  36,  38,  39,  40,  41,  42,  43,  44,  45,  46,  47,  48,
-         49,  50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  64,
-         65,  66,  67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,
-         81,  82,  83,  84,  84,  86,  87,  88,  89,  90,  91,  92,  93,  94,  95,  96,
-         97,  98,  99, 100, 101, 102, 103, 104, 105, 106, 107, 107, 109, 110, 111, 112,
-        113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128,
-        129, 130, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144,
-        145, 146, 147, 148, 149, 150, 151, 151, 153, 154, 155, 156, 157, 158, 159, 160,
-        161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 176,
-        177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192,
-        193, 194, 195, 196, 197, 197, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208,
-        209, 210, 211, 212, 213, 213, 214, 215, 216, 217, 218, 219, 220, 221, 223, 224,
-        225, 226, 227, 228, 229, 230, 230,  75,  75,  75,  75,  75,  75,  75,  75,  75,
-         75,  75, 243, 244, 245, 245,  75,  75,  75,  75, 250, 251, 252, 253,   0,   0,
+    {
+        // transform 5
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   11,  12,  13,  14,  15,  16,  17,  18,  19,  20,  21,  22,
+        23,  24,  25,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  36,  38,  39,  40,  41,  42,  43,  44,
+        45,  46,  47,  48,  49,  50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  64,  65,  66,
+        67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  84,  86,  87,  88,
+        89,  90,  91,  92,  93,  94,  95,  96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 107, 109, 110,
+        111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 132,
+        133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 151, 153, 154,
+        155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 176,
+        177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 197,
+        199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 213, 214, 215, 216, 217, 218, 219,
+        220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 230, 75,  75,  75,  75,  75,  75,  75,  75,  75,  75,  75,
+        243, 244, 245, 245, 75,  75,  75,  75,  250, 251, 252, 253, 0,   0,
     },
-    { // transform 6
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  10,  10,  11,  11,  11,  12,
-         13,  13,  13,  14,  14,  15,  15,  15,  16,  17,  17,  17,  18,  18,  19,  19,
-         20,  20,  20,  21,  21,  11,  37,  37,  37,  38,  38,  39,  39,  39,  40,  40,
-         41,  41,  41,  41,  42,  42,  19,  42,  20,  20,  20,  20,  20,  20,  21,  12,
-        131,  63,  63,  63,  64,  64,  64,  65,  65,  65,  65,  65, 242, 242, 242, 242,
-        242, 242, 242, 242, 242,  13,  14,  15,  15,  16,  85,  17,  85,  85,  85,  85,
-         19,  86,  20,  20,  20,  21,  21,  21,  21,  21,  21,  21,  10, 108, 108, 109,
-        109, 109, 110, 110, 110, 110, 199,  40,  41,  41,  41,  41,  41,  42,  42,  42,
-         42,  20,  20,  11,  11, 131, 131, 132, 132, 132, 133, 133, 134, 134, 134, 135,
-        135,  18, 136,  19,  19,  20,  20,  20,  10,  11,  11,  11,  12,  12,  13,  13,
-         13,  14,  15,  15,  15,  16,  17,  17,  17,  18,  18,  19,  19,  20,  20,  11,
-        175, 175, 176, 176,  38, 177, 177, 178, 178, 178, 179, 179, 179, 179, 180, 180,
-        180, 180, 180, 180,  21,  21, 108, 108,  38, 109,  38, 109,  39,  40,  40,  41,
-         41,  41,  42,  42,  42,  20, 199, 179, 180, 180, 110, 110,  40,  42, 110, 110,
-         86,  86,  86,  86,  18,  18,  19,  65,  65,  65,  66,  65,  66,  65, 152, 155,
-         65, 242,  15,  16,  17,  19,  65,  65,  65,  65, 199, 179, 180, 180,   0,   0,
+    {
+        // transform 6
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   10,  10,  11,  11,  11,  12,  13,  13,  13,  14,  14,  15,
+        15,  15,  16,  17,  17,  17,  18,  18,  19,  19,  20,  20,  20,  21,  21,  11,  37,  37,  37,  38,  38,  39,
+        39,  39,  40,  40,  41,  41,  41,  41,  42,  42,  19,  42,  20,  20,  20,  20,  20,  20,  21,  12,  131, 63,
+        63,  63,  64,  64,  64,  65,  65,  65,  65,  65,  242, 242, 242, 242, 242, 242, 242, 242, 242, 13,  14,  15,
+        15,  16,  85,  17,  85,  85,  85,  85,  19,  86,  20,  20,  20,  21,  21,  21,  21,  21,  21,  21,  10,  108,
+        108, 109, 109, 109, 110, 110, 110, 110, 199, 40,  41,  41,  41,  41,  41,  42,  42,  42,  42,  20,  20,  11,
+        11,  131, 131, 132, 132, 132, 133, 133, 134, 134, 134, 135, 135, 18,  136, 19,  19,  20,  20,  20,  10,  11,
+        11,  11,  12,  12,  13,  13,  13,  14,  15,  15,  15,  16,  17,  17,  17,  18,  18,  19,  19,  20,  20,  11,
+        175, 175, 176, 176, 38,  177, 177, 178, 178, 178, 179, 179, 179, 179, 180, 180, 180, 180, 180, 180, 21,  21,
+        108, 108, 38,  109, 38,  109, 39,  40,  40,  41,  41,  41,  42,  42,  42,  20,  199, 179, 180, 180, 110, 110,
+        40,  42,  110, 110, 86,  86,  86,  86,  18,  18,  19,  65,  65,  65,  66,  65,  66,  65,  152, 155, 65,  242,
+        15,  16,  17,  19,  65,  65,  65,  65,  199, 179, 180, 180, 0,   0,
     },
-    { // transform 7
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  10,  11,  11,  12,  12,  13,
-         13,  14,  15,  15,  16,  16,  17,  17,  18,  19,  20,  20,  21,  21,  22,  22,
-         23,  24,  24,  25,  25,  37,  37,  38,  38,  39,  39,  40,  41,  41,  41,  42,
-         42,  43,  43,  44,  44,  45,  45,  46,  46,  23,  24,  24,  24,  24,  24, 131,
-         63,  63,  64,  64,  65,  65,  66,  66, 242,  67,  67,  68,  68, 243, 243, 243,
-        243, 243, 243, 243, 243,  15,  15,  85,  85,  85,  85,  86,  86,  87,  87,  88,
-         88,  88,  88,  89,  24,  90,  25,  25,  25,  25,  25,  25,  37, 108, 109, 109,
-        110, 110, 111, 111, 200, 200, 201, 201,  42,  43,  43,  44,  44,  44,  45,  45,
-         46,  46,  46,  11, 131, 132, 132, 132, 133, 133, 134, 135, 135, 136, 242, 137,
-        137, 138, 243, 243, 243, 243, 243,  24, 152, 152, 153, 153, 154, 154, 155, 156,
-        156, 157, 158, 158, 159,  18,  19,  19,  20,  20,  21,  22,  22,  23,  24,  37,
-        175, 176, 176, 177, 177, 178, 179, 179, 180, 180, 180, 181, 181, 181, 182, 182,
-        182,  46,  47,  47,  48,  25, 108, 109, 109, 109, 198, 199, 199, 201, 201,  42,
-         43,  43,  44,  45,  46,  46, 201, 181, 182, 183, 111, 111, 202,  45, 111, 111,
-         87,  88,  88,  88,  88,  21,  22,  66,  66,  68,  68,  67,  68,  68, 152, 157,
-         66,  69,  16,  18,  20,  21,  66,  66,  68,  67, 201, 181, 182, 183,   0,   0,
+    {
+        // transform 7
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   10,  11,  11,  12,  12,  13,  13,  14,  15,  15,  16,  16,
+        17,  17,  18,  19,  20,  20,  21,  21,  22,  22,  23,  24,  24,  25,  25,  37,  37,  38,  38,  39,  39,  40,
+        41,  41,  41,  42,  42,  43,  43,  44,  44,  45,  45,  46,  46,  23,  24,  24,  24,  24,  24,  131, 63,  63,
+        64,  64,  65,  65,  66,  66,  242, 67,  67,  68,  68,  243, 243, 243, 243, 243, 243, 243, 243, 15,  15,  85,
+        85,  85,  85,  86,  86,  87,  87,  88,  88,  88,  88,  89,  24,  90,  25,  25,  25,  25,  25,  25,  37,  108,
+        109, 109, 110, 110, 111, 111, 200, 200, 201, 201, 42,  43,  43,  44,  44,  44,  45,  45,  46,  46,  46,  11,
+        131, 132, 132, 132, 133, 133, 134, 135, 135, 136, 242, 137, 137, 138, 243, 243, 243, 243, 243, 24,  152, 152,
+        153, 153, 154, 154, 155, 156, 156, 157, 158, 158, 159, 18,  19,  19,  20,  20,  21,  22,  22,  23,  24,  37,
+        175, 176, 176, 177, 177, 178, 179, 179, 180, 180, 180, 181, 181, 181, 182, 182, 182, 46,  47,  47,  48,  25,
+        108, 109, 109, 109, 198, 199, 199, 201, 201, 42,  43,  43,  44,  45,  46,  46,  201, 181, 182, 183, 111, 111,
+        202, 45,  111, 111, 87,  88,  88,  88,  88,  21,  22,  66,  66,  68,  68,  67,  68,  68,  152, 157, 66,  69,
+        16,  18,  20,  21,  66,  66,  68,  67,  201, 181, 182, 183, 0,   0,
     },
-    { // transform 8
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  10,  11,  11,  12,  13,  14,
-         14,  15,  16,  17,  17,  18,  19,  20,  20,  21,  22,  23,  24,  24,  25,  26,
-         26,  27,  28,  29,  29,  37,  37,  38,  39,  40,  40,  41,  42,  42,  43,  44,
-         44,  45,  46,  46,  47,  47,  48,  48,  49,  50,  50,  27,  28,  28,  28,  63,
-         63,  64,  65,  65,  66,  67,  67,  68,  69,  69,  69,  70,  70,  70, 244,  71,
-        244, 244, 244, 244, 245,  16,  85,  85,  86,  87,  87,  88,  88,  89,  90,  90,
-         91,  91,  91,  92,  93,  93,  93,  29,  29,  29,  29,  29,  37, 109, 109, 110,
-        111, 111, 112, 113, 112, 112, 203, 203, 203,  44,  45,  46,  47,  47,  47,  48,
-         48,  49,  50, 131, 131, 132, 133, 133, 134, 135, 136, 136, 137, 137, 139, 139,
-        139, 141, 141, 141, 143, 143, 245, 245, 152, 152, 153, 154, 155, 155, 156, 157,
-        158, 158, 159, 160, 161, 162, 163, 163, 164, 165, 165, 166,  26,  26,  27, 175,
-         13, 176, 177, 178, 178, 179, 180, 181, 181, 182, 182, 183, 183, 183, 184, 184,
-        185, 185,  50,  50,  52,  52, 109, 109, 198, 199, 200, 201, 201, 202, 202,  44,
-         45,  46,  47,  48,  48,  49, 204, 205, 185, 185, 112, 112, 204,  47, 112, 113,
-         88,  89,  91,  92,  93,  93,  25,  66,  68,  69,  69,  68,  69,  69, 153, 159,
-         68,  71,  18, 242, 243,  24,  66,  68,  69,  68, 204, 205, 185, 185,   0,   0,
+    {
+        // transform 8
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   10,  11,  11,  12,  13,  14,  14,  15,  16,  17,  17,  18,
+        19,  20,  20,  21,  22,  23,  24,  24,  25,  26,  26,  27,  28,  29,  29,  37,  37,  38,  39,  40,  40,  41,
+        42,  42,  43,  44,  44,  45,  46,  46,  47,  47,  48,  48,  49,  50,  50,  27,  28,  28,  28,  63,  63,  64,
+        65,  65,  66,  67,  67,  68,  69,  69,  69,  70,  70,  70,  244, 71,  244, 244, 244, 244, 245, 16,  85,  85,
+        86,  87,  87,  88,  88,  89,  90,  90,  91,  91,  91,  92,  93,  93,  93,  29,  29,  29,  29,  29,  37,  109,
+        109, 110, 111, 111, 112, 113, 112, 112, 203, 203, 203, 44,  45,  46,  47,  47,  47,  48,  48,  49,  50,  131,
+        131, 132, 133, 133, 134, 135, 136, 136, 137, 137, 139, 139, 139, 141, 141, 141, 143, 143, 245, 245, 152, 152,
+        153, 154, 155, 155, 156, 157, 158, 158, 159, 160, 161, 162, 163, 163, 164, 165, 165, 166, 26,  26,  27,  175,
+        13,  176, 177, 178, 178, 179, 180, 181, 181, 182, 182, 183, 183, 183, 184, 184, 185, 185, 50,  50,  52,  52,
+        109, 109, 198, 199, 200, 201, 201, 202, 202, 44,  45,  46,  47,  48,  48,  49,  204, 205, 185, 185, 112, 112,
+        204, 47,  112, 113, 88,  89,  91,  92,  93,  93,  25,  66,  68,  69,  69,  68,  69,  69,  153, 159, 68,  71,
+        18,  242, 243, 24,  66,  68,  69,  68,  204, 205, 185, 185, 0,   0,
     },
-    { // transform 9
-          0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  10,  11,  12,  13,  13,  14,
-         15,  16,  17,  17,  19,  19,  20,  21,  22,  23,  24,  24,  26,  26,  27,  28,
-         28,  30,  30,  31,  32,  37,  38,  39,  39,  40,  41,  42,  43,  43,  44,  45,
-         46,  46,  47,  48,  49,  50,  50,  51,  52,  52,  53,  54,  54,  30,  31,  63,
-         64,  64,  65,  66,  67,  68,  69,  69,  70,  71,  71,  71,  72,  72,  72,  73,
-         73,  73, 168, 168, 168,  85,  85,  86,  87,  88,  88,  89,  90,  91,  91,  92,
-         93,  93,  94,  95,  95,  96,  96,  96,  31,  32,  32,  32, 108, 109, 198, 110,
-        111, 112, 113, 113, 113, 116, 117, 118, 119, 120, 121,  47,  48,  50,  50,  51,
-         51,  52,  52, 131, 132, 132, 133, 134, 135, 136, 137, 137, 138, 139, 140, 141,
-        141, 143, 143, 144, 145, 146, 147,  30, 152, 153, 153, 154, 155, 156, 157, 158,
-        158, 159, 160, 161, 162, 163, 164, 165, 165, 166, 167, 168, 169,  28,  29, 175,
-        176, 177, 177, 178, 179, 180, 181, 182, 182, 183, 184, 185, 185, 185, 186, 186,
-        187,  50,  52,  52,  54,  55, 109, 198, 199, 200, 201, 202, 202, 204, 204, 205,
-        207,  47,  49,  50,  51,  52, 206, 206, 187, 188, 113, 113, 118,  49, 222, 222,
-        223, 224, 225, 226,  95, 227, 228,  67,  68,  70,  71,  69,  71,  70, 153,  65,
-         69,  73, 242,  22, 243, 244,  67,  68,  70,  69, 206, 206, 187, 188,   0,   0,
+    {
+        // transform 9
+        0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   10,  11,  12,  13,  13,  14,  15,  16,  17,  17,  19,  19,
+        20,  21,  22,  23,  24,  24,  26,  26,  27,  28,  28,  30,  30,  31,  32,  37,  38,  39,  39,  40,  41,  42,
+        43,  43,  44,  45,  46,  46,  47,  48,  49,  50,  50,  51,  52,  52,  53,  54,  54,  30,  31,  63,  64,  64,
+        65,  66,  67,  68,  69,  69,  70,  71,  71,  71,  72,  72,  72,  73,  73,  73,  168, 168, 168, 85,  85,  86,
+        87,  88,  88,  89,  90,  91,  91,  92,  93,  93,  94,  95,  95,  96,  96,  96,  31,  32,  32,  32,  108, 109,
+        198, 110, 111, 112, 113, 113, 113, 116, 117, 118, 119, 120, 121, 47,  48,  50,  50,  51,  51,  52,  52,  131,
+        132, 132, 133, 134, 135, 136, 137, 137, 138, 139, 140, 141, 141, 143, 143, 144, 145, 146, 147, 30,  152, 153,
+        153, 154, 155, 156, 157, 158, 158, 159, 160, 161, 162, 163, 164, 165, 165, 166, 167, 168, 169, 28,  29,  175,
+        176, 177, 177, 178, 179, 180, 181, 182, 182, 183, 184, 185, 185, 185, 186, 186, 187, 50,  52,  52,  54,  55,
+        109, 198, 199, 200, 201, 202, 202, 204, 204, 205, 207, 47,  49,  50,  51,  52,  206, 206, 187, 188, 113, 113,
+        118, 49,  222, 222, 223, 224, 225, 226, 95,  227, 228, 67,  68,  70,  71,  69,  71,  70,  153, 65,  69,  73,
+        242, 22,  243, 244, 67,  68,  70,  69,  206, 206, 187, 188, 0,   0,
     },
 };
 
@@ -229,8 +205,7 @@ void drawLine( ButtonGlyph & g, int x1, int y1, int x2, int y2, uint8_t value )
                 ns += dx;
             }
         }
-    }
-    else {
+    } else {
         int ns = dy / 2;
         for ( int i = 0; i <= dy; ++i ) {
             setPixel( g, x1, y1, value );
@@ -248,8 +223,8 @@ void drawLine( ButtonGlyph & g, int x1, int y1, int x2, int y2, uint8_t value )
 // next to opaque ones as "shadow" (transform-id).
 void updateShadow( ButtonGlyph & g, const Point & shadowOffset, uint8_t transformId, bool connectCorners )
 {
-    if ( g.empty() || std::abs( shadowOffset.x ) >= g.width || std::abs( shadowOffset.y ) >= g.height
-         || ( shadowOffset.x == 0 && shadowOffset.y == 0 ) )
+    if ( g.empty() || std::abs( shadowOffset.x ) >= g.width || std::abs( shadowOffset.y ) >= g.height ||
+         ( shadowOffset.x == 0 && shadowOffset.y == 0 ) )
         return;
 
     const int imageWidth = g.width;
@@ -265,8 +240,7 @@ void updateShadow( ButtonGlyph & g, const Point & shadowOffset, uint8_t transfor
     if ( shadowOffset.x > 0 ) {
         outBase += shadowOffset.x;
         cornerOffsetX = 1;
-    }
-    else {
+    } else {
         inBase -= shadowOffset.x;
         cornerOffsetX = -1;
     }
@@ -274,21 +248,22 @@ void updateShadow( ButtonGlyph & g, const Point & shadowOffset, uint8_t transfor
     if ( shadowOffset.y > 0 ) {
         outBase += imageWidth * shadowOffset.y;
         cornerOffsetY = imageWidth;
-    }
-    else {
+    } else {
         inBase -= imageWidth * shadowOffset.y;
         cornerOffsetY = -imageWidth;
     }
 
-    const auto transformAt = [&g, size]( int offset ) -> uint8_t { return ( offset >= 0 && offset < size ) ? g.transform[offset] : 1; };
+    const auto transformAt = [&g, size]( int offset ) -> uint8_t {
+        return ( offset >= 0 && offset < size ) ? g.transform[offset] : 1;
+    };
 
     for ( int row = 0; row < height; ++row ) {
         int in = inBase + row * imageWidth;
         int out = outBase + row * imageWidth;
         for ( int col = 0; col < width; ++col, ++in, ++out ) {
-            if ( transformAt( out ) == 1
-                 && ( transformAt( in ) == 0
-                      || ( connectCorners && transformAt( in + cornerOffsetX ) == 0 && transformAt( in + cornerOffsetY ) == 0 ) ) ) {
+            if ( transformAt( out ) == 1 &&
+                 ( transformAt( in ) == 0 || ( connectCorners && transformAt( in + cornerOffsetX ) == 0 &&
+                                               transformAt( in + cornerOffsetY ) == 0 ) ) ) {
                 g.transform[out] = transformId;
             }
         }
@@ -299,7 +274,8 @@ void updateShadow( ButtonGlyph & g, const Point & shadowOffset, uint8_t transfor
 // (-1, +1) — only over pixels that are still transparent.
 void addContour( ButtonGlyph & g, const Point & contourOffset, uint8_t colorId )
 {
-    if ( g.empty() || contourOffset.x > 0 || contourOffset.y < 0 || -contourOffset.x >= g.width || contourOffset.y >= g.height )
+    if ( g.empty() || contourOffset.x > 0 || contourOffset.y < 0 || -contourOffset.x >= g.width ||
+         contourOffset.y >= g.height )
         return;
 
     const ButtonGlyph input = g;
@@ -309,7 +285,9 @@ void addContour( ButtonGlyph & g, const Point & contourOffset, uint8_t colorId )
     const int offsetY = imageWidth * contourOffset.y;
     const int size = static_cast<int>( g.transform.size() );
 
-    const auto inTransform = [&input, size]( int offset ) -> uint8_t { return ( offset >= 0 && offset < size ) ? input.transform[offset] : 1; };
+    const auto inTransform = [&input, size]( int offset ) -> uint8_t {
+        return ( offset >= 0 && offset < size ) ? input.transform[offset] : 1;
+    };
 
     for ( int row = 0; row < height; ++row ) {
         int in = row * imageWidth - contourOffset.x;
@@ -317,8 +295,8 @@ void addContour( ButtonGlyph & g, const Point & contourOffset, uint8_t colorId )
         for ( int col = 0; col < width; ++col, ++in, ++out ) {
             if ( out < 0 || out >= size )
                 continue;
-            if ( g.transform[out] == 1
-                 && ( inTransform( in ) == 0 || ( inTransform( in + contourOffset.x ) == 0 && inTransform( in + offsetY ) == 0 ) ) ) {
+            if ( g.transform[out] == 1 && ( inTransform( in ) == 0 || ( inTransform( in + contourOffset.x ) == 0 &&
+                                                                        inTransform( in + offsetY ) == 0 ) ) ) {
                 g.image[out] = colorId;
                 g.transform[out] = 0;
             }
@@ -357,595 +335,598 @@ void applyGoodButtonPressedLetterEffects( ButtonGlyph & letter )
 // The code was ported from the engine mechanically (DrawLine/SetPixel/Fill).
 void generateGoodButtonFontBaseShape( std::array<ButtonGlyph, 256> & g )
 {
-        // Button font does not exist in the original game assets but we can regenerate it from scratch.
-        // All letters in buttons have some variations in colors but overall shapes are the same.
-        // We want to standardize the font and to use one approach to generate letters.
-        // The shape of the letter is defined only by one color (in general). The rest of information is generated from transformations and contours.
-        //
-        // Another essential difference from normal fonts is that button font has only uppercase letters.
-        // This means that we need to generate only 26 letter of English alphabet, 10 digits and few special characters, totalling in about 50 symbols.
-        // The downside of this font is that code is necessary for the generation of released and pressed states of each letter.
-
-        // We need 2 pixels from all sides of a letter to add extra effects.
-        const int32_t offset = 2;
-
-        // Since all symbols have -1 shift by X axis to avoid any issues with alignment we need to makes all images at least 1 pixel in size.
-        // These images are completely transparent.
-        for ( ButtonGlyph & letter : g ) {
-            resizeGlyph( letter, 1, 1 );
-
-            setGlyphPosition( letter, buttonFontOffset.x, buttonFontOffset.y );
-        }
-        // Address symbols that should have even less space to neighboring symbols.
-        setGlyphPosition( g[33], buttonFontOffset.x - 1, buttonFontOffset.y );
-        setGlyphPosition( g[45], buttonFontOffset.x - 2, buttonFontOffset.y );
-        setGlyphPosition( g[46], buttonFontOffset.x - 1, buttonFontOffset.y );
-        setGlyphPosition( g[58], buttonFontOffset.x - 2, buttonFontOffset.y );
-        setGlyphPosition( g[59], buttonFontOffset.x - 1, buttonFontOffset.y );
-        setGlyphPosition( g[63], buttonFontOffset.x - 1, buttonFontOffset.y );
-        setGlyphPosition( g[65], buttonFontOffset.x - 1, buttonFontOffset.y );
-        setGlyphPosition( g[86], buttonFontOffset.x - 1, buttonFontOffset.y );
-        setGlyphPosition( g[89], buttonFontOffset.x - 1, buttonFontOffset.y );
-
-        // !
-        resizeGlyph( g[33], 2 + offset * 2, 10 + offset * 2 );
-        drawLine( g[33], offset + 0, offset + 0, offset + 0, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[33], offset + 1, offset + 0, offset + 1, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[33], offset + 0, offset + 8, offset + 0, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[33], offset + 1, offset + 8, offset + 1, offset + 9, buttonGoodReleasedColor );
-
-        // "
-        resizeGlyph( g[34], 6 + offset * 2, 10 + offset * 2 );
-        drawLine( g[34], offset + 1, offset + 0, offset + 1, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[34], offset + 5, offset + 0, offset + 5, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[34], offset + 0, offset + 0, buttonGoodReleasedColor );
-        setPixel( g[34], offset + 4, offset + 0, buttonGoodReleasedColor );
-
-        // #
-        resizeGlyph( g[35], 10 + offset * 2, 10 + offset * 2 );
-        drawLine( g[35], offset + 1, offset + 3, offset + 9, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[35], offset + 0, offset + 6, offset + 8, offset + 6, buttonGoodReleasedColor );
-        drawLine( g[35], offset + 4, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[35], offset + 7, offset + 0, offset + 5, offset + 9, buttonGoodReleasedColor );
-
-        // %
-        resizeGlyph( g[37], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[37], offset + 6, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 1, offset + 0, offset + 2, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 1, offset + 3, offset + 2, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 3, offset + 1, offset + 3, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 7, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 7, offset + 6, offset + 6, offset + 6, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 8, offset + 8, offset + 8, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[37], offset + 5, offset + 8, offset + 5, offset + 7, buttonGoodReleasedColor );
-
-        // &
-        resizeGlyph( g[38], 8 + offset * 2, 10 + offset * 2 );
-        drawLine( g[38], offset + 2, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 1, offset + 1, offset + 1, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 4, offset + 1, offset + 4, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 2, offset + 3, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 3, offset + 3, offset + 1, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 0, offset + 6, offset + 0, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 1, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[38], offset + 5, offset + 8, offset + 7, offset + 5, buttonGoodReleasedColor );
-
-        // '
-        resizeGlyph( g[39], 2 + offset * 2, 10 + offset * 2 );
-        drawLine( g[39], offset + 1, offset + 0, offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[39], offset + 0, offset + 0, buttonGoodReleasedColor );
-
-        // (
-        resizeGlyph( g[40], 3 + offset * 2, 10 + offset * 2 );
-        drawLine( g[40], offset + 0, offset + 3, offset + 0, offset + 6, buttonGoodReleasedColor );
-        drawLine( g[40], offset + 1, offset + 1, offset + 1, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[40], offset + 1, offset + 7, offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[40], offset + 2, offset + 0, buttonGoodReleasedColor );
-        setPixel( g[40], offset + 2, offset + 9, buttonGoodReleasedColor );
-
-        // )
-        resizeGlyph( g[41], 3 + offset * 2, 10 + offset * 2 );
-        drawLine( g[41], offset + 2, offset + 3, offset + 2, offset + 6, buttonGoodReleasedColor );
-        drawLine( g[41], offset + 1, offset + 1, offset + 1, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[41], offset + 1, offset + 7, offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[41], offset + 0, offset + 0, buttonGoodReleasedColor );
-        setPixel( g[41], offset + 0, offset + 9, buttonGoodReleasedColor );
-
-        //*
-        resizeGlyph( g[42], 5 + offset * 2, 10 + offset * 2 );
-        drawLine( g[42], offset + 2, offset + 0, offset + 2, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[42], offset + 0, offset + 1, offset + 4, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[42], offset + 0, offset + 4, offset + 4, offset + 1, buttonGoodReleasedColor );
-
-        // +
-        resizeGlyph( g[43], 5 + offset * 2, 10 + offset * 2 );
-        drawLine( g[43], offset + 0, offset + 5, offset + 4, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[43], offset + 2, offset + 3, offset + 2, offset + 7, buttonGoodReleasedColor );
-
-        // ,
-        resizeGlyph( g[44], 3 + offset * 2, 11 + offset * 2 );
-        drawLine( g[44], offset + 1, offset + 8, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[44], offset + 1, offset + 9, offset + 2, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[44], offset + 0, offset + 10, offset + 1, offset + 10, buttonGoodReleasedColor );
-
-        // -
-        resizeGlyph( g[45], 6 + offset * 2, 6 + offset * 2 );
-        drawLine( g[45], offset + 0, offset + 5, offset + 5, offset + 5, buttonGoodReleasedColor );
-
-        // .
-        resizeGlyph( g[46], 2 + offset * 2, 10 + offset * 2 );
-        drawLine( g[46], offset + 0, offset + 8, offset + 1, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[46], offset + 0, offset + 9, offset + 1, offset + 9, buttonGoodReleasedColor );
-
-        // /
-        resizeGlyph( g[47], 4 + offset * 2, 10 + offset * 2 );
-        drawLine( g[47], offset + 3, offset + 0, offset + 0, offset + 9, buttonGoodReleasedColor );
-
-        // 0
-        resizeGlyph( g[48], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[48], offset + 2, offset + 0, offset + 6, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[48], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[48], offset + 2, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[48], offset + 8, offset + 2, offset + 8, offset + 7, buttonGoodReleasedColor );
-        setPixel( g[48], offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[48], offset + 7, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[48], offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[48], offset + 7, offset + 8, buttonGoodReleasedColor );
-
-        // 1
-        resizeGlyph( g[49], 5 + offset * 2, 10 + offset * 2 );
-        drawLine( g[49], offset + 2, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[49], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[49], offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[49], offset + 0, offset + 2, buttonGoodReleasedColor );
-
-        // 2
-        resizeGlyph( g[50], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[50], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[50], offset + 6, offset + 1, offset + 6, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[50], offset + 5, offset + 4, offset + 0, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[50], offset + 1, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[50], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
-        setPixel( g[50], offset + 6, offset + 8, buttonGoodReleasedColor );
-
-        // 3
-        resizeGlyph( g[51], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[51], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[51], offset + 6, offset + 1, offset + 6, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[51], offset + 2, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[51], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[51], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[51], offset + 0, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[51], offset + 0, offset + 8, buttonGoodReleasedColor );
-
-        // 4
-        resizeGlyph( g[52], 8 + offset * 2, 10 + offset * 2 );
-        drawLine( g[52], offset + 0, offset + 4, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[52], offset + 5, offset + 0, offset + 5, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[52], offset + 5, offset + 6, offset + 5, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[52], offset + 0, offset + 5, offset + 7, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[52], offset + 3, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-
-        // 5
-        resizeGlyph( g[53], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[53], offset + 0, offset + 0, offset + 6, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[53], offset + 0, offset + 1, offset + 0, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[53], offset + 1, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[53], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[53], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[53], offset + 0, offset + 8, buttonGoodReleasedColor );
-
-        // 6
-        resizeGlyph( g[54], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[54], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[54], offset + 0, offset + 1, offset + 0, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[54], offset + 1, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[54], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[54], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[54], offset + 6, offset + 1, buttonGoodReleasedColor );
-
-        // 7
-        resizeGlyph( g[55], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[55], offset + 0, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[55], offset + 6, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[55], offset + 0, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[55], offset + 1, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[55], offset + 3, offset + 9, buttonGoodReleasedColor );
-
-        // 8
-        resizeGlyph( g[56], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[56], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[56], offset + 0, offset + 1, offset + 0, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[56], offset + 6, offset + 1, offset + 6, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[56], offset + 1, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[56], offset + 0, offset + 5, offset + 0, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[56], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[56], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
-
-        // 9
-        resizeGlyph( g[57], 7 + offset * 2, 10 + offset * 2 );
-        drawLine( g[57], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[57], offset + 0, offset + 1, offset + 0, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[57], offset + 6, offset + 1, offset + 6, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[57], offset + 1, offset + 5, offset + 5, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[57], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[57], offset + 0, offset + 8, buttonGoodReleasedColor );
-
-        // :
-        resizeGlyph( g[58], 2 + offset * 2, 10 + offset * 2 );
-        drawLine( g[58], offset + 0, offset + 3, offset + 1, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[58], offset + 0, offset + 4, offset + 1, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[58], offset + 0, offset + 8, offset + 1, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[58], offset + 0, offset + 9, offset + 1, offset + 9, buttonGoodReleasedColor );
-
-        // ;
-        resizeGlyph( g[59], 3 + offset * 2, 11 + offset * 2 );
-        drawLine( g[59], offset + 1, offset + 3, offset + 2, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[59], offset + 1, offset + 4, offset + 2, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[59], offset + 1, offset + 8, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[59], offset + 1, offset + 9, offset + 2, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[59], offset + 0, offset + 10, offset + 1, offset + 10, buttonGoodReleasedColor );
-
-        // <
-        resizeGlyph( g[60], 4 + offset * 2, 10 + offset * 2 );
-        drawLine( g[60], offset + 3, offset + 2, offset + 0, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[60], offset + 3, offset + 8, offset + 1, offset + 6, buttonGoodReleasedColor );
-
-        // =
-        resizeGlyph( g[61], 6 + offset * 2, 8 + offset * 2 );
-        drawLine( g[61], offset + 0, offset + 3, offset + 5, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[61], offset + 0, offset + 7, offset + 5, offset + 7, buttonGoodReleasedColor );
-
-        // >
-        resizeGlyph( g[62], 4 + offset * 2, 10 + offset * 2 );
-        drawLine( g[62], offset + 0, offset + 2, offset + 3, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[62], offset + 0, offset + 8, offset + 2, offset + 6, buttonGoodReleasedColor );
-
-        // ?
-        resizeGlyph( g[63], 6 + offset * 2, 10 + offset * 2 );
-        drawLine( g[63], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[63], offset + 1, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[63], offset + 5, offset + 1, offset + 5, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[63], offset + 4, offset + 3, offset + 3, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[63], offset + 2, offset + 8, offset + 3, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[63], offset + 2, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
-
-        // A
-        resizeGlyph( g[65], 13 + offset * 2, 10 + offset * 2 );
-        drawLine( g[65], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[65], offset + 8, offset + 9, offset + 12, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[65], offset + 5, offset + 5, offset + 8, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[65], offset + 2, offset + 8, offset + 4, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[65], offset + 7, offset + 1, offset + 10, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[65], offset + 4, offset + 4, buttonGoodReleasedColor );
-        setPixel( g[65], offset + 5, offset + 3, buttonGoodReleasedColor );
-        setPixel( g[65], offset + 5, offset + 2, buttonGoodReleasedColor );
-        setPixel( g[65], offset + 6, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[65], offset + 6, offset + 0, buttonGoodReleasedColor );
-
-        // B
-        resizeGlyph( g[66], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[66], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[66], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[66], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[66], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[66], offset + 10, offset + 2, offset + 10, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[66], offset + 10, offset + 6, offset + 10, offset + 7, buttonGoodReleasedColor );
-        setPixel( g[66], offset + 9, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[66], offset + 9, offset + 1, buttonGoodReleasedColor );
-
-        // C
-        resizeGlyph( g[67], 10 + offset * 2, 10 + offset * 2 );
-        drawLine( g[67], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[67], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[67], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[67], offset + 9, offset + 0, offset + 9, offset + 2, buttonGoodReleasedColor );
-        setPixel( g[67], offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[67], offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[67], offset + 8, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[67], offset + 8, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[67], offset + 9, offset + 7, buttonGoodReleasedColor );
-
-        // D
-        resizeGlyph( g[68], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[68], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[68], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[68], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[68], offset + 10, offset + 2, offset + 10, offset + 7, buttonGoodReleasedColor );
-        setPixel( g[68], offset + 9, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[68], offset + 9, offset + 8, buttonGoodReleasedColor );
-
-        // E
-        resizeGlyph( g[69], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[69], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[69], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[69], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[69], offset + 3, offset + 4, offset + 6, offset + 4, buttonGoodReleasedColor );
-        setPixel( g[69], offset + 8, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[69], offset + 8, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[69], offset + 6, offset + 3, buttonGoodReleasedColor );
-        setPixel( g[69], offset + 6, offset + 5, buttonGoodReleasedColor );
-
-        // F
-        resizeGlyph( g[70], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[70], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[70], offset + 0, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[70], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[70], offset + 3, offset + 4, offset + 6, offset + 4, buttonGoodReleasedColor );
-        setPixel( g[70], offset + 8, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[70], offset + 6, offset + 3, buttonGoodReleasedColor );
-        setPixel( g[70], offset + 6, offset + 5, buttonGoodReleasedColor );
-
-        // G
-        resizeGlyph( g[71], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[71], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[71], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[71], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[71], offset + 7, offset + 5, offset + 10, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[71], offset + 9, offset + 0, offset + 9, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[71], offset + 9, offset + 6, offset + 9, offset + 7, buttonGoodReleasedColor );
-        setPixel( g[71], offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[71], offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[71], offset + 8, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[71], offset + 8, offset + 8, buttonGoodReleasedColor );
-
-        // H
-        resizeGlyph( g[72], 13 + offset * 2, 10 + offset * 2 );
-        drawLine( g[72], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[72], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[72], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[72], offset + 8, offset + 0, offset + 12, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[72], offset + 8, offset + 9, offset + 12, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[72], offset + 10, offset + 1, offset + 10, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[72], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
-
-        // I
-        resizeGlyph( g[73], 5 + offset * 2, 10 + offset * 2 );
-        drawLine( g[73], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[73], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[73], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-
-        // J
-        resizeGlyph( g[74], 8 + offset * 2, 10 + offset * 2 );
-        drawLine( g[74], offset + 3, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[74], offset + 1, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[74], offset + 5, offset + 1, offset + 5, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[74], offset + 0, offset + 7, offset + 0, offset + 8, buttonGoodReleasedColor );
-
-        // K
-        resizeGlyph( g[75], 12 + offset * 2, 10 + offset * 2 );
-        drawLine( g[75], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 3, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 6, offset + 3, offset + 8, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 6, offset + 5, offset + 9, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 7, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[75], offset + 8, offset + 9, offset + 11, offset + 9, buttonGoodReleasedColor );
-
-        // L
-        resizeGlyph( g[76], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[76], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[76], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[76], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[76], offset + 8, offset + 8, buttonGoodReleasedColor );
-
-        // M
-        resizeGlyph( g[77], 15 + offset * 2, 10 + offset * 2 );
-        drawLine( g[77], offset + 0, offset + 0, offset + 2, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 2, offset + 0, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 3, offset + 1, offset + 7, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 8, offset + 4, offset + 11, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 12, offset + 1, offset + 12, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 12, offset + 0, offset + 14, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[77], offset + 10, offset + 9, offset + 14, offset + 9, buttonGoodReleasedColor );
-
-        // N
-        resizeGlyph( g[78], 14 + offset * 2, 10 + offset * 2 );
-        drawLine( g[78], offset + 0, offset + 0, offset + 1, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[78], offset + 2, offset + 0, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[78], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[78], offset + 3, offset + 1, offset + 10, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[78], offset + 9, offset + 0, offset + 13, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[78], offset + 11, offset + 0, offset + 11, offset + 9, buttonGoodReleasedColor );
-
-        // O
-        resizeGlyph( g[79], 10 + offset * 2, 10 + offset * 2 );
-        drawLine( g[79], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[79], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[79], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[79], offset + 9, offset + 2, offset + 9, offset + 7, buttonGoodReleasedColor );
-        setPixel( g[79], offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[79], offset + 8, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[79], offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[79], offset + 8, offset + 8, buttonGoodReleasedColor );
-
-        // P
-        resizeGlyph( g[80], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[80], offset + 0, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[80], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[80], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[80], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[80], offset + 10, offset + 1, offset + 10, offset + 4, buttonGoodReleasedColor );
-
-        // Q
-        resizeGlyph( g[81], 11 + offset * 2, 11 + offset * 2 );
-        drawLine( g[81], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[81], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[81], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[81], offset + 9, offset + 2, offset + 9, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[81], offset + 4, offset + 7, offset + 5, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[81], offset + 6, offset + 7, offset + 9, offset + 10, buttonGoodReleasedColor );
-        drawLine( g[81], offset + 10, offset + 10, offset + 11, offset + 10, buttonGoodReleasedColor );
-        setPixel( g[81], offset + 1, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[81], offset + 8, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[81], offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[81], offset + 8, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[81], offset + 12, offset + 9, buttonGoodReleasedColor );
-
-        // R
-        resizeGlyph( g[82], 12 + offset * 2, 10 + offset * 2 );
-        drawLine( g[82], offset + 0, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[82], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[82], offset + 8, offset + 9, offset + 11, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[82], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[82], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[82], offset + 10, offset + 1, offset + 10, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[82], offset + 7, offset + 6, offset + 9, offset + 8, buttonGoodReleasedColor );
-
-        // S
-        resizeGlyph( g[83], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[83], offset + 1, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[83], offset + 0, offset + 1, offset + 0, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[83], offset + 1, offset + 4, offset + 7, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[83], offset + 8, offset + 5, offset + 8, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[83], offset + 1, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[83], offset + 0, offset + 8, offset + 1, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[83], offset + 8, offset + 1, buttonGoodReleasedColor );
-
-        // T
-        resizeGlyph( g[84], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[84], offset + 0, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[84], offset + 5, offset + 1, offset + 5, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[84], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[84], offset + 10, offset + 1, offset + 10, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[84], offset + 4, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
-
-        // U
-        resizeGlyph( g[85], 13 + offset * 2, 10 + offset * 2 );
-        drawLine( g[85], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[85], offset + 8, offset + 0, offset + 12, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[85], offset + 2, offset + 1, offset + 2, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[85], offset + 10, offset + 1, offset + 10, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[85], offset + 4, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
-        setPixel( g[85], offset + 3, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[85], offset + 9, offset + 8, buttonGoodReleasedColor );
-
-        // V
-        resizeGlyph( g[86], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[86], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[86], offset + 6, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[86], offset + 2, offset + 1, offset + 5, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[86], offset + 8, offset + 1, offset + 6, offset + 7, buttonGoodReleasedColor );
-
-        // W
-        resizeGlyph( g[87], 17 + offset * 2, 10 + offset * 2 );
-        drawLine( g[87], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[87], offset + 7, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[87], offset + 12, offset + 0, offset + 16, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[87], offset + 2, offset + 1, offset + 5, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[87], offset + 8, offset + 1, offset + 6, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[87], offset + 9, offset + 3, offset + 10, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[87], offset + 14, offset + 1, offset + 11, offset + 9, buttonGoodReleasedColor );
-
-        // X
-        resizeGlyph( g[88], 12 + offset * 2, 10 + offset * 2 );
-        drawLine( g[88], offset + 0, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[88], offset + 8, offset + 0, offset + 11, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[88], offset + 0, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[88], offset + 8, offset + 9, offset + 11, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[88], offset + 2, offset + 1, offset + 9, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[88], offset + 2, offset + 8, offset + 9, offset + 1, buttonGoodReleasedColor );
-
-        // Y
-        resizeGlyph( g[89], 11 + offset * 2, 10 + offset * 2 );
-        drawLine( g[89], offset + 0, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[89], offset + 7, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[89], offset + 2, offset + 1, offset + 4, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[89], offset + 6, offset + 3, offset + 8, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[89], offset + 5, offset + 4, offset + 5, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[89], offset + 3, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-
-        // Z
-        resizeGlyph( g[90], 9 + offset * 2, 10 + offset * 2 );
-        drawLine( g[90], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[90], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[90], offset + 7, offset + 1, offset + 0, offset + 8, buttonGoodReleasedColor );
-        setPixel( g[90], offset + 0, offset + 1, buttonGoodReleasedColor );
-        setPixel( g[90], offset + 8, offset + 8, buttonGoodReleasedColor );
-
-        // [
-        resizeGlyph( g[91], 4 + offset * 2, 10 + offset * 2 );
-        drawLine( g[91], offset + 0, offset + 0, offset + 0, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[91], offset + 1, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[91], offset + 1, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
-
-        /* \ */
-        resizeGlyph( g[92], 4 + offset * 2, 10 + offset * 2 );
-        drawLine( g[92], offset + 0, offset + 0, offset + 3, offset + 9, buttonGoodReleasedColor );
-
-        // ]
-        resizeGlyph( g[93], 4 + offset * 2, 10 + offset * 2 );
-        drawLine( g[93], offset + 3, offset + 0, offset + 3, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[93], offset + 0, offset + 0, offset + 2, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[93], offset + 0, offset + 9, offset + 2, offset + 9, buttonGoodReleasedColor );
-
-        // ^
-        resizeGlyph( g[94], 5 + offset * 2, 3 + offset * 2 );
-        drawLine( g[94], offset + 0, offset + 2, offset + 2, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[94], offset + 3, offset + 1, offset + 4, offset + 2, buttonGoodReleasedColor );
-
-        // _
-        resizeGlyph( g[95], 8 + offset * 2, 11 + offset * 2 );
-        drawLine( g[95], offset + 0, offset + 10, offset + 7, offset + 10, buttonGoodReleasedColor );
-
-        // | - replaced with Caps Lock symbol for virtual keyboard
-        // TODO: put the Caps Lock symbol to a special font to not replace any other ASCII character.
-        resizeGlyph( g[124], 11 + offset * 2, 11 + offset * 2 );
-        setPixel( g[124], offset + 5, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 4, offset + 1, offset + 6, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 3, offset + 2, offset + 7, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 2, offset + 3, offset + 8, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 1, offset + 4, offset + 9, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 0, offset + 5, offset + 10, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 3, offset + 6, offset + 7, offset + 6, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 3, offset + 7, offset + 7, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 3, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[124], offset + 3, offset + 10, offset + 7, offset + 10, buttonGoodReleasedColor );
-
-        // ~ - replaced with Backspace symbol (<x]) for virtual keyboard
-        // TODO: put the Backspace symbol to a special font to not replace any other ASCII character.
-        resizeGlyph( g[126], 17 + offset * 2, 9 + offset * 2 );
-        setPixel( g[126], offset + 0, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[126], offset + 1, offset + 3, offset + 1, offset + 5, buttonGoodReleasedColor );
-        drawLine( g[126], offset + 2, offset + 2, offset + 2, offset + 6, buttonGoodReleasedColor );
-        drawLine( g[126], offset + 3, offset + 1, offset + 3, offset + 7, buttonGoodReleasedColor );
-        fillRect( g[126], offset + 4, offset + 0, 13, 9, buttonGoodReleasedColor );
-        drawLine( g[126], offset + 6, offset + 1, offset + 12, offset + 7, 12 );
-        drawLine( g[126], offset + 7, offset + 1, offset + 13, offset + 7, 12 );
-        drawLine( g[126], offset + 12, offset + 1, offset + 6, offset + 7, 12 );
-        drawLine( g[126], offset + 13, offset + 1, offset + 7, offset + 7, 12 );
-
-        // Replaced with Change Language symbol for virtual keyboard
-        // TODO: put the Change Language symbol to a special font to not replace any other ASCII character.
-        resizeGlyph( g[127], 14 + offset * 2, 13 + offset * 2 );
-        setGlyphPosition( g[127], buttonFontOffset.x, buttonFontOffset.y - 2 );
-        drawLine( g[127], offset + 4, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 1, offset + 2, offset + 2, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 1, offset + 3, offset + 3, offset + 1, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 10, offset + 1, offset + 12, offset + 3, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 11, offset + 1, offset + 12, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 0, offset + 4, offset + 13, offset + 4, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 0, offset + 8, offset + 13, offset + 8, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 1, offset + 9, offset + 3, offset + 11, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 1, offset + 10, offset + 2, offset + 11, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 4, offset + 12, offset + 9, offset + 12, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 10, offset + 11, offset + 12, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 11, offset + 11, offset + 12, offset + 10, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 4, offset + 3, offset + 4, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 9, offset + 3, offset + 9, offset + 9, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 5, offset + 1, offset + 5, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 8, offset + 1, offset + 8, offset + 2, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 5, offset + 10, offset + 5, offset + 11, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 8, offset + 10, offset + 8, offset + 11, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 0, offset + 5, offset + 0, offset + 7, buttonGoodReleasedColor );
-        drawLine( g[127], offset + 13, offset + 5, offset + 13, offset + 7, buttonGoodReleasedColor );
+    // Button font does not exist in the original game assets but we can regenerate it from scratch.
+    // All letters in buttons have some variations in colors but overall shapes are the same.
+    // We want to standardize the font and to use one approach to generate letters.
+    // The shape of the letter is defined only by one color (in general). The rest of information is generated from
+    // transformations and contours.
+    //
+    // Another essential difference from normal fonts is that button font has only uppercase letters.
+    // This means that we need to generate only 26 letter of English alphabet, 10 digits and few special
+    // characters, totalling in about 50 symbols. The downside of this font is that code is necessary for
+    // the generation of released and pressed states of each letter.
+
+    // We need 2 pixels from all sides of a letter to add extra effects.
+    const int32_t offset = 2;
+
+    // Since all symbols have -1 shift by X axis to avoid any issues with alignment we need to makes all images at least
+    // 1 pixel in size. These images are completely transparent.
+    for ( ButtonGlyph & letter : g ) {
+        resizeGlyph( letter, 1, 1 );
+
+        setGlyphPosition( letter, buttonFontOffset.x, buttonFontOffset.y );
+    }
+    // Address symbols that should have even less space to neighboring symbols.
+    setGlyphPosition( g[33], buttonFontOffset.x - 1, buttonFontOffset.y );
+    setGlyphPosition( g[45], buttonFontOffset.x - 2, buttonFontOffset.y );
+    setGlyphPosition( g[46], buttonFontOffset.x - 1, buttonFontOffset.y );
+    setGlyphPosition( g[58], buttonFontOffset.x - 2, buttonFontOffset.y );
+    setGlyphPosition( g[59], buttonFontOffset.x - 1, buttonFontOffset.y );
+    setGlyphPosition( g[63], buttonFontOffset.x - 1, buttonFontOffset.y );
+    setGlyphPosition( g[65], buttonFontOffset.x - 1, buttonFontOffset.y );
+    setGlyphPosition( g[86], buttonFontOffset.x - 1, buttonFontOffset.y );
+    setGlyphPosition( g[89], buttonFontOffset.x - 1, buttonFontOffset.y );
+
+    // !
+    resizeGlyph( g[33], 2 + offset * 2, 10 + offset * 2 );
+    drawLine( g[33], offset + 0, offset + 0, offset + 0, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[33], offset + 1, offset + 0, offset + 1, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[33], offset + 0, offset + 8, offset + 0, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[33], offset + 1, offset + 8, offset + 1, offset + 9, buttonGoodReleasedColor );
+
+    // "
+    resizeGlyph( g[34], 6 + offset * 2, 10 + offset * 2 );
+    drawLine( g[34], offset + 1, offset + 0, offset + 1, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[34], offset + 5, offset + 0, offset + 5, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[34], offset + 0, offset + 0, buttonGoodReleasedColor );
+    setPixel( g[34], offset + 4, offset + 0, buttonGoodReleasedColor );
+
+    // #
+    resizeGlyph( g[35], 10 + offset * 2, 10 + offset * 2 );
+    drawLine( g[35], offset + 1, offset + 3, offset + 9, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[35], offset + 0, offset + 6, offset + 8, offset + 6, buttonGoodReleasedColor );
+    drawLine( g[35], offset + 4, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[35], offset + 7, offset + 0, offset + 5, offset + 9, buttonGoodReleasedColor );
+
+    // %
+    resizeGlyph( g[37], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[37], offset + 6, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 1, offset + 0, offset + 2, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 1, offset + 3, offset + 2, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 3, offset + 1, offset + 3, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 7, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 7, offset + 6, offset + 6, offset + 6, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 8, offset + 8, offset + 8, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[37], offset + 5, offset + 8, offset + 5, offset + 7, buttonGoodReleasedColor );
+
+    // &
+    resizeGlyph( g[38], 8 + offset * 2, 10 + offset * 2 );
+    drawLine( g[38], offset + 2, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 1, offset + 1, offset + 1, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 4, offset + 1, offset + 4, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 2, offset + 3, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 3, offset + 3, offset + 1, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 0, offset + 6, offset + 0, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 1, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[38], offset + 5, offset + 8, offset + 7, offset + 5, buttonGoodReleasedColor );
+
+    // '
+    resizeGlyph( g[39], 2 + offset * 2, 10 + offset * 2 );
+    drawLine( g[39], offset + 1, offset + 0, offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[39], offset + 0, offset + 0, buttonGoodReleasedColor );
+
+    // (
+    resizeGlyph( g[40], 3 + offset * 2, 10 + offset * 2 );
+    drawLine( g[40], offset + 0, offset + 3, offset + 0, offset + 6, buttonGoodReleasedColor );
+    drawLine( g[40], offset + 1, offset + 1, offset + 1, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[40], offset + 1, offset + 7, offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[40], offset + 2, offset + 0, buttonGoodReleasedColor );
+    setPixel( g[40], offset + 2, offset + 9, buttonGoodReleasedColor );
+
+    // )
+    resizeGlyph( g[41], 3 + offset * 2, 10 + offset * 2 );
+    drawLine( g[41], offset + 2, offset + 3, offset + 2, offset + 6, buttonGoodReleasedColor );
+    drawLine( g[41], offset + 1, offset + 1, offset + 1, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[41], offset + 1, offset + 7, offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[41], offset + 0, offset + 0, buttonGoodReleasedColor );
+    setPixel( g[41], offset + 0, offset + 9, buttonGoodReleasedColor );
+
+    //*
+    resizeGlyph( g[42], 5 + offset * 2, 10 + offset * 2 );
+    drawLine( g[42], offset + 2, offset + 0, offset + 2, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[42], offset + 0, offset + 1, offset + 4, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[42], offset + 0, offset + 4, offset + 4, offset + 1, buttonGoodReleasedColor );
+
+    // +
+    resizeGlyph( g[43], 5 + offset * 2, 10 + offset * 2 );
+    drawLine( g[43], offset + 0, offset + 5, offset + 4, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[43], offset + 2, offset + 3, offset + 2, offset + 7, buttonGoodReleasedColor );
+
+    // ,
+    resizeGlyph( g[44], 3 + offset * 2, 11 + offset * 2 );
+    drawLine( g[44], offset + 1, offset + 8, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[44], offset + 1, offset + 9, offset + 2, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[44], offset + 0, offset + 10, offset + 1, offset + 10, buttonGoodReleasedColor );
+
+    // -
+    resizeGlyph( g[45], 6 + offset * 2, 6 + offset * 2 );
+    drawLine( g[45], offset + 0, offset + 5, offset + 5, offset + 5, buttonGoodReleasedColor );
+
+    // .
+    resizeGlyph( g[46], 2 + offset * 2, 10 + offset * 2 );
+    drawLine( g[46], offset + 0, offset + 8, offset + 1, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[46], offset + 0, offset + 9, offset + 1, offset + 9, buttonGoodReleasedColor );
+
+    // /
+    resizeGlyph( g[47], 4 + offset * 2, 10 + offset * 2 );
+    drawLine( g[47], offset + 3, offset + 0, offset + 0, offset + 9, buttonGoodReleasedColor );
+
+    // 0
+    resizeGlyph( g[48], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[48], offset + 2, offset + 0, offset + 6, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[48], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[48], offset + 2, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[48], offset + 8, offset + 2, offset + 8, offset + 7, buttonGoodReleasedColor );
+    setPixel( g[48], offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[48], offset + 7, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[48], offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[48], offset + 7, offset + 8, buttonGoodReleasedColor );
+
+    // 1
+    resizeGlyph( g[49], 5 + offset * 2, 10 + offset * 2 );
+    drawLine( g[49], offset + 2, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[49], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[49], offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[49], offset + 0, offset + 2, buttonGoodReleasedColor );
+
+    // 2
+    resizeGlyph( g[50], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[50], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[50], offset + 6, offset + 1, offset + 6, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[50], offset + 5, offset + 4, offset + 0, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[50], offset + 1, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[50], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
+    setPixel( g[50], offset + 6, offset + 8, buttonGoodReleasedColor );
+
+    // 3
+    resizeGlyph( g[51], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[51], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[51], offset + 6, offset + 1, offset + 6, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[51], offset + 2, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[51], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[51], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[51], offset + 0, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[51], offset + 0, offset + 8, buttonGoodReleasedColor );
+
+    // 4
+    resizeGlyph( g[52], 8 + offset * 2, 10 + offset * 2 );
+    drawLine( g[52], offset + 0, offset + 4, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[52], offset + 5, offset + 0, offset + 5, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[52], offset + 5, offset + 6, offset + 5, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[52], offset + 0, offset + 5, offset + 7, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[52], offset + 3, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+
+    // 5
+    resizeGlyph( g[53], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[53], offset + 0, offset + 0, offset + 6, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[53], offset + 0, offset + 1, offset + 0, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[53], offset + 1, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[53], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[53], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[53], offset + 0, offset + 8, buttonGoodReleasedColor );
+
+    // 6
+    resizeGlyph( g[54], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[54], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[54], offset + 0, offset + 1, offset + 0, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[54], offset + 1, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[54], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[54], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[54], offset + 6, offset + 1, buttonGoodReleasedColor );
+
+    // 7
+    resizeGlyph( g[55], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[55], offset + 0, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[55], offset + 6, offset + 0, offset + 2, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[55], offset + 0, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[55], offset + 1, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[55], offset + 3, offset + 9, buttonGoodReleasedColor );
+
+    // 8
+    resizeGlyph( g[56], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[56], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[56], offset + 0, offset + 1, offset + 0, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[56], offset + 6, offset + 1, offset + 6, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[56], offset + 1, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[56], offset + 0, offset + 5, offset + 0, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[56], offset + 6, offset + 5, offset + 6, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[56], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
+
+    // 9
+    resizeGlyph( g[57], 7 + offset * 2, 10 + offset * 2 );
+    drawLine( g[57], offset + 1, offset + 0, offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[57], offset + 0, offset + 1, offset + 0, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[57], offset + 6, offset + 1, offset + 6, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[57], offset + 1, offset + 5, offset + 5, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[57], offset + 1, offset + 9, offset + 5, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[57], offset + 0, offset + 8, buttonGoodReleasedColor );
+
+    // :
+    resizeGlyph( g[58], 2 + offset * 2, 10 + offset * 2 );
+    drawLine( g[58], offset + 0, offset + 3, offset + 1, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[58], offset + 0, offset + 4, offset + 1, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[58], offset + 0, offset + 8, offset + 1, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[58], offset + 0, offset + 9, offset + 1, offset + 9, buttonGoodReleasedColor );
+
+    // ;
+    resizeGlyph( g[59], 3 + offset * 2, 11 + offset * 2 );
+    drawLine( g[59], offset + 1, offset + 3, offset + 2, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[59], offset + 1, offset + 4, offset + 2, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[59], offset + 1, offset + 8, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[59], offset + 1, offset + 9, offset + 2, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[59], offset + 0, offset + 10, offset + 1, offset + 10, buttonGoodReleasedColor );
+
+    // <
+    resizeGlyph( g[60], 4 + offset * 2, 10 + offset * 2 );
+    drawLine( g[60], offset + 3, offset + 2, offset + 0, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[60], offset + 3, offset + 8, offset + 1, offset + 6, buttonGoodReleasedColor );
+
+    // =
+    resizeGlyph( g[61], 6 + offset * 2, 8 + offset * 2 );
+    drawLine( g[61], offset + 0, offset + 3, offset + 5, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[61], offset + 0, offset + 7, offset + 5, offset + 7, buttonGoodReleasedColor );
+
+    // >
+    resizeGlyph( g[62], 4 + offset * 2, 10 + offset * 2 );
+    drawLine( g[62], offset + 0, offset + 2, offset + 3, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[62], offset + 0, offset + 8, offset + 2, offset + 6, buttonGoodReleasedColor );
+
+    // ?
+    resizeGlyph( g[63], 6 + offset * 2, 10 + offset * 2 );
+    drawLine( g[63], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[63], offset + 1, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[63], offset + 5, offset + 1, offset + 5, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[63], offset + 4, offset + 3, offset + 3, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[63], offset + 2, offset + 8, offset + 3, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[63], offset + 2, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
+
+    // A
+    resizeGlyph( g[65], 13 + offset * 2, 10 + offset * 2 );
+    drawLine( g[65], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[65], offset + 8, offset + 9, offset + 12, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[65], offset + 5, offset + 5, offset + 8, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[65], offset + 2, offset + 8, offset + 4, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[65], offset + 7, offset + 1, offset + 10, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[65], offset + 4, offset + 4, buttonGoodReleasedColor );
+    setPixel( g[65], offset + 5, offset + 3, buttonGoodReleasedColor );
+    setPixel( g[65], offset + 5, offset + 2, buttonGoodReleasedColor );
+    setPixel( g[65], offset + 6, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[65], offset + 6, offset + 0, buttonGoodReleasedColor );
+
+    // B
+    resizeGlyph( g[66], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[66], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[66], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[66], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[66], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[66], offset + 10, offset + 2, offset + 10, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[66], offset + 10, offset + 6, offset + 10, offset + 7, buttonGoodReleasedColor );
+    setPixel( g[66], offset + 9, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[66], offset + 9, offset + 1, buttonGoodReleasedColor );
+
+    // C
+    resizeGlyph( g[67], 10 + offset * 2, 10 + offset * 2 );
+    drawLine( g[67], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[67], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[67], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[67], offset + 9, offset + 0, offset + 9, offset + 2, buttonGoodReleasedColor );
+    setPixel( g[67], offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[67], offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[67], offset + 8, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[67], offset + 8, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[67], offset + 9, offset + 7, buttonGoodReleasedColor );
+
+    // D
+    resizeGlyph( g[68], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[68], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[68], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[68], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[68], offset + 10, offset + 2, offset + 10, offset + 7, buttonGoodReleasedColor );
+    setPixel( g[68], offset + 9, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[68], offset + 9, offset + 8, buttonGoodReleasedColor );
+
+    // E
+    resizeGlyph( g[69], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[69], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[69], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[69], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[69], offset + 3, offset + 4, offset + 6, offset + 4, buttonGoodReleasedColor );
+    setPixel( g[69], offset + 8, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[69], offset + 8, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[69], offset + 6, offset + 3, buttonGoodReleasedColor );
+    setPixel( g[69], offset + 6, offset + 5, buttonGoodReleasedColor );
+
+    // F
+    resizeGlyph( g[70], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[70], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[70], offset + 0, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[70], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[70], offset + 3, offset + 4, offset + 6, offset + 4, buttonGoodReleasedColor );
+    setPixel( g[70], offset + 8, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[70], offset + 6, offset + 3, buttonGoodReleasedColor );
+    setPixel( g[70], offset + 6, offset + 5, buttonGoodReleasedColor );
+
+    // G
+    resizeGlyph( g[71], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[71], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[71], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[71], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[71], offset + 7, offset + 5, offset + 10, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[71], offset + 9, offset + 0, offset + 9, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[71], offset + 9, offset + 6, offset + 9, offset + 7, buttonGoodReleasedColor );
+    setPixel( g[71], offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[71], offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[71], offset + 8, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[71], offset + 8, offset + 8, buttonGoodReleasedColor );
+
+    // H
+    resizeGlyph( g[72], 13 + offset * 2, 10 + offset * 2 );
+    drawLine( g[72], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[72], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[72], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[72], offset + 8, offset + 0, offset + 12, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[72], offset + 8, offset + 9, offset + 12, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[72], offset + 10, offset + 1, offset + 10, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[72], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
+
+    // I
+    resizeGlyph( g[73], 5 + offset * 2, 10 + offset * 2 );
+    drawLine( g[73], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[73], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[73], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+
+    // J
+    resizeGlyph( g[74], 8 + offset * 2, 10 + offset * 2 );
+    drawLine( g[74], offset + 3, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[74], offset + 1, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[74], offset + 5, offset + 1, offset + 5, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[74], offset + 0, offset + 7, offset + 0, offset + 8, buttonGoodReleasedColor );
+
+    // K
+    resizeGlyph( g[75], 12 + offset * 2, 10 + offset * 2 );
+    drawLine( g[75], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 3, offset + 4, offset + 5, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 6, offset + 3, offset + 8, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 6, offset + 5, offset + 9, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 7, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[75], offset + 8, offset + 9, offset + 11, offset + 9, buttonGoodReleasedColor );
+
+    // L
+    resizeGlyph( g[76], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[76], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[76], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[76], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[76], offset + 8, offset + 8, buttonGoodReleasedColor );
+
+    // M
+    resizeGlyph( g[77], 15 + offset * 2, 10 + offset * 2 );
+    drawLine( g[77], offset + 0, offset + 0, offset + 2, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 2, offset + 0, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 3, offset + 1, offset + 7, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 8, offset + 4, offset + 11, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 12, offset + 1, offset + 12, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 12, offset + 0, offset + 14, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[77], offset + 10, offset + 9, offset + 14, offset + 9, buttonGoodReleasedColor );
+
+    // N
+    resizeGlyph( g[78], 14 + offset * 2, 10 + offset * 2 );
+    drawLine( g[78], offset + 0, offset + 0, offset + 1, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[78], offset + 2, offset + 0, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[78], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[78], offset + 3, offset + 1, offset + 10, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[78], offset + 9, offset + 0, offset + 13, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[78], offset + 11, offset + 0, offset + 11, offset + 9, buttonGoodReleasedColor );
+
+    // O
+    resizeGlyph( g[79], 10 + offset * 2, 10 + offset * 2 );
+    drawLine( g[79], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[79], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[79], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[79], offset + 9, offset + 2, offset + 9, offset + 7, buttonGoodReleasedColor );
+    setPixel( g[79], offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[79], offset + 8, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[79], offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[79], offset + 8, offset + 8, buttonGoodReleasedColor );
+
+    // P
+    resizeGlyph( g[80], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[80], offset + 0, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[80], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[80], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[80], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[80], offset + 10, offset + 1, offset + 10, offset + 4, buttonGoodReleasedColor );
+
+    // Q
+    resizeGlyph( g[81], 11 + offset * 2, 11 + offset * 2 );
+    drawLine( g[81], offset + 2, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[81], offset + 0, offset + 2, offset + 0, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[81], offset + 2, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[81], offset + 9, offset + 2, offset + 9, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[81], offset + 4, offset + 7, offset + 5, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[81], offset + 6, offset + 7, offset + 9, offset + 10, buttonGoodReleasedColor );
+    drawLine( g[81], offset + 10, offset + 10, offset + 11, offset + 10, buttonGoodReleasedColor );
+    setPixel( g[81], offset + 1, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[81], offset + 8, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[81], offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[81], offset + 8, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[81], offset + 12, offset + 9, buttonGoodReleasedColor );
+
+    // R
+    resizeGlyph( g[82], 12 + offset * 2, 10 + offset * 2 );
+    drawLine( g[82], offset + 0, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[82], offset + 0, offset + 9, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[82], offset + 8, offset + 9, offset + 11, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[82], offset + 3, offset + 5, offset + 9, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[82], offset + 2, offset + 1, offset + 2, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[82], offset + 10, offset + 1, offset + 10, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[82], offset + 7, offset + 6, offset + 9, offset + 8, buttonGoodReleasedColor );
+
+    // S
+    resizeGlyph( g[83], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[83], offset + 1, offset + 0, offset + 7, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[83], offset + 0, offset + 1, offset + 0, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[83], offset + 1, offset + 4, offset + 7, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[83], offset + 8, offset + 5, offset + 8, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[83], offset + 1, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[83], offset + 0, offset + 8, offset + 1, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[83], offset + 8, offset + 1, buttonGoodReleasedColor );
+
+    // T
+    resizeGlyph( g[84], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[84], offset + 0, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[84], offset + 5, offset + 1, offset + 5, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[84], offset + 0, offset + 1, offset + 0, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[84], offset + 10, offset + 1, offset + 10, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[84], offset + 4, offset + 9, offset + 6, offset + 9, buttonGoodReleasedColor );
+
+    // U
+    resizeGlyph( g[85], 13 + offset * 2, 10 + offset * 2 );
+    drawLine( g[85], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[85], offset + 8, offset + 0, offset + 12, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[85], offset + 2, offset + 1, offset + 2, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[85], offset + 10, offset + 1, offset + 10, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[85], offset + 4, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
+    setPixel( g[85], offset + 3, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[85], offset + 9, offset + 8, buttonGoodReleasedColor );
+
+    // V
+    resizeGlyph( g[86], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[86], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[86], offset + 6, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[86], offset + 2, offset + 1, offset + 5, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[86], offset + 8, offset + 1, offset + 6, offset + 7, buttonGoodReleasedColor );
+
+    // W
+    resizeGlyph( g[87], 17 + offset * 2, 10 + offset * 2 );
+    drawLine( g[87], offset + 0, offset + 0, offset + 4, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[87], offset + 7, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[87], offset + 12, offset + 0, offset + 16, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[87], offset + 2, offset + 1, offset + 5, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[87], offset + 8, offset + 1, offset + 6, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[87], offset + 9, offset + 3, offset + 10, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[87], offset + 14, offset + 1, offset + 11, offset + 9, buttonGoodReleasedColor );
+
+    // X
+    resizeGlyph( g[88], 12 + offset * 2, 10 + offset * 2 );
+    drawLine( g[88], offset + 0, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[88], offset + 8, offset + 0, offset + 11, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[88], offset + 0, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[88], offset + 8, offset + 9, offset + 11, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[88], offset + 2, offset + 1, offset + 9, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[88], offset + 2, offset + 8, offset + 9, offset + 1, buttonGoodReleasedColor );
+
+    // Y
+    resizeGlyph( g[89], 11 + offset * 2, 10 + offset * 2 );
+    drawLine( g[89], offset + 0, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[89], offset + 7, offset + 0, offset + 10, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[89], offset + 2, offset + 1, offset + 4, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[89], offset + 6, offset + 3, offset + 8, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[89], offset + 5, offset + 4, offset + 5, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[89], offset + 3, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+
+    // Z
+    resizeGlyph( g[90], 9 + offset * 2, 10 + offset * 2 );
+    drawLine( g[90], offset + 0, offset + 0, offset + 8, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[90], offset + 0, offset + 9, offset + 8, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[90], offset + 7, offset + 1, offset + 0, offset + 8, buttonGoodReleasedColor );
+    setPixel( g[90], offset + 0, offset + 1, buttonGoodReleasedColor );
+    setPixel( g[90], offset + 8, offset + 8, buttonGoodReleasedColor );
+
+    // [
+    resizeGlyph( g[91], 4 + offset * 2, 10 + offset * 2 );
+    drawLine( g[91], offset + 0, offset + 0, offset + 0, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[91], offset + 1, offset + 0, offset + 3, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[91], offset + 1, offset + 9, offset + 3, offset + 9, buttonGoodReleasedColor );
+
+    /* \ */
+    resizeGlyph( g[92], 4 + offset * 2, 10 + offset * 2 );
+    drawLine( g[92], offset + 0, offset + 0, offset + 3, offset + 9, buttonGoodReleasedColor );
+
+    // ]
+    resizeGlyph( g[93], 4 + offset * 2, 10 + offset * 2 );
+    drawLine( g[93], offset + 3, offset + 0, offset + 3, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[93], offset + 0, offset + 0, offset + 2, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[93], offset + 0, offset + 9, offset + 2, offset + 9, buttonGoodReleasedColor );
+
+    // ^
+    resizeGlyph( g[94], 5 + offset * 2, 3 + offset * 2 );
+    drawLine( g[94], offset + 0, offset + 2, offset + 2, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[94], offset + 3, offset + 1, offset + 4, offset + 2, buttonGoodReleasedColor );
+
+    // _
+    resizeGlyph( g[95], 8 + offset * 2, 11 + offset * 2 );
+    drawLine( g[95], offset + 0, offset + 10, offset + 7, offset + 10, buttonGoodReleasedColor );
+
+    // | - replaced with Caps Lock symbol for virtual keyboard
+    // TODO: put the Caps Lock symbol to a special font to not replace any other ASCII character.
+    resizeGlyph( g[124], 11 + offset * 2, 11 + offset * 2 );
+    setPixel( g[124], offset + 5, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 4, offset + 1, offset + 6, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 3, offset + 2, offset + 7, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 2, offset + 3, offset + 8, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 1, offset + 4, offset + 9, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 0, offset + 5, offset + 10, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 3, offset + 6, offset + 7, offset + 6, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 3, offset + 7, offset + 7, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 3, offset + 9, offset + 7, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[124], offset + 3, offset + 10, offset + 7, offset + 10, buttonGoodReleasedColor );
+
+    // ~ - replaced with Backspace symbol (<x]) for virtual keyboard
+    // TODO: put the Backspace symbol to a special font to not replace any other ASCII character.
+    resizeGlyph( g[126], 17 + offset * 2, 9 + offset * 2 );
+    setPixel( g[126], offset + 0, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[126], offset + 1, offset + 3, offset + 1, offset + 5, buttonGoodReleasedColor );
+    drawLine( g[126], offset + 2, offset + 2, offset + 2, offset + 6, buttonGoodReleasedColor );
+    drawLine( g[126], offset + 3, offset + 1, offset + 3, offset + 7, buttonGoodReleasedColor );
+    fillRect( g[126], offset + 4, offset + 0, 13, 9, buttonGoodReleasedColor );
+    drawLine( g[126], offset + 6, offset + 1, offset + 12, offset + 7, 12 );
+    drawLine( g[126], offset + 7, offset + 1, offset + 13, offset + 7, 12 );
+    drawLine( g[126], offset + 12, offset + 1, offset + 6, offset + 7, 12 );
+    drawLine( g[126], offset + 13, offset + 1, offset + 7, offset + 7, 12 );
+
+    // Replaced with Change Language symbol for virtual keyboard
+    // TODO: put the Change Language symbol to a special font to not replace any other ASCII character.
+    resizeGlyph( g[127], 14 + offset * 2, 13 + offset * 2 );
+    setGlyphPosition( g[127], buttonFontOffset.x, buttonFontOffset.y - 2 );
+    drawLine( g[127], offset + 4, offset + 0, offset + 9, offset + 0, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 1, offset + 2, offset + 2, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 1, offset + 3, offset + 3, offset + 1, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 10, offset + 1, offset + 12, offset + 3, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 11, offset + 1, offset + 12, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 0, offset + 4, offset + 13, offset + 4, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 0, offset + 8, offset + 13, offset + 8, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 1, offset + 9, offset + 3, offset + 11, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 1, offset + 10, offset + 2, offset + 11, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 4, offset + 12, offset + 9, offset + 12, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 10, offset + 11, offset + 12, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 11, offset + 11, offset + 12, offset + 10, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 4, offset + 3, offset + 4, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 9, offset + 3, offset + 9, offset + 9, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 5, offset + 1, offset + 5, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 8, offset + 1, offset + 8, offset + 2, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 5, offset + 10, offset + 5, offset + 11, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 8, offset + 10, offset + 8, offset + 11, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 0, offset + 5, offset + 0, offset + 7, buttonGoodReleasedColor );
+    drawLine( g[127], offset + 13, offset + 5, offset + 13, offset + 7, buttonGoodReleasedColor );
 }
 
 // Port of fheroes2::Copy (image.cpp): copies both color and transform without blending.
-void copyGlyphPart( const ButtonGlyph & src, int inX, int inY, ButtonGlyph & out, int outX, int outY, int width, int height )
+void copyGlyphPart( const ButtonGlyph & src, int inX, int inY, ButtonGlyph & out, int outX, int outY, int width,
+                    int height )
 {
     for ( int y = 0; y < height; ++y ) {
         const int sy = inY + y;
@@ -1002,7 +983,8 @@ void flipGlyphHorizontal( const ButtonGlyph & src, ButtonGlyph & dst )
 }
 
 // Port of fheroes2::Flip: copies a region with mirroring along the axes.
-void flipRegion( const ButtonGlyph & src, int inX, int inY, ButtonGlyph & out, int outX, int outY, int width, int height, bool horizontal, bool vertical )
+void flipRegion( const ButtonGlyph & src, int inX, int inY, ButtonGlyph & out, int outX, int outY, int width,
+                 int height, bool horizontal, bool vertical )
 {
     for ( int y = 0; y < height; ++y ) {
         const int sy = inY + y;
@@ -1083,7 +1065,8 @@ void generateCP1251GoodButtonFont( std::array<ButtonGlyph, 256> & g )
 
     // E with two dots above.
     resizeGlyph( g[168], g[69].width - 1, g[69].height + 3 );
-    copyGlyphPart( g[69], offset + 1, offset + 0, g[168], offset + 0, offset + 3, g[69].width - 1 - offset * 2, g[69].height - offset * 2 );
+    copyGlyphPart( g[69], offset + 1, offset + 0, g[168], offset + 0, offset + 3, g[69].width - 1 - offset * 2,
+                   g[69].height - offset * 2 );
     setPixel( g[168], offset + 3, offset + 1, buttonGoodReleasedColor );
     setPixel( g[168], offset + 6, offset + 1, buttonGoodReleasedColor );
 
@@ -1430,10 +1413,7 @@ uint8_t applyTransformTable( uint8_t colorId, uint8_t transformId )
     return transformRows[transformId - FIRST_TRANSFORM_ROW][colorId];
 }
 
-int buttonFontHeight()
-{
-    return BUTTON_FONT_HEIGHT;
-}
+int buttonFontHeight() { return BUTTON_FONT_HEIGHT; }
 
 int buttonTextWidth( const std::string & text )
 {
@@ -1468,7 +1448,8 @@ bool buttonFontSupports( const std::string & text )
     return true;
 }
 
-void drawButtonText( uint8_t * image, const int bufWidth, const int bufHeight, const int x, const int y, const std::string & text, const bool pressed )
+void drawButtonText( uint8_t * image, const int bufWidth, const int bufHeight, const int x, const int y,
+                     const std::string & text, const bool pressed )
 {
     if ( image == nullptr || bufWidth <= 0 || bufHeight <= 0 )
         return;

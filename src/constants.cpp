@@ -80,39 +80,33 @@ const std::map<int, MonsterInfo> MONSTERS = {
 };
 
 const std::map<int, std::string> HEROES = {
-    { 1, "Lord Kilburn" }, { 2, "Sir Gallant" }, { 3, "Ector" }, { 4, "Gwenneth" }, { 5, "Tyro" },
-    { 6, "Ambrose" }, { 7, "Ruby" }, { 8, "Maximus" }, { 9, "Dimitry" }, { 10, "Thundax" },
-    { 11, "Fineous" }, { 12, "Jojosh" }, { 13, "Crag Hack" }, { 14, "Jezebel" }, { 15, "Jaclyn" },
-    { 16, "Ergon" }, { 17, "Tsabu" }, { 18, "Atlas" }, { 19, "Astra" }, { 20, "Natasha" },
-    { 21, "Troyan" }, { 22, "Vatawna" }, { 23, "Rebecca" }, { 24, "Gem" }, { 25, "Ariel" },
-    { 26, "Carlawn" }, { 27, "Luna" }, { 28, "Arie" }, { 29, "Alamar" }, { 30, "Vesper" },
-    { 31, "Crodo" }, { 32, "Barok" }, { 33, "Kastore" }, { 34, "Agar" }, { 35, "Falagar" },
-    { 36, "Wrathmont" }, { 37, "Myra" }, { 38, "Flint" }, { 39, "Dawn" }, { 40, "Halon" },
-    { 41, "Myrini" }, { 42, "Wilfrey" }, { 43, "Sarakin" }, { 44, "Kalindra" }, { 45, "Mandigal" },
-    { 46, "Zom" }, { 47, "Darlana" }, { 48, "Zam" }, { 49, "Ranloo" }, { 50, "Charity" },
-    { 51, "Rialdo" }, { 52, "Roxana" }, { 53, "Sandro" }, { 54, "Celia" }, { 55, "Roland" },
-    { 56, "Lord Corlagon" }, { 57, "Sister Eliza" }, { 58, "Archibald" }, { 59, "Lord Halton" },
-    { 60, "Brother Brax" }, { 61, "Solmyr" }, { 62, "Dainwin" }, { 63, "Mog" }, { 64, "Uncle Ivan" },
-    { 65, "Joseph" }, { 66, "Gallavant" }, { 67, "Elderian" }, { 68, "Ceallach" }, { 69, "Drakonia" },
-    { 70, "Martine" }, { 71, "Jarkonas" },
+    { 1, "Lord Kilburn" },   { 2, "Sir Gallant" },   { 3, "Ector" },      { 4, "Gwenneth" },     { 5, "Tyro" },
+    { 6, "Ambrose" },        { 7, "Ruby" },          { 8, "Maximus" },    { 9, "Dimitry" },      { 10, "Thundax" },
+    { 11, "Fineous" },       { 12, "Jojosh" },       { 13, "Crag Hack" }, { 14, "Jezebel" },     { 15, "Jaclyn" },
+    { 16, "Ergon" },         { 17, "Tsabu" },        { 18, "Atlas" },     { 19, "Astra" },       { 20, "Natasha" },
+    { 21, "Troyan" },        { 22, "Vatawna" },      { 23, "Rebecca" },   { 24, "Gem" },         { 25, "Ariel" },
+    { 26, "Carlawn" },       { 27, "Luna" },         { 28, "Arie" },      { 29, "Alamar" },      { 30, "Vesper" },
+    { 31, "Crodo" },         { 32, "Barok" },        { 33, "Kastore" },   { 34, "Agar" },        { 35, "Falagar" },
+    { 36, "Wrathmont" },     { 37, "Myra" },         { 38, "Flint" },     { 39, "Dawn" },        { 40, "Halon" },
+    { 41, "Myrini" },        { 42, "Wilfrey" },      { 43, "Sarakin" },   { 44, "Kalindra" },    { 45, "Mandigal" },
+    { 46, "Zom" },           { 47, "Darlana" },      { 48, "Zam" },       { 49, "Ranloo" },      { 50, "Charity" },
+    { 51, "Rialdo" },        { 52, "Roxana" },       { 53, "Sandro" },    { 54, "Celia" },       { 55, "Roland" },
+    { 56, "Lord Corlagon" }, { 57, "Sister Eliza" }, { 58, "Archibald" }, { 59, "Lord Halton" }, { 60, "Brother Brax" },
+    { 61, "Solmyr" },        { 62, "Dainwin" },      { 63, "Mog" },       { 64, "Uncle Ivan" },  { 65, "Joseph" },
+    { 66, "Gallavant" },     { 67, "Elderian" },     { 68, "Ceallach" },  { 69, "Drakonia" },    { 70, "Martine" },
+    { 71, "Jarkonas" },
 };
 
 const std::map<int, PlayerColor> COLORS = {
-    { 0, { 0, "None" } },
-    { 1, { 1, "Blue" } },
-    { 2, { 2, "Green" } },
-    { 4, { 4, "Red" } },
-    { 8, { 8, "Yellow" } },
-    { 16, { 16, "Orange" } },
-    { 32, { 32, "Purple" } },
+    { 0, { 0, "None" } },   { 1, { 1, "Blue" } },     { 2, { 2, "Green" } },    { 4, { 4, "Red" } },
+    { 8, { 8, "Yellow" } }, { 16, { 16, "Orange" } }, { 32, { 32, "Purple" } },
 };
 
 // Secondary skills: id -> name (English msgid from fheroes2 skill.cpp GetName).
 const std::map<int, SkillInfo> SKILLS = {
-    { 1, { "Pathfinding" } }, { 2, { "Archery" } }, { 3, { "Logistics" } },
-    { 4, { "Scouting" } }, { 5, { "Diplomacy" } }, { 6, { "Navigation" } },
-    { 7, { "Leadership" } }, { 8, { "Wisdom" } }, { 9, { "Mysticism" } },
-    { 10, { "Luck" } }, { 11, { "Ballistics" } }, { 12, { "Eagle Eye" } },
+    { 1, { "Pathfinding" } }, { 2, { "Archery" } },    { 3, { "Logistics" } },   { 4, { "Scouting" } },
+    { 5, { "Diplomacy" } },   { 6, { "Navigation" } }, { 7, { "Leadership" } },  { 8, { "Wisdom" } },
+    { 9, { "Mysticism" } },   { 10, { "Luck" } },      { 11, { "Ballistics" } }, { 12, { "Eagle Eye" } },
     { 13, { "Necromancy" } }, { 14, { "Estates" } },
 };
 
@@ -305,10 +299,7 @@ const std::map<int, std::string> & heroDefaultNames() { return HEROES; }
 
 const std::map<int, PlayerColor> & playerColors() { return COLORS; }
 
-const std::map<int, SkillInfo> & skills()
-{
-    return SKILLS;
-}
+const std::map<int, SkillInfo> & skills() { return SKILLS; }
 
 std::string skillName( int id )
 {
@@ -321,14 +312,10 @@ std::string skillName( int id )
 std::string skillLevelName( int level )
 {
     switch ( level ) {
-    case 1:
-        return trGame( "skill|Basic" );
-    case 2:
-        return trGame( "skill|Advanced" );
-    case 3:
-        return trGame( "skill|Expert" );
-    default:
-        return "?";
+    case 1: return trGame( "skill|Basic" );
+    case 2: return trGame( "skill|Advanced" );
+    case 3: return trGame( "skill|Expert" );
+    default: return "?";
     }
 }
 
@@ -348,25 +335,17 @@ std::string skillNameWithLevel( int id, int level )
 }
 
 std::string raceName( int race )
-{    switch ( race ) {
-    case 1:
-        return trGame( "Knight" );
-    case 2:
-        return trGame( "Barbarian" );
-    case 4:
-        return trGame( "Sorceress" );
-    case 8:
-        return trGame( "Warlock" );
-    case 16:
-        return trGame( "Wizard" );
-    case 32:
-        return trGame( "Necromancer" );
-    case 64:
-        return trGame( "Multi" );
-    case 128:
-        return trGame( "Random" );
-    default:
-        return "?";
+{
+    switch ( race ) {
+    case 1: return trGame( "Knight" );
+    case 2: return trGame( "Barbarian" );
+    case 4: return trGame( "Sorceress" );
+    case 8: return trGame( "Warlock" );
+    case 16: return trGame( "Wizard" );
+    case 32: return trGame( "Necromancer" );
+    case 64: return trGame( "Multi" );
+    case 128: return trGame( "Random" );
+    default: return "?";
     }
 }
 
@@ -383,16 +362,11 @@ std::string artifactName( int id )
 std::string primarySkillName( int index )
 {
     switch ( index ) {
-    case 0:
-        return trGame( "Attack Skill" );
-    case 1:
-        return trGame( "Defense Skill" );
-    case 2:
-        return trGame( "Spell Power" );
-    case 3:
-        return trGame( "Knowledge" );
-    default:
-        return "?";
+    case 0: return trGame( "Attack Skill" );
+    case 1: return trGame( "Defense Skill" );
+    case 2: return trGame( "Spell Power" );
+    case 3: return trGame( "Knowledge" );
+    default: return "?";
     }
 }
 
@@ -455,10 +429,7 @@ int primarySkillDefault( int race, int index )
     return table[row][index];
 }
 
-const std::map<int, SpellInfo> & spells()
-{
-    return SPELLS;
-}
+const std::map<int, SpellInfo> & spells() { return SPELLS; }
 
 std::string spellName( int id )
 {

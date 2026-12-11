@@ -13,19 +13,19 @@
 #include <QDateTime>
 #include <QFileInfo>
 #include <QKeyEvent>
-#include <QPainter>
 #include <QMessageBox>
+#include <QPainter>
 #include <QProcess>
 #include <QTimer>
 
 #include "assets.h"
 #include "constants.h"
+#include "dialogs.h"
 #include "gamedata.h"
 #include "gamefont.h"
 #include "gameui.h"
 #include "gettextmo.h"
 #include "heropanel.h"
-#include "dialogs.h"
 #include "savefile.h"
 #include "textutil.h"
 #include "translations.h"
@@ -53,11 +53,7 @@ QString defaultSaveDir()
 
 // --- CentralWidget ---
 
-CentralWidget::CentralWidget( QWidget * parent )
-    : QWidget( parent )
-{
-    _heroPanel = new HeroPanel( nullptr, this );
-}
+CentralWidget::CentralWidget( QWidget * parent ) : QWidget( parent ) { _heroPanel = new HeroPanel( nullptr, this ); }
 
 void CentralWidget::setAssets( const Assets * assets )
 {
@@ -119,8 +115,10 @@ void CentralWidget::rebuildButtons()
     // Save button — floppy disk icon from the game (map editor: "Map file
     // settings", EDITBTNS[20..21] 48×36), scaled down to the height of the
     // other toolbar buttons (25px).
-    QPixmap saveRel = evilThemePixmap( *_assets, "EDITBTNS.ICN", 20 ).scaled( 33, 25, Qt::IgnoreAspectRatio, Qt::FastTransformation );
-    QPixmap savePress = evilThemePixmap( *_assets, "EDITBTNS.ICN", 21 ).scaled( 33, 25, Qt::IgnoreAspectRatio, Qt::FastTransformation );
+    QPixmap saveRel =
+        evilThemePixmap( *_assets, "EDITBTNS.ICN", 20 ).scaled( 33, 25, Qt::IgnoreAspectRatio, Qt::FastTransformation );
+    QPixmap savePress =
+        evilThemePixmap( *_assets, "EDITBTNS.ICN", 21 ).scaled( 33, 25, Qt::IgnoreAspectRatio, Qt::FastTransformation );
     _btnSave = new GameButton( saveRel, savePress, this );
 #ifdef FH2_WITH_POSTER
     _btnPoster = makeGameTextButton( *_assets, *_font, uiButtonText( UiButton::ExportPoster ), this, 0, true );
@@ -170,7 +168,7 @@ void CentralWidget::setLayoutBounds()
                              ,
                              _btnPoster
 #endif
-    } ) {
+          } ) {
         if ( !b )
             continue;
         b->setGeometry( x, y, b->width(), b->height() );
@@ -214,15 +212,11 @@ void CentralWidget::paintEvent( QPaintEvent * )
     p2.end();
 }
 
-void CentralWidget::resizeEvent( QResizeEvent * )
-{
-    setLayoutBounds();
-}
+void CentralWidget::resizeEvent( QResizeEvent * ) { setLayoutBounds(); }
 
 // --- MainWindow ---
 
-MainWindow::MainWindow( QWidget * parent )
-    : QMainWindow( parent )
+MainWindow::MainWindow( QWidget * parent ) : QMainWindow( parent )
 {
     setWindowTitle( tr( "fheroes2 Save Editor" ) );
     // Without a focused widget Qt does not deliver KeyPress events at all,
@@ -253,7 +247,8 @@ MainWindow::MainWindow( QWidget * parent )
         _central->setAssets( _assets.get() );
         _central->heroPanel()->setAssets( _assets.get() );
         if ( _assets->icnPixmap( ICN_HEROBKG, 0 ).isNull() ) {
-            showError( editorText( "Game graphics not found — press GAME DATA and choose the folder with HEROES2.AGG." ) );
+            showError(
+                editorText( "Game graphics not found — press GAME DATA and choose the folder with HEROES2.AGG." ) );
         }
     }
 }
@@ -279,9 +274,9 @@ bool MainWindow::pickGameDataDir( bool force )
             }
         }
         if ( !_assets || force ) {
-            QString chosen = QFileDialog::getExistingDirectory(
-                this, editorText( "Choose the game data folder (HEROES2.AGG)" ),
-                force ? QDir::homePath() : defaultSaveDir() );
+            QString chosen =
+                QFileDialog::getExistingDirectory( this, editorText( "Choose the game data folder (HEROES2.AGG)" ),
+                                                   force ? QDir::homePath() : defaultSaveDir() );
             if ( !chosen.isEmpty() ) {
                 auto newAssets = std::make_unique<Assets>( Assets::load( chosen.toStdString() ) );
                 if ( newAssets->valid() ) {
@@ -297,8 +292,7 @@ bool MainWindow::pickGameDataDir( bool force )
                 showError( editorText( "The chosen folder has no HEROES2.AGG" ) );
             }
         }
-    }
-    catch ( const std::exception & e ) {
+    } catch ( const std::exception & e ) {
         fprintf( stderr, "pickGameDataDir failed: %s\n", e.what() );
         showError( editorText( "Failed to load game resources" ) );
     }
@@ -320,9 +314,9 @@ void MainWindow::pickDataDir()
 
 void MainWindow::openDialog()
 {
-    QString path = QFileDialog::getOpenFileName(
-        this, editorText( "Open fheroes2 save" ), defaultSaveDir(),
-        editorText( "fheroes2 saves (*.sav *.savc *.savm *.savh);;All files (*)" ) );
+    QString path =
+        QFileDialog::getOpenFileName( this, editorText( "Open fheroes2 save" ), defaultSaveDir(),
+                                      editorText( "fheroes2 saves (*.sav *.savc *.savm *.savh);;All files (*)" ) );
     if ( path.isEmpty() )
         return;
     open( path );
@@ -334,8 +328,7 @@ void MainWindow::open( const QString & path )
         return;
     try {
         _saveFile = std::make_unique<SaveFile>( SaveFile::load( path.toStdString() ) );
-    }
-    catch ( const SaveError & e ) {
+    } catch ( const SaveError & e ) {
         showError( QString::fromStdString( e.what() ) );
         return;
     }
@@ -372,7 +365,8 @@ void MainWindow::open( const QString & path )
     if ( !difficultyName.isEmpty() )
         infoLine += QStringLiteral( " · " ) + difficultyName;
     if ( info.timestamp > 0 )
-        infoLine += QStringLiteral( " · " ) + QDateTime::fromSecsSinceEpoch( static_cast<qint64>( info.timestamp ) ).toString( QStringLiteral( "HH:mm" ) );
+        infoLine += QStringLiteral( " · " ) + QDateTime::fromSecsSinceEpoch( static_cast<qint64>( info.timestamp ) )
+                                                  .toString( QStringLiteral( "HH:mm" ) );
     _central->setInfoText( infoLine );
 
     fillHeroes();
@@ -408,15 +402,15 @@ void MainWindow::fillHeroes()
             for ( const HeroRecord * h : _saveFile->heroesByColor( c ) )
                 _shownHeroes.push_back( h );
         }
-    }
-    else {
+    } else {
         for ( const HeroRecord & h : _saveFile->heroes() ) {
             if ( h.color != 0 )
                 _shownHeroes.push_back( &h );
         }
     }
     if ( _shownHeroes.empty() ) {
-        showGameMessage( this, *_assets, gameText( "Heroes" ), editorText( "This save has no heroes with an assigned color." ) );
+        showGameMessage( this, *_assets, gameText( "Heroes" ),
+                         editorText( "This save has no heroes with an assigned color." ) );
         _central->heroPanel()->clearHero();
         _central->heroPanel()->setNavigationEnabled( false );
         return;
@@ -455,10 +449,7 @@ void MainWindow::markDirty()
     updateActions();
 }
 
-void MainWindow::updateActions()
-{
-    _central->setOpenEnabled( _saveFile != nullptr );
-}
+void MainWindow::updateActions() { _central->setOpenEnabled( _saveFile != nullptr ); }
 
 bool MainWindow::confirmDiscard()
 {
@@ -468,8 +459,7 @@ bool MainWindow::confirmDiscard()
         return true;
     return showGameMessage( this, *_assets, gameText( "Unsaved changes" ),
                             editorText( "There are unsaved changes. Open another file without saving?" ),
-                            MSG_YES_NO )
-           == 1;
+                            MSG_YES_NO ) == 1;
 }
 
 void MainWindow::warnIfGameRunning()
@@ -495,7 +485,8 @@ void MainWindow::exportPoster()
     // The native modal dialog is opened deferred (not inside the button click
     // handler) — otherwise Qt/macOS may crash in a nested event loop.
     QTimer::singleShot( 0, this, [this]() {
-        QString out = QFileDialog::getSaveFileName( this, editorText( "Export poster" ), QDir::homePath() + QStringLiteral( "/poster.png" ),
+        QString out = QFileDialog::getSaveFileName( this, editorText( "Export poster" ),
+                                                    QDir::homePath() + QStringLiteral( "/poster.png" ),
                                                     editorText( "PNG image (*.png)" ) );
         if ( out.isEmpty() )
             return;
@@ -525,8 +516,7 @@ void MainWindow::exportPoster()
                 return;
             }
             _central->setInfoText( editorText( "Poster saved to %1" ).arg( QFileInfo( out ).fileName() ) );
-        }
-        catch ( const SaveError & e ) {
+        } catch ( const SaveError & e ) {
             QApplication::restoreOverrideCursor();
             showError( QString::fromStdString( e.what() ) );
         }
@@ -544,8 +534,7 @@ void MainWindow::saveFile()
         QFile::copy( path, backup );
     try {
         _saveFile->save();
-    }
-    catch ( const SaveError & e ) {
+    } catch ( const SaveError & e ) {
         showError( QString::fromStdString( e.what() ) );
         return;
     }
@@ -558,8 +547,7 @@ void MainWindow::showError( const QString & message )
 {
     if ( _assets ) {
         showGameMessage( this, *_assets, gameText( "Error" ), message );
-    }
-    else {
+    } else {
         // Without graphics — a system window.
         QMessageBox::critical( this, gameText( "Error" ), message );
     }
@@ -607,16 +595,20 @@ bool MainWindow::openDebugDialog( const QString & name )
         SelectCountElement element;
         element.kind = SelectCountElement::MONSTER;
         element.id = 21; // Sprite
-        selectCountDialog( this, *_assets, replaceName( gameText( "Set %{monster} Count:" ), "%{monster}", QString::fromStdString( monsterName( 21 ) ) ), 1,
-                           500000, value, 1, element );
+        selectCountDialog( this, *_assets,
+                           replaceName( gameText( "Set %{monster} Count:" ), "%{monster}",
+                                        QString::fromStdString( monsterName( 21 ) ) ),
+                           1, 500000, value, 1, element );
         return true;
     }
     if ( name == QLatin1String( "message" ) ) {
-        showGameMessage( this, *_assets, QStringLiteral( "Title" ), QStringLiteral( "Message body text." ), MSG_OK_CANCEL );
+        showGameMessage( this, *_assets, QStringLiteral( "Title" ), QStringLiteral( "Message body text." ),
+                         MSG_OK_CANCEL );
         return true;
     }
     if ( name == QLatin1String( "inputname" ) ) {
-        inputStringDialog( this, *_assets, gameText( "Enter hero's name:" ), QString(), QStringLiteral( "Harokin" ), 64 );
+        inputStringDialog( this, *_assets, gameText( "Enter hero's name:" ), QString(), QStringLiteral( "Harokin" ),
+                           64 );
         return true;
     }
     if ( name == QLatin1String( "numpad" ) ) {
@@ -660,8 +652,10 @@ bool MainWindow::openDebugDialog( const QString & name )
         SelectCountElement element;
         element.kind = SelectCountElement::PRIMARY_SKILL;
         element.id = 2;
-        selectCountDialog( this, *_assets, replaceName( gameText( "Set %{skill} Skill:" ), "%{skill}", QString::fromStdString( primarySkillName( 2 ) ) ), 1, 99, value, 1,
-                           element );
+        selectCountDialog( this, *_assets,
+                           replaceName( gameText( "Set %{skill} Skill:" ), "%{skill}",
+                                        QString::fromStdString( primarySkillName( 2 ) ) ),
+                           1, 99, value, 1, element );
         return true;
     }
     if ( name == QLatin1String( "expcount" ) ) {
@@ -676,8 +670,10 @@ bool MainWindow::openDebugDialog( const QString & name )
         SelectCountElement element;
         element.kind = SelectCountElement::MONSTER;
         element.id = 9;
-        selectCountDialog( this, *_assets, replaceName( gameText( "Set %{monster} Count:" ), "%{monster}", QString::fromStdString( monsterName( 9 ) ) ), 1, 500000, value,
-                           1, element );
+        selectCountDialog( this, *_assets,
+                           replaceName( gameText( "Set %{monster} Count:" ), "%{monster}",
+                                        QString::fromStdString( monsterName( 9 ) ) ),
+                           1, 500000, value, 1, element );
         return true;
     }
     if ( name == QLatin1String( "ghostcount" ) ) {
@@ -685,8 +681,10 @@ bool MainWindow::openDebugDialog( const QString & name )
         SelectCountElement element;
         element.kind = SelectCountElement::MONSTER;
         element.id = 60; // Ghost
-        selectCountDialog( this, *_assets, replaceName( gameText( "Set %{monster} Count:" ), "%{monster}", QString::fromStdString( monsterName( 60 ) ) ), 1, 500000,
-                           value, 1, element );
+        selectCountDialog( this, *_assets,
+                           replaceName( gameText( "Set %{monster} Count:" ), "%{monster}",
+                                        QString::fromStdString( monsterName( 60 ) ) ),
+                           1, 500000, value, 1, element );
         return true;
     }
     return false;
@@ -719,10 +717,7 @@ void MainWindow::keyPressEvent( QKeyEvent * event )
     QMainWindow::keyPressEvent( event );
 }
 
-void MainWindow::closeEvent( QCloseEvent * event )
-{
-    event->accept();
-}
+void MainWindow::closeEvent( QCloseEvent * event ) { event->accept(); }
 
 MainWindow::~MainWindow() = default;
 

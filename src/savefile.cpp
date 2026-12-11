@@ -14,12 +14,13 @@ namespace {
 
 uint32_t readBe32( const uint8_t * p )
 {
-    return ( static_cast<uint32_t>( p[0] ) << 24 ) | ( static_cast<uint32_t>( p[1] ) << 16 ) | ( static_cast<uint32_t>( p[2] ) << 8 ) | static_cast<uint32_t>( p[3] );
+    return ( static_cast<uint32_t>( p[0] ) << 24 ) | ( static_cast<uint32_t>( p[1] ) << 16 ) |
+           ( static_cast<uint32_t>( p[2] ) << 8 ) | static_cast<uint32_t>( p[3] );
 }
 
 uint16_t readBe16( const uint8_t * p )
 {
-    return static_cast<uint16_t>( ( static_cast<uint16_t>( p[0] ) << 8 ) | static_cast<uint16_t>( p[1] ) );
+    return static_cast<uint16_t>( ( static_cast<uint32_t>( p[0] ) << 8 ) | static_cast<uint32_t>( p[1] ) );
 }
 
 int32_t readBe32s( const uint8_t * p )
@@ -85,7 +86,8 @@ bool tryReadString( const std::vector<uint8_t> & buf, size_t pos, size_t maxLen,
     return true;
 }
 
-MapInfo parseMapInfo( const std::vector<uint8_t> & buf, size_t pos, int formatVersion, size_t * endPos = nullptr, size_t * dateOffset = nullptr )
+MapInfo parseMapInfo( const std::vector<uint8_t> & buf, size_t pos, int formatVersion, size_t * endPos = nullptr,
+                      size_t * dateOffset = nullptr )
 {
     MapInfo info;
     size_t p = pos;
@@ -267,7 +269,8 @@ void tryParseHeroBase( const std::vector<uint8_t> & buf, size_t namePos, HeroRec
             const int centerY = static_cast<int16_t>( readBe16( buf.data() + primaryOffset + 18 ) );
             spellPoints = readBe32( buf.data() + primaryOffset + 24 );
             const uint32_t movePoints = readBe32( buf.data() + primaryOffset + 28 );
-            if ( attack < 0 || attack > 99 || defense < 0 || defense > 99 || power < 0 || power > 99 || knowledge < 0 || knowledge > 99 )
+            if ( attack < 0 || attack > 99 || defense < 0 || defense > 99 || power < 0 || power > 99 || knowledge < 0 ||
+                 knowledge > 99 )
                 continue;
             if ( centerX < -10000 || centerX > 10000 || centerY < -10000 || centerY > 10000 )
                 continue;
@@ -425,16 +428,16 @@ bool parsePlayer( const std::vector<uint8_t> & buf, size_t & p, PlayerInfo & pla
         player.personality = personality;
         player.handicap = handicap;
         return true;
-    }
-    catch ( const SaveError & ) {
+    } catch ( const SaveError & ) {
         return false;
     }
 }
 
 // Searches for Settings.players using the anchor "filename + map name".
 // On success sets playersAnchor to the offset of the anchor in the stream.
-bool findPlayers( const std::vector<uint8_t> & raw, const MapInfo & headerMapInfo, int headerGameType, int formatVersion,
-                  std::vector<PlayerInfo> & players, int & colorsMask, int & current, size_t * playersAnchor = nullptr )
+bool findPlayers( const std::vector<uint8_t> & raw, const MapInfo & headerMapInfo, int headerGameType,
+                  int formatVersion, std::vector<PlayerInfo> & players, int & colorsMask, int & current,
+                  size_t * playersAnchor = nullptr )
 {
     if ( headerMapInfo.filename.empty() || headerMapInfo.name.empty() )
         return false;
@@ -468,7 +471,7 @@ bool findPlayers( const std::vector<uint8_t> & raw, const MapInfo & headerMapInf
             current = raw[p + 1];
             p += 2;
             int count = 0;
-            for ( int v = colorsMask; v; v &= v - 1 )
+            for ( uint32_t v = static_cast<uint32_t>( colorsMask ); v; v &= v - 1u )
                 ++count;
             if ( count < 1 || count > 6 )
                 continue;
@@ -488,8 +491,7 @@ bool findPlayers( const std::vector<uint8_t> & raw, const MapInfo & headerMapInf
                     *playersAnchor = off;
                 return true;
             }
-        }
-        catch ( const SaveError & ) {
+        } catch ( const SaveError & ) {
             continue;
         }
     }
@@ -498,10 +500,7 @@ bool findPlayers( const std::vector<uint8_t> & raw, const MapInfo & headerMapInf
 
 } // namespace
 
-SaveFile SaveFile::load( const std::string & path )
-{
-    return loadFromBytes( path, readFileBytes( path ) );
-}
+SaveFile SaveFile::load( const std::string & path ) { return loadFromBytes( path, readFileBytes( path ) ); }
 
 SaveFile SaveFile::loadFromBytes( const std::string & name, const std::vector<uint8_t> & data )
 {
@@ -534,7 +533,8 @@ SaveFile SaveFile::loadFromBytes( const std::string & name, const std::vector<ui
     // the heroes — finding the players anchor first lets us bound the hero
     // scan and skip the tail of the stream.
     size_t playersAnchor = 0;
-    findPlayers( sv._raw, sv._mapInfo, sv._gameType, sv._formatVersion, sv._players, sv._playersColorsMask, sv._playersCurrentColor, &playersAnchor );
+    findPlayers( sv._raw, sv._mapInfo, sv._gameType, sv._formatVersion, sv._players, sv._playersColorsMask,
+                 sv._playersCurrentColor, &playersAnchor );
 
     const size_t scanEnd = playersAnchor > 0 ? playersAnchor : sv._raw.size();
     for ( size_t off = 0; off + 8 < scanEnd; ++off ) {
@@ -559,8 +559,7 @@ SaveFile SaveFile::loadFromBytes( const std::string & name, const std::vector<ui
     try {
         sv._world = fh2::parseWorld( sv._raw, sv._formatVersion );
         sv._worldParsed = true;
-    }
-    catch ( const WorldParseError & ) {
+    } catch ( const WorldParseError & ) {
         sv._worldParsed = false;
     }
 
@@ -713,7 +712,8 @@ int SaveFile::addBlackDragons( HeroRecord & hero, int count )
 {
     for ( int i = 0; i < 5; ++i ) {
         if ( hero.slots[i].monsterId == MONSTER_BLACK_DRAGON && hero.slots[i].count > 0 ) {
-            setSlot( hero, i, MONSTER_BLACK_DRAGON, static_cast<int>( std::min<uint32_t>( 999999, hero.slots[i].count + count ) ) );
+            setSlot( hero, i, MONSTER_BLACK_DRAGON,
+                     static_cast<int>( std::min<uint32_t>( 999999, hero.slots[i].count + count ) ) );
             return i;
         }
     }
@@ -811,7 +811,8 @@ void SaveFile::shiftWorldOffsets( size_t from, ptrdiff_t delta )
     shift( _world.monthOffset );
 }
 
-void SaveFile::resizeRegion( size_t start, size_t oldLen, const std::vector<uint8_t> & newData, HeroRecord * owner, unsigned skipOwned )
+void SaveFile::resizeRegion( size_t start, size_t oldLen, const std::vector<uint8_t> & newData, HeroRecord * owner,
+                             unsigned skipOwned )
 {
     if ( start + oldLen > _raw.size() )
         throw SaveError( "Invalid save stream region" );

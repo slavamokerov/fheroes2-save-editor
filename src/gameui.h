@@ -28,7 +28,8 @@ class GameButton;
 // evilTheme=true produces the dark interface theme: the sprites are
 // palette-swapped like the engine's convertToEvilButtonBackground, and the
 // pressed fill uses the STONEBAK_EVIL palette.
-GameButton * makeGameTextButton( const Assets & assets, const GameFont & font, const QString & text, QWidget * parent, int fixedWidth = 0, bool evilTheme = false );
+GameButton * makeGameTextButton( const Assets & assets, const GameFont & font, const QString & text, QWidget * parent,
+                                 int fixedWidth = 0, bool evilTheme = false );
 
 // Dark-theme (palette-swapped) version of an indexed sprite as a QPixmap
 // (like the engine's EDITBTNS_EVIL — a GOOD_TO_EVIL_BUTTON palette swap).
@@ -57,7 +58,8 @@ QImage grabBackdrop( QWidget * overlay );
 // Port of fheroes2::makeShadow + addShadow (image.cpp:2665, 2949): shadow along
 // the SILHOUETTE of the sprite's opaque pixels with offset (-x, +y) and a single
 // darkening strength transformId (for the spell book — {-16,16} and transform 3).
-void addSilhouetteShadow( QImage & out, const QPoint & outPos, const QImage & in, const QPoint & shadowOffset, int transformId );
+void addSilhouetteShadow( QImage & out, const QPoint & outPos, const QImage & in, const QPoint & shadowOffset,
+                          int transformId );
 
 // Application background — the «star sky» of an unexplored map: 32×32 CLOF32.TIL
 // tiles, variant (tx + ty) % 4, like drawFog for a fully fogged tile
@@ -68,28 +70,31 @@ void addSilhouetteShadow( QImage & out, const QPoint & outPos, const QImage & in
 void drawFogBackground( QPainter & p, const Assets * assets, const QSize & size, const QPoint & origin );
 
 // Sprite button made of game resources (released/pressed).
-class GameButton : public QWidget
-{
+class GameButton : public QWidget {
     Q_OBJECT
-public:
+  public:
     GameButton( const QPixmap & released, const QPixmap & pressed, QWidget * parent = nullptr );
     GameButton( const QPixmap & released, QWidget * parent = nullptr ); // pressed = released
 
-    void setEnabled( bool enabled ) { _enabled = enabled; update(); }
+    void setEnabled( bool enabled )
+    {
+        _enabled = enabled;
+        update();
+    }
     bool isEnabled() const { return _enabled; }
 
     // Button shadow on the parent's background (the parent draws it, like drawButtonShadow).
     void drawShadow( QImage & out ) const;
 
-Q_SIGNALS:
+  Q_SIGNALS:
     void clicked();
 
-protected:
+  protected:
     void paintEvent( QPaintEvent * event ) override;
     void mousePressEvent( QMouseEvent * event ) override;
     void mouseReleaseEvent( QMouseEvent * event ) override;
 
-private:
+  private:
     QPixmap _released;
     QPixmap _pressed;
     bool _down = false;
@@ -99,10 +104,9 @@ private:
 // Game-style window: an overlay over the whole editor window (darkening + frame
 // made of SURDRBKG/WINLOSE), without the macOS system frame. Modality — QEventLoop.
 // Child widgets are placed inside activeArea().
-class GameWindow : public QWidget
-{
+class GameWindow : public QWidget {
     Q_OBJECT
-public:
+  public:
     GameWindow( const Assets * assets, const QSize & activeSize, QWidget * parent = nullptr );
 
     // Modal show: 1 — accepted, 0 — rejected.
@@ -112,7 +116,7 @@ public:
 
     QRect activeArea() const;
 
-protected:
+  protected:
     void paintEvent( QPaintEvent * event ) override;
     void showEvent( QShowEvent * event ) override;
     bool eventFilter( QObject * watched, QEvent * event ) override;
@@ -125,7 +129,7 @@ protected:
     // Background snapshot + darkening: the base of the overlay's drawing buffer.
     QImage makeBuffer() const;
 
-private:
+  private:
     void buildFrame( const QSize & activeSize );
     QPoint framePosFor( const QSize & size ) const;
 
@@ -140,10 +144,9 @@ private:
 // Vertical scrollbar from SCROLL.ICN — port of fheroes2::Scrollbar
 // (ui_scrollbar.cpp) together with the track background from ADVBORD
 // (StandardWindow::renderScrollbarBackground, ui_window.cpp:400).
-class GameScrollBar : public QWidget
-{
+class GameScrollBar : public QWidget {
     Q_OBJECT
-public:
+  public:
     explicit GameScrollBar( const Assets * assets, QWidget * parent = nullptr );
 
     // itemCount — total items, visibleCount — how many are visible (maxItems).
@@ -155,10 +158,10 @@ public:
     void setValue( int value );
     void scrollBy( int delta );
 
-Q_SIGNALS:
+  Q_SIGNALS:
     void valueChanged( int value );
 
-protected:
+  protected:
     void paintEvent( QPaintEvent * event ) override;
     void mousePressEvent( QMouseEvent * event ) override;
     void mouseMoveEvent( QMouseEvent * event ) override;
@@ -166,7 +169,7 @@ protected:
     void wheelEvent( QWheelEvent * event ) override;
     void resizeEvent( QResizeEvent * event ) override;
 
-private:
+  private:
     enum Zone { ZONE_NONE, ZONE_UP, ZONE_DOWN, ZONE_CHANNEL };
     Zone hitZone( const QPoint & pos ) const;
     // Slider movement channel: {3, 19, 10, H-38} — like setScrollBarArea

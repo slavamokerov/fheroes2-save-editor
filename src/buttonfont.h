@@ -46,7 +46,8 @@ int buttonFontHeight();
 // body/contour pixels are written with their color, while transform pixels darken or
 // lighten the background already drawn via transformTable — like Blit in the engine.
 // x, y — the pen (top of the line), like in Text::draw.
-void drawButtonText( uint8_t * image, int bufWidth, int bufHeight, int x, int y, const std::string & text, bool pressed );
+void drawButtonText( uint8_t * image, int bufWidth, int bufHeight, int x, int y, const std::string & text,
+                     bool pressed );
 
 // A row of the engine's transformTable (image.cpp:43): the new color index for
 // darkening/lightening a background pixel. transformId outside 2..9 — the color is unchanged.

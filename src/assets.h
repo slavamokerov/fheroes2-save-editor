@@ -17,17 +17,14 @@
 namespace fh2 {
 
 struct AssetsError : std::runtime_error {
-    explicit AssetsError( const std::string & msg )
-        : std::runtime_error( msg )
-    {}
+    explicit AssetsError( const std::string & msg ) : std::runtime_error( msg ) {}
 };
 
 // Game resource loading: AGG/ICN/KB.PAL are read by our own loader
 // (aggicn.h) — the project does not depend on fheroes2 code. Formats are
 // described in FH2_SAVE_FORMAT.md, § "Resources".
-class Assets
-{
-public:
+class Assets {
+  public:
     // dataDir — folder with HEROES2.AGG (+HEROES2X.AGG)
     static Assets load( const std::string & dataDir );
     // Loads from in-memory AGG buffers (the WASM/web path — user-picked files).
@@ -56,7 +53,7 @@ public:
 
     static std::string defaultDataDir();
 
-private:
+  private:
     bool loadPalette();
     bool _valid = false;
     std::unique_ptr<AggContainer> _agg;   // HEROES2.AGG

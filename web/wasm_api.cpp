@@ -46,23 +46,22 @@ std::string jsonString( const std::string & s )
     return out;
 }
 
-std::string jsonInt( int64_t v )
-{
-    return std::to_string( v );
-}
+std::string jsonInt( int64_t v ) { return std::to_string( v ); }
 
 // --- cp1251 <-> UTF-8 (names in the save are cp1251) ---
 
 // Windows-1251 upper half (0x80..0xFF) -> Unicode. Same table as in main.cpp.
 const uint32_t CP1251_TO_UNICODE[128] = {
-    0x0402, 0x0403, 0x201A, 0x0453, 0x201E, 0x2026, 0x2020, 0x2021, 0x20AC, 0x2030, 0x0409, 0x2039, 0x040A, 0x040C, 0x040B, 0x040F,
-    0x0452, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x2122, 0x0459, 0x203A, 0x045A, 0x045C, 0x045B, 0x045F, 0x00A0,
-    0x040E, 0x045E, 0x0408, 0x00A4, 0x0490, 0x00A6, 0x00A7, 0x0401, 0x00A9, 0x0404, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x0407, 0x00B0,
-    0x00B1, 0x0406, 0x0456, 0x0491, 0x00B5, 0x00B6, 0x00B7, 0x0451, 0x2116, 0x0454, 0x00BB, 0x0458, 0x0405, 0x0455, 0x0457, 0x00BF,
-    0x0410, 0x0411, 0x0412, 0x0413, 0x0414, 0x0415, 0x0416, 0x0417, 0x0418, 0x0419, 0x041A, 0x041B, 0x041C, 0x041D, 0x041E, 0x041F,
-    0x0420, 0x0421, 0x0422, 0x0423, 0x0424, 0x0425, 0x0426, 0x0427, 0x0428, 0x0429, 0x042A, 0x042B, 0x042C, 0x042D, 0x042E, 0x042F,
-    0x0430, 0x0431, 0x0432, 0x0433, 0x0434, 0x0435, 0x0436, 0x0437, 0x0438, 0x0439, 0x043A, 0x043B, 0x043C, 0x043D, 0x043E, 0x043F,
-    0x0440, 0x0441, 0x0442, 0x0443, 0x0444, 0x0445, 0x0446, 0x0447, 0x0448, 0x0449, 0x044A, 0x044B, 0x044C, 0x044D, 0x044E, 0x044F,
+    0x0402, 0x0403, 0x201A, 0x0453, 0x201E, 0x2026, 0x2020, 0x2021, 0x20AC, 0x2030, 0x0409, 0x2039, 0x040A,
+    0x040C, 0x040B, 0x040F, 0x0452, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x2122, 0x0459,
+    0x203A, 0x045A, 0x045C, 0x045B, 0x045F, 0x00A0, 0x040E, 0x045E, 0x0408, 0x00A4, 0x0490, 0x00A6, 0x00A7,
+    0x0401, 0x00A9, 0x0404, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x0407, 0x00B0, 0x00B1, 0x0406, 0x0456, 0x0491,
+    0x00B5, 0x00B6, 0x00B7, 0x0451, 0x2116, 0x0454, 0x00BB, 0x0458, 0x0405, 0x0455, 0x0457, 0x00BF, 0x0410,
+    0x0411, 0x0412, 0x0413, 0x0414, 0x0415, 0x0416, 0x0417, 0x0418, 0x0419, 0x041A, 0x041B, 0x041C, 0x041D,
+    0x041E, 0x041F, 0x0420, 0x0421, 0x0422, 0x0423, 0x0424, 0x0425, 0x0426, 0x0427, 0x0428, 0x0429, 0x042A,
+    0x042B, 0x042C, 0x042D, 0x042E, 0x042F, 0x0430, 0x0431, 0x0432, 0x0433, 0x0434, 0x0435, 0x0436, 0x0437,
+    0x0438, 0x0439, 0x043A, 0x043B, 0x043C, 0x043D, 0x043E, 0x043F, 0x0440, 0x0441, 0x0442, 0x0443, 0x0444,
+    0x0445, 0x0446, 0x0447, 0x0448, 0x0449, 0x044A, 0x044B, 0x044C, 0x044D, 0x044E, 0x044F,
 };
 
 std::map<uint32_t, uint8_t> unicodeToCp1251Map()
@@ -77,12 +76,10 @@ void appendUtf8( std::string & out, uint32_t code )
 {
     if ( code < 0x80 ) {
         out.push_back( static_cast<char>( code ) );
-    }
-    else if ( code < 0x800 ) {
+    } else if ( code < 0x800 ) {
         out.push_back( static_cast<char>( 0xC0 | ( code >> 6 ) ) );
         out.push_back( static_cast<char>( 0x80 | ( code & 0x3F ) ) );
-    }
-    else {
+    } else {
         out.push_back( static_cast<char>( 0xE0 | ( code >> 12 ) ) );
         out.push_back( static_cast<char>( 0x80 | ( ( code >> 6 ) & 0x3F ) ) );
         out.push_back( static_cast<char>( 0x80 | ( code & 0x3F ) ) );
@@ -119,12 +116,11 @@ std::string utf8ToCp1251( const std::string & s )
         if ( ( c & 0xE0 ) == 0xC0 && i + 1 < s.size() ) {
             code = ( static_cast<uint32_t>( c & 0x1F ) << 6 ) | ( s[i + 1] & 0x3F );
             len = 2;
-        }
-        else if ( ( c & 0xF0 ) == 0xE0 && i + 2 < s.size() ) {
-            code = ( static_cast<uint32_t>( c & 0x0F ) << 12 ) | ( static_cast<uint32_t>( s[i + 1] & 0x3F ) << 6 ) | ( s[i + 2] & 0x3F );
+        } else if ( ( c & 0xF0 ) == 0xE0 && i + 2 < s.size() ) {
+            code = ( static_cast<uint32_t>( c & 0x0F ) << 12 ) | ( static_cast<uint32_t>( s[i + 1] & 0x3F ) << 6 ) |
+                   ( s[i + 2] & 0x3F );
             len = 3;
-        }
-        else {
+        } else {
             throw std::runtime_error( "Invalid UTF-8 in name" );
         }
         const auto it = rev.find( code );
@@ -168,14 +164,12 @@ emscripten::val bytesToVal( const std::vector<uint8_t> & bytes )
 
 // --- error wrapper: setters return "" on success, an error message otherwise ---
 
-template <typename F>
-std::string call( F && f )
+template <typename F> std::string call( F && f )
 {
     try {
         f();
         return {};
-    }
-    catch ( const std::exception & e ) {
+    } catch ( const std::exception & e ) {
         return e.what();
     }
 }
@@ -201,8 +195,7 @@ std::string openSave( const std::string & name, const emscripten::val & data )
     try {
         g_save = std::make_unique<fh2::SaveFile>( fh2::SaveFile::loadFromBytes( name, valToBytes( data ) ) );
         return {};
-    }
-    catch ( const std::exception & e ) {
+    } catch ( const std::exception & e ) {
         g_save.reset();
         return e.what();
     }
@@ -236,16 +229,12 @@ std::string quickAddDragons()
 
         save.addBlackDragons( *target, 5 );
         return "{\"ok\":true,\"hero\":" + jsonString( cp1251ToUtf8( target->name ) ) + "}";
-    }
-    catch ( const std::exception & e ) {
+    } catch ( const std::exception & e ) {
         return "{\"ok\":false,\"error\":" + jsonString( e.what() ) + "}";
     }
 }
 
-void closeSave()
-{
-    g_save.reset();
-}
+void closeSave() { g_save.reset(); }
 
 std::string mapInfoJson()
 {
@@ -264,10 +253,7 @@ std::string mapInfoJson()
     return out;
 }
 
-int heroCount()
-{
-    return static_cast<int>( sv().heroes().size() );
-}
+int heroCount() { return static_cast<int>( sv().heroes().size() ); }
 
 // --- kingdoms / resources ---
 
@@ -340,8 +326,7 @@ std::string kingdomsJson()
         }
         out += "]";
         return out;
-    }
-    catch ( const std::exception & ) {
+    } catch ( const std::exception & ) {
         return "[]";
     }
 }
@@ -352,16 +337,12 @@ std::string setKingdomResource( int color, int res, int value )
     try {
         sv().setKingdomResource( static_cast<uint8_t>( color ), res, static_cast<uint32_t>( value ) );
         return {};
-    }
-    catch ( const std::exception & e ) {
+    } catch ( const std::exception & e ) {
         return e.what();
     }
 }
 
-std::string heroName( int index )
-{
-    return cp1251ToUtf8( hero( index ).name );
-}
+std::string heroName( int index ) { return cp1251ToUtf8( hero( index ).name ); }
 
 std::string heroDataJson( int index )
 {
@@ -377,24 +358,26 @@ std::string heroDataJson( int index )
     out += "\"heroBaseParsed\":" + std::string( h.heroBaseParsed ? "true" : "false" ) + ",";
     out += "\"experience\":" + jsonInt( h.experience ) + ",";
     out += "\"level\":" + jsonInt( fh2::heroLevel( h.experience ) ) + ",";
-    out += "\"primary\":{\"attack\":" + jsonInt( h.primary.attack ) + ",\"defense\":" + jsonInt( h.primary.defense )
-           + ",\"power\":" + jsonInt( h.primary.power ) + ",\"knowledge\":" + jsonInt( h.primary.knowledge ) + "},";
+    out += "\"primary\":{\"attack\":" + jsonInt( h.primary.attack ) + ",\"defense\":" + jsonInt( h.primary.defense ) +
+           ",\"power\":" + jsonInt( h.primary.power ) + ",\"knowledge\":" + jsonInt( h.primary.knowledge ) + "},";
     out += "\"spellPoints\":" + jsonInt( h.spellPoints ) + ",";
     out += "\"army\":[";
     for ( int i = 0; i < 5; ++i ) {
         if ( i )
             out += ",";
-        out += "{\"monsterId\":" + jsonInt( h.slots[i].monsterId ) + ",\"monsterName\":"
-               + jsonString( fh2::monsterName( h.slots[i].monsterId ) ) + ",\"count\":" + jsonInt( h.slots[i].count ) + "}";
+        out += "{\"monsterId\":" + jsonInt( h.slots[i].monsterId ) +
+               ",\"monsterName\":" + jsonString( fh2::monsterName( h.slots[i].monsterId ) ) +
+               ",\"count\":" + jsonInt( h.slots[i].count ) + "}";
     }
     out += "],";
     out += "\"skills\":[";
     for ( size_t i = 0; i < h.skills.size(); ++i ) {
         if ( i )
             out += ",";
-        out += "{\"id\":" + jsonInt( h.skills[i].first ) + ",\"name\":" + jsonString( fh2::skillName( h.skills[i].first ) )
-               + ",\"level\":" + jsonInt( h.skills[i].second ) + ",\"levelName\":"
-               + jsonString( fh2::skillLevelName( h.skills[i].second ) ) + "}";
+        out += "{\"id\":" + jsonInt( h.skills[i].first ) +
+               ",\"name\":" + jsonString( fh2::skillName( h.skills[i].first ) ) +
+               ",\"level\":" + jsonInt( h.skills[i].second ) +
+               ",\"levelName\":" + jsonString( fh2::skillLevelName( h.skills[i].second ) ) + "}";
     }
     out += "],";
     out += "\"artifactCount\":" + jsonInt( h.artifactCount ) + ",";
@@ -403,7 +386,8 @@ std::string heroDataJson( int index )
         if ( i )
             out += ",";
         const int id = i < h.artifactCount ? h.artifacts[i].id : 0;
-        out += "{\"id\":" + jsonInt( id ) + ",\"name\":" + jsonString( id > 0 ? fh2::artifactName( id ) : std::string() ) + "}";
+        out += "{\"id\":" + jsonInt( id ) +
+               ",\"name\":" + jsonString( id > 0 ? fh2::artifactName( id ) : std::string() ) + "}";
     }
     out += "],";
     out += "\"spells\":[";
@@ -446,8 +430,7 @@ std::string setArtifact( int index, int slot, int id )
             if ( id == 0 )
                 return;
             sv().setArtifact( h, h.artifactCount, id );
-        }
-        else {
+        } else {
             sv().setArtifact( h, slot, id );
         }
     } );
@@ -462,8 +445,7 @@ std::string setSecondarySkill( int index, int skillIndex, int skillId, int level
                 sv().removeSecondarySkill( h, skillIndex );
             else
                 sv().setSecondarySkill( h, skillIndex, skillId, level );
-        }
-        else if ( level != 0 ) {
+        } else if ( level != 0 ) {
             sv().setSecondarySkill( h, skillIndex, skillId, level );
         }
     } );
@@ -495,16 +477,12 @@ int nameCp1251Len( const std::string & utf8Name )
 {
     try {
         return static_cast<int>( utf8ToCp1251( utf8Name ).size() );
-    }
-    catch ( ... ) {
+    } catch ( ... ) {
         return -1;
     }
 }
 
-emscripten::val saveBytes()
-{
-    return bytesToVal( sv().saveToBytes() );
-}
+emscripten::val saveBytes() { return bytesToVal( sv().saveToBytes() ); }
 
 // --- reference tables (names come from constants.cpp, one source of truth) ---
 
@@ -516,8 +494,8 @@ std::string monsterListJson()
         if ( !first )
             out += ",";
         first = false;
-        out += "{\"id\":" + jsonInt( id ) + ",\"name\":" + jsonString( fh2::monsterName( id ) ) + ",\"hp\":"
-               + jsonInt( fh2::monsterHp( id ) ) + "}";
+        out += "{\"id\":" + jsonInt( id ) + ",\"name\":" + jsonString( fh2::monsterName( id ) ) +
+               ",\"hp\":" + jsonInt( fh2::monsterHp( id ) ) + "}";
     }
     out += "]";
     return out;
@@ -553,8 +531,8 @@ std::string spellListJson()
     for ( int id = 1; id <= 65; ++id ) {
         if ( id > 1 )
             out += ",";
-        out += "{\"id\":" + jsonInt( id ) + ",\"name\":" + jsonString( fh2::spellName( id ) ) + ",\"level\":"
-               + jsonInt( fh2::spellLevel( id ) ) + "}";
+        out += "{\"id\":" + jsonInt( id ) + ",\"name\":" + jsonString( fh2::spellName( id ) ) +
+               ",\"level\":" + jsonInt( fh2::spellLevel( id ) ) + "}";
     }
     out += "]";
     return out;

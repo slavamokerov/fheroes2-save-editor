@@ -47,41 +47,39 @@ size_t pluralIndex( Locale locale, size_t n )
     case Locale::NB:
     case Locale::NL:
     case Locale::SV:
-    case Locale::TR:
-        return ( n != 1 ) ? 1 : 0;
+    case Locale::TR: return ( n != 1 ) ? 1 : 0;
     case Locale::EL:
     case Locale::FR:
-    case Locale::PT:
-        return ( n > 1 ) ? 1 : 0;
-    case Locale::RO:
-        return ( n == 1 ? 0 : ( n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
+    case Locale::PT: return ( n > 1 ) ? 1 : 0;
+    case Locale::RO: return ( n == 1 ? 0 : ( n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
     case Locale::CS:
-    case Locale::SK:
-        return ( n == 1 ? 0 : ( n >= 2 && n <= 4 ? 1 : 2 ) );
+    case Locale::SK: return ( n == 1 ? 0 : ( n >= 2 && n <= 4 ? 1 : 2 ) );
     case Locale::RU:
-        return ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 );
+        return ( n % 10 == 1 && n % 100 != 11                                      ? 0
+                 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1
+                                                                                   : 2 );
     case Locale::LT:
         return ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 );
-    case Locale::PL:
-        return ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 );
+    case Locale::PL: return ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 );
     case Locale::BE:
     case Locale::UK:
-        return ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2 );
-    default:
-        return ( n != 1 ) ? 1 : 0;
+        return ( n % 10 == 1 && n % 100 != 11                                     ? 0
+                 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1
+                                                                                  : 2 );
+    default: return ( n != 1 ) ? 1 : 0;
     }
 }
 
 uint32_t readBe32( const uint8_t * p )
 {
-    return ( static_cast<uint32_t>( p[0] ) << 24 ) | ( static_cast<uint32_t>( p[1] ) << 16 ) | ( static_cast<uint32_t>( p[2] ) << 8 )
-           | static_cast<uint32_t>( p[3] );
+    return ( static_cast<uint32_t>( p[0] ) << 24 ) | ( static_cast<uint32_t>( p[1] ) << 16 ) |
+           ( static_cast<uint32_t>( p[2] ) << 8 ) | static_cast<uint32_t>( p[3] );
 }
 
 uint32_t readLe32( const uint8_t * p )
 {
-    return static_cast<uint32_t>( p[0] ) | ( static_cast<uint32_t>( p[1] ) << 8 ) | ( static_cast<uint32_t>( p[2] ) << 16 )
-           | ( static_cast<uint32_t>( p[3] ) << 24 );
+    return static_cast<uint32_t>( p[0] ) | ( static_cast<uint32_t>( p[1] ) << 8 ) |
+           ( static_cast<uint32_t>( p[2] ) << 16 ) | ( static_cast<uint32_t>( p[3] ) << 24 );
 }
 
 // Splits a string by '\0'; the plural forms in an .mo entry are NUL-separated.
@@ -100,9 +98,8 @@ std::vector<std::string> splitNul( const char * data, size_t len )
     return parts;
 }
 
-class TranslationDomain
-{
-public:
+class TranslationDomain {
+  public:
     void reset( const std::string & lang )
     {
         _locale = localeFromCode( lang );
@@ -113,10 +110,7 @@ public:
     // msgstrs of legacy .mo files are stored in single-byte encodings
     // (CP1251 for Russian, CP1250 for Polish, ...). The editor works with
     // UTF-8 everywhere, so the bytes are decoded at load time.
-    void setCodepage( const char * charset )
-    {
-        _codepage = codepages::tableForCharset( charset );
-    }
+    void setCodepage( const char * charset ) { _codepage = codepages::tableForCharset( charset ); }
 
     std::string decode( const char * data, size_t len ) const
     {
@@ -131,15 +125,13 @@ public:
             const uint16_t code = _codepage->high[c - 0x80];
             if ( code < 0x80 ) {
                 out.push_back( static_cast<char>( code ) );
-            }
-            else if ( code < 0x800 ) {
-                out.push_back( static_cast<char>( 0xC0 | ( code >> 6 ) ) );
-                out.push_back( static_cast<char>( 0x80 | ( code & 0x3F ) ) );
-            }
-            else {
-                out.push_back( static_cast<char>( 0xE0 | ( code >> 12 ) ) );
-                out.push_back( static_cast<char>( 0x80 | ( ( code >> 6 ) & 0x3F ) ) );
-                out.push_back( static_cast<char>( 0x80 | ( code & 0x3F ) ) );
+            } else if ( code < 0x800 ) {
+                out.push_back( static_cast<char>( 0xC0u | ( static_cast<uint32_t>( code ) >> 6 ) ) );
+                out.push_back( static_cast<char>( 0x80u | ( static_cast<uint32_t>( code ) & 0x3F ) ) );
+            } else {
+                out.push_back( static_cast<char>( 0xE0u | ( static_cast<uint32_t>( code ) >> 12 ) ) );
+                out.push_back( static_cast<char>( 0x80u | ( ( static_cast<uint32_t>( code ) >> 6 ) & 0x3F ) ) );
+                out.push_back( static_cast<char>( 0x80u | ( static_cast<uint32_t>( code ) & 0x3F ) ) );
             }
         }
         return out;
@@ -165,17 +157,14 @@ public:
         return forms[plural];
     }
 
-    size_t pluralForm( size_t n ) const
-    {
-        return pluralIndex( _locale, n );
-    }
+    size_t pluralForm( size_t n ) const { return pluralIndex( _locale, n ); }
 
     void insert( std::string msgid, std::vector<std::string> forms )
     {
         _map.emplace( std::move( msgid ), std::move( forms ) );
     }
 
-private:
+  private:
     Locale _locale = Locale::EN;
     const codepages::CodepageTable * _codepage = nullptr;
     std::unordered_map<std::string, std::vector<std::string>> _map;
@@ -208,10 +197,22 @@ bool parsePo( const std::string & text, TranslationDomain & domain )
         for ( size_t i = 0; i < s.size(); ++i ) {
             if ( s[i] == '\\' && i + 1 < s.size() ) {
                 switch ( s[i + 1] ) {
-                case 'n': out.push_back( '\n' ); ++i; continue;
-                case 't': out.push_back( '\t' ); ++i; continue;
-                case '"': out.push_back( '"' ); ++i; continue;
-                case '\\': out.push_back( '\\' ); ++i; continue;
+                case 'n':
+                    out.push_back( '\n' );
+                    ++i;
+                    continue;
+                case 't':
+                    out.push_back( '\t' );
+                    ++i;
+                    continue;
+                case '"':
+                    out.push_back( '"' );
+                    ++i;
+                    continue;
+                case '\\':
+                    out.push_back( '\\' );
+                    ++i;
+                    continue;
                 default: break;
                 }
             }
@@ -247,16 +248,13 @@ bool parsePo( const std::string & text, TranslationDomain & domain )
             inMsgid = true;
             inMsgstr = false;
             msgid = line.substr( 6 );
-        }
-        else if ( line.rfind( "msgstr ", 0 ) == 0 ) {
+        } else if ( line.rfind( "msgstr ", 0 ) == 0 ) {
             inMsgid = false;
             inMsgstr = true;
             msgstr = line.substr( 7 );
-        }
-        else if ( !line.empty() && line[0] == '"' && ( inMsgid || inMsgstr ) ) {
+        } else if ( !line.empty() && line[0] == '"' && ( inMsgid || inMsgstr ) ) {
             ( inMsgid ? msgid : msgstr ) += line;
-        }
-        else {
+        } else {
             // Comments and metadata lines end the current entry's continuation.
             if ( line.empty() ) {
                 commit();
@@ -276,10 +274,7 @@ void initTranslationDomains( const std::string & lang )
     editorDomain.reset( lang );
 }
 
-const std::string & translationLanguage()
-{
-    return activeLanguage;
-}
+const std::string & translationLanguage() { return activeLanguage; }
 
 bool loadGameTranslationFromDataDir( const std::string & dataDir )
 {
@@ -287,8 +282,6 @@ bool loadGameTranslationFromDataDir( const std::string & dataDir )
         return false;
     return loadGameTranslation( dataDir + "/files/lang/" + activeLanguage + ".mo" );
 }
-
-
 
 bool loadGameTranslation( const std::string & path )
 {
@@ -375,15 +368,9 @@ bool loadEditorTranslation( const std::string & path )
     return parsePo( std::string( data.begin(), data.end() ), editorDomain );
 }
 
-std::string trGame( const std::string & msgid )
-{
-    return gameDomain.get( msgid, 0 );
-}
+std::string trGame( const std::string & msgid ) { return gameDomain.get( msgid, 0 ); }
 
-std::string trEditor( const std::string & msgid )
-{
-    return editorDomain.get( msgid, 0 );
-}
+std::string trEditor( const std::string & msgid ) { return editorDomain.get( msgid, 0 ); }
 
 std::string trGameOrEditor( const std::string & msgid )
 {

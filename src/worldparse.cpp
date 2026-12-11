@@ -1,22 +1,15 @@
 #include "worldparse.h"
 
-
 namespace fh2 {
 
 namespace {
 
 // Bounds-checked big-endian reader over the decompressed stream.
-class Reader
-{
-public:
-    Reader( const std::vector<uint8_t> & data )
-        : _d( data )
-    {}
+class Reader {
+  public:
+    Reader( const std::vector<uint8_t> & data ) : _d( data ) {}
 
-    size_t pos() const
-    {
-        return _p;
-    }
+    size_t pos() const { return _p; }
 
     void need( size_t n ) const
     {
@@ -33,28 +26,23 @@ public:
     uint16_t u16()
     {
         need( 2 );
-        const uint16_t v = static_cast<uint16_t>( ( _d[_p] << 8 ) | _d[_p + 1] );
+        const uint16_t v = static_cast<uint16_t>( ( static_cast<uint32_t>( _d[_p] ) << 8 ) | _d[_p + 1] );
         _p += 2;
         return v;
     }
 
-    int16_t i16()
-    {
-        return static_cast<int16_t>( u16() );
-    }
+    int16_t i16() { return static_cast<int16_t>( u16() ); }
 
     uint32_t u32()
     {
         need( 4 );
-        const uint32_t v = ( static_cast<uint32_t>( _d[_p] ) << 24 ) | ( static_cast<uint32_t>( _d[_p + 1] ) << 16 ) | ( static_cast<uint32_t>( _d[_p + 2] ) << 8 ) | _d[_p + 3];
+        const uint32_t v = ( static_cast<uint32_t>( _d[_p] ) << 24 ) | ( static_cast<uint32_t>( _d[_p + 1] ) << 16 ) |
+                           ( static_cast<uint32_t>( _d[_p + 2] ) << 8 ) | _d[_p + 3];
         _p += 4;
         return v;
     }
 
-    int32_t i32()
-    {
-        return static_cast<int32_t>( u32() );
-    }
+    int32_t i32() { return static_cast<int32_t>( u32() ); }
 
     std::string str( size_t maxLen = 1024 )
     {
@@ -73,7 +61,7 @@ public:
         _p += n;
     }
 
-private:
+  private:
     const std::vector<uint8_t> & _d;
     size_t _p = 0;
 };
@@ -88,8 +76,9 @@ ObjectPart readObjectPart( Reader & r )
     return p;
 }
 
-void readHeroBase( Reader & r, int32_t * primary, uint32_t & spellPoints, uint32_t & movePoints, std::vector<int32_t> & spells, int16_t * centerX = nullptr,
-                   int16_t * centerY = nullptr, std::vector<std::pair<int32_t, int32_t>> * artifacts = nullptr )
+void readHeroBase( Reader & r, int32_t * primary, uint32_t & spellPoints, uint32_t & movePoints,
+                   std::vector<int32_t> & spells, int16_t * centerX = nullptr, int16_t * centerY = nullptr,
+                   std::vector<std::pair<int32_t, int32_t>> * artifacts = nullptr )
 {
     primary[0] = r.i32(); // attack
     primary[1] = r.i32(); // defense
@@ -120,8 +109,7 @@ void readHeroBase( Reader & r, int32_t * primary, uint32_t & spellPoints, uint32
             const int32_t ext = r.i32();
             artifacts->emplace_back( id, ext );
         }
-    }
-    else {
+    } else {
         for ( uint32_t i = 0; i < artifactCount; ++i ) {
             r.skip( 4 ); // id
             r.skip( 4 ); // ext
@@ -162,7 +150,8 @@ WorldData parseWorld( const std::vector<uint8_t> & raw, int formatVersion )
     // vec_tiles
     const uint32_t tileCount = r.u32();
     if ( tileCount != static_cast<uint32_t>( w.width ) * w.height )
-        throw WorldParseError( "tile count " + std::to_string( tileCount ) + " != " + std::to_string( w.width * w.height ) );
+        throw WorldParseError( "tile count " + std::to_string( tileCount ) +
+                               " != " + std::to_string( w.width * w.height ) );
     w.tiles.reserve( tileCount );
     for ( uint32_t i = 0; i < tileCount; ++i ) {
         WorldTile t;

@@ -11,19 +11,16 @@ namespace {
 
 uint16_t readLE16( const uint8_t * p )
 {
-    return static_cast<uint16_t>( p[0] | ( p[1] << 8 ) );
+    return static_cast<uint16_t>( static_cast<uint32_t>( p[0] ) | ( static_cast<uint32_t>( p[1] ) << 8 ) );
 }
 
 uint32_t readLE32( const uint8_t * p )
 {
-    return static_cast<uint32_t>( p[0] ) | ( static_cast<uint32_t>( p[1] ) << 8 ) | ( static_cast<uint32_t>( p[2] ) << 16 )
-           | ( static_cast<uint32_t>( p[3] ) << 24 );
+    return static_cast<uint32_t>( p[0] ) | ( static_cast<uint32_t>( p[1] ) << 8 ) |
+           ( static_cast<uint32_t>( p[2] ) << 16 ) | ( static_cast<uint32_t>( p[3] ) << 24 );
 }
 
-int16_t readLE16s( const uint8_t * p )
-{
-    return static_cast<int16_t>( readLE16( p ) );
-}
+int16_t readLE16s( const uint8_t * p ) { return static_cast<int16_t>( readLE16( p ) ); }
 
 // AGG file name hash (port of calculateAggFilenameHash from the engine's agg_file.cpp).
 uint32_t aggFilenameHash( const std::string & str )
@@ -148,8 +145,7 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
     if ( static_cast<uint32_t>( index ) + 1 != count ) {
         const uint8_t * nextHeader = body.data() + headerSize + ( static_cast<size_t>( index ) + 1 ) * 13;
         dataSize = readLE32( nextHeader + 9 ) - dataOffset;
-    }
-    else {
+    } else {
         if ( dataOffset > blockSize )
             return out;
         dataSize = blockSize - dataOffset;
@@ -191,25 +187,21 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
                 ++data;
                 posX = 0;
                 ++posY;
-            }
-            else if ( op < 0x80 ) {
+            } else if ( op < 0x80 ) {
                 // N black pixels (transform=0, color 0).
                 const uint32_t n = op;
                 for ( uint32_t i = 0; i < n; ++i )
                     put( posX++, posY, 0, 0 );
                 ++data;
-            }
-            else if ( op == 0x80 ) {
+            } else if ( op == 0x80 ) {
                 break;
-            }
-            else {
+            } else {
                 // (n − 0x80) transparent pixels.
                 posX += op - 0x80;
                 ++data;
             }
         }
-    }
-    else {
+    } else {
         while ( data < dataEnd ) {
             const uint8_t op = *data;
             if ( op == 0 ) {
@@ -217,8 +209,7 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
                 ++data;
                 posX = 0;
                 ++posY;
-            }
-            else if ( op < 0x80 ) {
+            } else if ( op < 0x80 ) {
                 // N literal pixels.
                 const uint32_t n = op;
                 ++data;
@@ -227,17 +218,14 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
                 for ( uint32_t i = 0; i < n; ++i )
                     put( posX++, posY, data[i], 0 );
                 data += n;
-            }
-            else if ( op == 0x80 ) {
+            } else if ( op == 0x80 ) {
                 // End of image.
                 break;
-            }
-            else if ( op < 0xC0 ) {
+            } else if ( op < 0xC0 ) {
                 // (n − 0x80) transparent pixels.
                 posX += op - 0x80;
                 ++data;
-            }
-            else if ( op == 0xC0 ) {
+            } else if ( op == 0xC0 ) {
                 // Transform-layer run.
                 ++data;
                 if ( data >= dataEnd )
@@ -247,13 +235,13 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
                 uint32_t pixelCount;
                 if ( countValue != 0 ) {
                     pixelCount = countValue;
-                }
-                else {
+                } else {
                     ++data;
                     pixelCount = *data;
                 }
                 if ( transformValue & 0x40 ) {
-                    const uint8_t transformType = static_cast<uint8_t>( ( ( transformValue & 0x3C ) >> 2 ) + 2 );
+                    const uint8_t transformType =
+                        static_cast<uint8_t>( ( static_cast<uint32_t>( transformValue & 0x3C ) >> 2 ) + 2 );
                     if ( transformType < 16 ) {
                         for ( uint32_t i = 0; i < pixelCount; ++i )
                             put( posX++, posY, 0, transformType );
@@ -264,8 +252,7 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
                 // Without 0x40 — transparent pixels.
                 posX += pixelCount;
                 ++data;
-            }
-            else {
+            } else {
                 // 0xC1 — count in the next byte; 0xC2..0xFF — count = op − 0xC0.
                 uint32_t pixelCount;
                 if ( op == 0xC1 ) {
@@ -273,8 +260,7 @@ IcnSprite decodeIcnSprite( const std::vector<uint8_t> & body, int index, const s
                     if ( data >= dataEnd )
                         break;
                     pixelCount = *data;
-                }
-                else {
+                } else {
                     pixelCount = op - 0xC0;
                 }
                 ++data;
@@ -358,7 +344,8 @@ IcnSprite decodeTilSprite( const std::vector<uint8_t> & body, int index, const s
     const uint32_t width = readLE16( body.data() + 2 );
     const uint32_t height = readLE16( body.data() + 4 );
     // Check as in GetMaximumTILIndex: the file size must match exactly.
-    if ( count < 1 || width < 1 || height < 1 || headerSize + static_cast<size_t>( count ) * width * height != body.size() )
+    if ( count < 1 || width < 1 || height < 1 ||
+         headerSize + static_cast<size_t>( count ) * width * height != body.size() )
         return out;
     if ( static_cast<uint32_t>( index ) >= count )
         return out;

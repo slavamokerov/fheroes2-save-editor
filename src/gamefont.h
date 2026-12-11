@@ -12,9 +12,8 @@ class Assets;
 // The game font: glyphs from FONT.ICN/SMALFONT.ICN + generation of CP1251 letters
 // from Latin ones (port of generateCP1251Alphabet from fheroes2
 // src/fheroes2/gui/ui_font.cpp). Shadows and the yellow palette — like in the engine.
-class GameFont
-{
-public:
+class GameFont {
+  public:
     enum class Size { SMALL, NORMAL };
     enum class Color { WHITE, YELLOW, GRAY, GREEN };
 
@@ -53,10 +52,10 @@ public:
     void drawGlyph( QPainter & p, int x, int y, const Glyph & g, Color color ) const;
     static void drawLetter( QPainter & p, int x, int y, const QImage & img, Color color );
 
-private:
+  private:
     QStringList wrapLines( const QString & text, Size size, int maxWidth ) const;
 
-public:
+  public:
     const Assets * _assets = nullptr;
     bool _valid = false;
     Glyph _normal[256];

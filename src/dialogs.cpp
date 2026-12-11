@@ -13,8 +13,8 @@
 
 #include "assets.h"
 #include "constants.h"
-#include "gamefont.h"
 #include "gamedata.h"
+#include "gamefont.h"
 #include "gameui.h"
 #include "textutil.h"
 #include "translations.h"
@@ -40,19 +40,17 @@ int listDialogHeight( QWidget * parent )
 }
 
 // Draws text centered across the width (like Text::draw(x, y, maxWidth) in the engine).
-void drawCentered( QPainter & p, const GameFont & font, int x, int y, int width, const QString & text, GameFont::Size size,
-                   GameFont::Color color )
+void drawCentered( QPainter & p, const GameFont & font, int x, int y, int width, const QString & text,
+                   GameFont::Size size, GameFont::Color color )
 {
     const int w = font.textWidth( text, size );
     font.drawText( p, x + ( width - w ) / 2, y, text, size, color );
 }
 
 // --- Base modal overlay (frameless) ---
-class OverlayDialog : public QWidget
-{
-public:
-    OverlayDialog( QWidget * parent )
-        : QWidget( nullptr )
+class OverlayDialog : public QWidget {
+  public:
+    OverlayDialog( QWidget * parent ) : QWidget( nullptr )
     {
         QWidget * top = parent ? parent->window() : nullptr;
         if ( top ) {
@@ -77,10 +75,18 @@ public:
         return result;
     }
 
-    void accept() { if ( _loop ) _loop->exit( 1 ); }
-    void reject() { if ( _loop ) _loop->exit( 0 ); }
+    void accept()
+    {
+        if ( _loop )
+            _loop->exit( 1 );
+    }
+    void reject()
+    {
+        if ( _loop )
+            _loop->exit( 0 );
+    }
 
-protected:
+  protected:
     // Layout of child widgets/cached rectangles: computed from the frame
     // position, which depends on the editor window's size.
     virtual void layoutWidgets() {}
@@ -96,8 +102,7 @@ protected:
             QPainter dim( &buf );
             dim.fillRect( buf.rect(), QColor( 0, 0, 0, 120 ) );
             dim.end();
-        }
-        else {
+        } else {
             buf.fill( QColor( 0, 0, 0, 120 ) );
         }
         return buf;
@@ -136,24 +141,21 @@ protected:
 };
 
 // --- Message window with a BUYBUILD frame (port of showMessage + ResizableFrameBox) ---
-class FrameBoxDialog : public OverlayDialog
-{
-public:
+class FrameBoxDialog : public OverlayDialog {
+  public:
     // contentHeight >= 0 — the content height is given by the caller (like the
     // height argument of Dialog::FrameBox); the button zone (40px) is added here,
     // like FrameBox( height, buttons = true ) in the engine (dialog_box.cpp:126).
-    FrameBoxDialog( const Assets & assets, const QString & title, const QString & body, int buttons, QWidget * parent, int contentHeight = -1 )
-        : OverlayDialog( parent )
-        , _font( &assets )
-        , _assets( assets )
+    FrameBoxDialog( const Assets & assets, const QString & title, const QString & body, int buttons, QWidget * parent,
+                    int contentHeight = -1 )
+        : OverlayDialog( parent ), _font( &assets ), _assets( assets )
     {
         // Height: title + text + buttons (unless the caller gave the exact
         // content height).
         int contentH = 0;
         if ( contentHeight >= 0 ) {
             contentH = contentHeight;
-        }
-        else {
+        } else {
             if ( !title.isEmpty() )
                 contentH += _font.lineHeight( GameFont::Size::NORMAL ) + 10;
             if ( !body.isEmpty() )
@@ -170,8 +172,9 @@ public:
         // dialog_box.cpp). leftSideOffset = leftWidth − windowWidth/2: the content
         // (260px) is centered relative to the left half of the window, and the
         // window itself shifts left by leftSideOffset (ResizableFrameBox: _position.x).
-        _leftW = std::max( assets.icnPixmap( "BUYBUILD.ICN", 4 ).width(),
-                           std::max( assets.icnPixmap( "BUYBUILD.ICN", 5 ).width(), assets.icnPixmap( "BUYBUILD.ICN", 6 ).width() ) );
+        _leftW = std::max(
+            assets.icnPixmap( "BUYBUILD.ICN", 4 ).width(),
+            std::max( assets.icnPixmap( "BUYBUILD.ICN", 5 ).width(), assets.icnPixmap( "BUYBUILD.ICN", 6 ).width() ) );
         // area.x = position.x + (windowWidth − area.width)/2 + leftSideOffset
         //        = position.x + 22 + (leftWidth − 152) = position.x + leftWidth − 130.
         _area = QRect( _leftW - _frameW / 2 + ( _frameW - BOX_AREA_W ) / 2, 0, BOX_AREA_W, 35 + middleH + 35 );
@@ -184,8 +187,7 @@ public:
         else if ( buttons == MSG_YES_NO ) {
             addButton( uiButtonText( UiButton::Yes ), 1 );
             addButton( uiButtonText( UiButton::No ), 0 );
-        }
-        else if ( buttons == MSG_OK_CANCEL ) {
+        } else if ( buttons == MSG_OK_CANCEL ) {
             addButton( uiButtonText( UiButton::Okay ), 1 );
             addButton( uiButtonText( UiButton::Cancel ), 0 );
         }
@@ -205,7 +207,7 @@ public:
     int buttonCount() const { return static_cast<int>( _buttons.size() ); }
 
     // Labels/buttons are configured in a subclass via paintEvent.
-protected:
+  protected:
     // Port of fheroes2::ButtonGroup( area, buttonTypes ) (ui_button.cpp:480):
     // buttons stick to the bottom of the active area; one — centered, two —
     // with padding = free space / 4 from the area edges.
@@ -215,13 +217,13 @@ protected:
         if ( _buttons.size() == 1 ) {
             GameButton * b = _buttons[0];
             b->move( area.x() + ( area.width() - b->width() ) / 2, area.y() + area.height() - b->height() );
-        }
-        else if ( _buttons.size() == 2 ) {
+        } else if ( _buttons.size() == 2 ) {
             GameButton * left = _buttons[0];
             GameButton * right = _buttons[1];
             const int padding = ( area.width() - left->width() - right->width() ) / 4;
             left->move( area.x() + padding, area.y() + area.height() - left->height() );
-            right->move( area.x() + area.width() - right->width() - padding, area.y() + area.height() - right->height() );
+            right->move( area.x() + area.width() - right->width() - padding,
+                         area.y() + area.height() - right->height() );
         }
     }
 
@@ -296,23 +298,25 @@ protected:
 // Port of fheroes2::showMessage + getDialogHeight (ui_dialog.cpp): title and
 // text wrap by boxAreaWidthPx (260), lines are centered, the window height is
 // computed from the number of lines, the element — like DialogElement.
-class MessageDialog : public FrameBoxDialog
-{
-public:
+class MessageDialog : public FrameBoxDialog {
+  public:
     // Port of getDialogHeight (ui_dialog.cpp:238): content height without the button zone.
-    static int contentHeightFor( const Assets & assets, const QString & title, const QString & body, const GameMessageElement & element )
+    static int contentHeightFor( const Assets & assets, const QString & title, const QString & body,
+                                 const GameMessageElement & element )
     {
         constexpr int textOffsetY = 10;
         const GameFont font( &assets );
 
         const int headerHeight = title.isEmpty() ? 0
-                                                 : font.textRows( title, GameFont::Size::NORMAL, BOX_AREA_W ) * font.lineHeight( GameFont::Size::NORMAL )
-                                                       + textOffsetY;
+                                                 : font.textRows( title, GameFont::Size::NORMAL, BOX_AREA_W ) *
+                                                           font.lineHeight( GameFont::Size::NORMAL ) +
+                                                       textOffsetY;
         int overallTextHeight = headerHeight;
 
         // The body — a regular white font (normalWhite), like showStandardTextMessage.
         const int bodyTextHeight = body.isEmpty() ? 0
-                                                  : font.textRows( body, GameFont::Size::NORMAL, BOX_AREA_W ) * font.lineHeight( GameFont::Size::NORMAL );
+                                                  : font.textRows( body, GameFont::Size::NORMAL, BOX_AREA_W ) *
+                                                        font.lineHeight( GameFont::Size::NORMAL );
         if ( bodyTextHeight > 0 )
             overallTextHeight += bodyTextHeight + textOffsetY;
 
@@ -331,16 +335,11 @@ public:
     static int elementHeightOf( const Assets & assets, const GameMessageElement & element )
     {
         switch ( element.kind ) {
-        case GameMessageElement::ICON_TEXT:
-            return 60;
-        case GameMessageElement::SECONDARY_SKILL:
-            return 71; // SECSKILL[15]
-        case GameMessageElement::ARTIFACT:
-            return 76; // RESOURCE[7]
-        case GameMessageElement::PRIMARY_SKILL:
-            return 105; // PRIMSKIL[4]
-        case GameMessageElement::EXPERIENCE:
-            return 64; // EXPMRL[4]
+        case GameMessageElement::ICON_TEXT: return 60;
+        case GameMessageElement::SECONDARY_SKILL: return 71; // SECSKILL[15]
+        case GameMessageElement::ARTIFACT: return 76; // RESOURCE[7]
+        case GameMessageElement::PRIMARY_SKILL: return 105; // PRIMSKIL[4]
+        case GameMessageElement::EXPERIENCE: return 64; // EXPMRL[4]
         case GameMessageElement::SPELL: {
             // Icon + 2 + name line (SpellDialogElement::_area).
             const QPixmap icn = spellIcon( assets, element.id );
@@ -349,21 +348,20 @@ public:
             const GameFont font( &assets );
             return icn.height() + 2 + font.lineHeight( GameFont::Size::SMALL );
         }
-        default:
-            return 0;
+        default: return 0;
         }
     }
 
-    MessageDialog( const Assets & assets, const QString & title, const QString & body, int buttons, const GameMessageElement & element, QWidget * parent )
-        : FrameBoxDialog( assets, title, body, buttons, parent, contentHeightFor( assets, title, body, element ) )
-        , _title( title )
-        , _body( body )
-        , _element( element )
-    {}
+    MessageDialog( const Assets & assets, const QString & title, const QString & body, int buttons,
+                   const GameMessageElement & element, QWidget * parent )
+        : FrameBoxDialog( assets, title, body, buttons, parent, contentHeightFor( assets, title, body, element ) ),
+          _title( title ), _body( body ), _element( element )
+    {
+    }
 
     int result() const { return _result; }
 
-protected:
+  protected:
     void drawContent( QPainter & p ) override
     {
         constexpr int textOffsetY = 10;
@@ -375,23 +373,26 @@ protected:
         p.setClipRect( area );
 
         // Title with wrapping by 260, lines are centered (Text::draw).
-        const int headerHeight = _title.isEmpty()
-                                     ? 0
-                                     : _font.textRows( _title, GameFont::Size::NORMAL, BOX_AREA_W ) * _font.lineHeight( GameFont::Size::NORMAL )
-                                           + textOffsetY;
+        const int headerHeight = _title.isEmpty() ? 0
+                                                  : _font.textRows( _title, GameFont::Size::NORMAL, BOX_AREA_W ) *
+                                                            _font.lineHeight( GameFont::Size::NORMAL ) +
+                                                        textOffsetY;
         if ( !_title.isEmpty() )
-            _font.drawTextWrapped( p, area.x(), area.y() + textOffsetY, BOX_AREA_W, _title, GameFont::Size::NORMAL, GameFont::Color::YELLOW );
+            _font.drawTextWrapped( p, area.x(), area.y() + textOffsetY, BOX_AREA_W, _title, GameFont::Size::NORMAL,
+                                   GameFont::Color::YELLOW );
 
         // Message text (normalWhite, wrapped by 260).
         if ( !_body.isEmpty() )
-            _font.drawTextWrapped( p, area.x(), area.y() + textOffsetY + headerHeight, BOX_AREA_W, _body, GameFont::Size::NORMAL,
-                                   GameFont::Color::WHITE );
+            _font.drawTextWrapped( p, area.x(), area.y() + textOffsetY + headerHeight, BOX_AREA_W, _body,
+                                   GameFont::Size::NORMAL, GameFont::Color::WHITE );
 
         // Element: below the text, centered in the area (port of showMessage).
         if ( elementHeightOf( _assets, _element ) > 0 ) {
             int y = area.y() + headerHeight;
             if ( !_body.isEmpty() )
-                y += _font.textRows( _body, GameFont::Size::NORMAL, BOX_AREA_W ) * _font.lineHeight( GameFont::Size::NORMAL ) + textOffsetY;
+                y += _font.textRows( _body, GameFont::Size::NORMAL, BOX_AREA_W ) *
+                         _font.lineHeight( GameFont::Size::NORMAL ) +
+                     textOffsetY;
             y += textOffsetY;
             if ( !_body.isEmpty() )
                 y += textOffsetY;
@@ -401,7 +402,7 @@ protected:
         p.restore();
     }
 
-private:
+  private:
     // Draws the element centered across the area's width; y — the top edge.
     void drawElement( QPainter & p, const QRect & area, int y )
     {
@@ -424,7 +425,8 @@ private:
             const int total = icn.width() + 8 + tw;
             const int x = area.x() + ( area.width() - total ) / 2;
             p.drawPixmap( x, y, icn );
-            _font.drawText( p, x + icn.width() + 8, y + ( icn.height() - _font.lineHeight( GameFont::Size::SMALL ) ) / 2, _element.text,
+            _font.drawText( p, x + icn.width() + 8,
+                            y + ( icn.height() - _font.lineHeight( GameFont::Size::SMALL ) ) / 2, _element.text,
                             GameFont::Size::SMALL, GameFont::Color::WHITE );
             break;
         }
@@ -472,7 +474,8 @@ private:
                 p.drawPixmap( x + ( bg.width() - icn.width() ) / 2, y + ( bg.height() - icn.height() ) / 2, icn );
             const QString name = QString::fromStdString( primarySkillName( _element.id ) );
             const int w = _font.textWidth( name, GameFont::Size::SMALL );
-            _font.drawText( p, x + ( bg.width() - w ) / 2, y + 10, name, GameFont::Size::SMALL, GameFont::Color::WHITE );
+            _font.drawText( p, x + ( bg.width() - w ) / 2, y + 10, name, GameFont::Size::SMALL,
+                            GameFont::Color::WHITE );
             break;
         }
         case GameMessageElement::EXPERIENCE: {
@@ -501,8 +504,7 @@ private:
                             GameFont::Color::WHITE );
             break;
         }
-        default:
-            break;
+        default: break;
         }
     }
 
@@ -511,7 +513,8 @@ private:
     GameMessageElement _element;
 };
 
-int showGameMessageImpl( QWidget * parent, const Assets & assets, const QString & title, const QString & body, int buttons, const GameMessageElement & element )
+int showGameMessageImpl( QWidget * parent, const Assets & assets, const QString & title, const QString & body,
+                         int buttons, const GameMessageElement & element )
 {
     MessageDialog dlg( assets, title, body, buttons, element, parent );
     dlg.exec();
@@ -519,21 +522,16 @@ int showGameMessageImpl( QWidget * parent, const Assets & assets, const QString 
 }
 
 // --- Count dialog (port of Dialog::SelectCount) ---
-class SelectCountDialog : public FrameBoxDialog
-{
-public:
+class SelectCountDialog : public FrameBoxDialog {
+  public:
     // Height of the element above the selector (topUiElement in the engine).
     static int elementHeightOf( const SelectCountElement & element )
     {
         switch ( element.kind ) {
-        case SelectCountElement::PRIMARY_SKILL:
-            return 105; // PRIMSKIL[4]
-        case SelectCountElement::EXPERIENCE:
-            return 64; // EXPMRL[4]
-        case SelectCountElement::MONSTER:
-            return 105; // STRIP[12]
-        default:
-            return 0;
+        case SelectCountElement::PRIMARY_SKILL: return 105; // PRIMSKIL[4]
+        case SelectCountElement::EXPERIENCE: return 64; // EXPMRL[4]
+        case SelectCountElement::MONSTER: return 105; // STRIP[12]
+        default: return 0;
         }
     }
 
@@ -543,18 +541,17 @@ public:
     static int contentHeightFor( const Assets & assets, const QString & header, const SelectCountElement & element )
     {
         const GameFont font( &assets );
-        const int headerHeight = font.textRows( header, GameFont::Size::NORMAL, BOX_AREA_W ) * font.lineHeight( GameFont::Size::NORMAL );
+        const int headerHeight =
+            font.textRows( header, GameFont::Size::NORMAL, BOX_AREA_W ) * font.lineHeight( GameFont::Size::NORMAL );
         const int topH = elementHeightOf( element );
         return headerHeight + 10 + topH + ( topH > 0 ? 10 : 0 ) + 30;
     }
 
-    SelectCountDialog( const Assets & assets, const QString & header, int min, int max, int value, QWidget * parent, const SelectCountElement & element )
-        : FrameBoxDialog( assets, header, QString(), MSG_OK_CANCEL, parent, contentHeightFor( assets, header, element ) )
-        , _header( header )
-        , _min( min )
-        , _max( max )
-        , _value( value )
-        , _element( element )
+    SelectCountDialog( const Assets & assets, const QString & header, int min, int max, int value, QWidget * parent,
+                       const SelectCountElement & element )
+        : FrameBoxDialog( assets, header, QString(), MSG_OK_CANCEL, parent,
+                          contentHeightFor( assets, header, element ) ),
+          _header( header ), _min( min ), _max( max ), _value( value ), _element( element )
     {
         _editBox = _assets.icnPixmap( "TOWNWIND.ICN", 4 );
         for ( int i = 0; i < 4; ++i )
@@ -571,7 +568,7 @@ public:
     int value() const { return _value; }
     bool accepted() const { return _result == 1; }
 
-protected:
+  protected:
     void drawContent( QPainter & p ) override
     {
         // Dialog::SelectCount geometry (dialog_selectcount.cpp:101-134):
@@ -583,9 +580,11 @@ protected:
         p.save();
         p.setClipRect( area );
 
-        _font.drawTextWrapped( p, area.x(), area.y(), BOX_AREA_W, _header, GameFont::Size::NORMAL, GameFont::Color::WHITE );
+        _font.drawTextWrapped( p, area.x(), area.y(), BOX_AREA_W, _header, GameFont::Size::NORMAL,
+                               GameFont::Color::WHITE );
 
-        const int headerHeight = _font.textRows( _header, GameFont::Size::NORMAL, BOX_AREA_W ) * _font.lineHeight( GameFont::Size::NORMAL );
+        const int headerHeight =
+            _font.textRows( _header, GameFont::Size::NORMAL, BOX_AREA_W ) * _font.lineHeight( GameFont::Size::NORMAL );
         int offsetY = headerHeight + 10;
 
         const int topH = elementHeightOf( _element );
@@ -608,7 +607,8 @@ protected:
 
         const QString text = QString::number( _value );
         const int tw = _font.textWidth( text, GameFont::Size::NORMAL );
-        _font.drawText( p, _editRect.x() + ( _editRect.width() - tw ) / 2, _editRect.y() + ( _editRect.height() - 13 ) / 2, text, GameFont::Size::NORMAL,
+        _font.drawText( p, _editRect.x() + ( _editRect.width() - tw ) / 2,
+                        _editRect.y() + ( _editRect.height() - 13 ) / 2, text, GameFont::Size::NORMAL,
                         GameFont::Color::WHITE );
 
         // Arrows: position minus the sprite's hotspot (3,2), like setPosition in the engine.
@@ -646,7 +646,8 @@ protected:
                 p.drawPixmap( x + ( bg.width() - icn.width() ) / 2, y + ( bg.height() - icn.height() ) / 2, icn );
             const QString name = QString::fromStdString( primarySkillName( _element.id ) );
             const int w = _font.textWidth( name, GameFont::Size::SMALL );
-            _font.drawText( p, x + ( bg.width() - w ) / 2, y + 10, name, GameFont::Size::SMALL, GameFont::Color::WHITE );
+            _font.drawText( p, x + ( bg.width() - w ) / 2, y + 10, name, GameFont::Size::SMALL,
+                            GameFont::Color::WHITE );
             break;
         }
         case SelectCountElement::EXPERIENCE: {
@@ -674,8 +675,7 @@ protected:
             p.drawPixmap( x + 6 + sprite.offsetX, y + 6 + sprite.offsetY, pm );
             break;
         }
-        default:
-            break;
+        default: break;
         }
     }
 
@@ -741,7 +741,7 @@ protected:
         FrameBoxDialog::keyPressEvent( event );
     }
 
-private:
+  private:
     void setValue( int v )
     {
         _value = std::clamp( v, _min, _max );
@@ -767,16 +767,11 @@ private:
 };
 
 // --- Virtual numpad (port of openVirtualNumpad) ---
-class NumpadDialog : public GameWindow
-{
-public:
+class NumpadDialog : public GameWindow {
+  public:
     NumpadDialog( const Assets & assets, int & value, int min, int max, QWidget * parent )
-        : GameWindow( &assets, QSize( 320, 291 ), parent )
-        , _font( &assets )
-        , _assets( assets )
-        , _value( value )
-        , _min( min )
-        , _max( max )
+        : GameWindow( &assets, QSize( 320, 291 ), parent ), _font( &assets ), _assets( assets ), _value( value ),
+          _min( min ), _max( max )
     {
         setFocusPolicy( Qt::StrongFocus );
         _text = QString::number( value );
@@ -798,7 +793,7 @@ public:
         }
         _key0 = makeGameTextButton( assets, _font, QStringLiteral( "0" ), this, 30 );
         connect( _key0, &GameButton::clicked, this, [this]() { insertDigit( QLatin1Char( '0' ) ); } );
-        _keyBack = makeGameTextButton( assets, _font, QStringLiteral( "<"), this, 54 );
+        _keyBack = makeGameTextButton( assets, _font, QStringLiteral( "<" ), this, 54 );
         connect( _keyBack, &GameButton::clicked, this, [this]() {
             if ( _cursorPos > 0 ) {
                 _text.remove( _cursorPos - 1, 1 );
@@ -818,11 +813,13 @@ public:
             bool ok = false;
             const int v = _text.toInt( &ok );
             if ( !ok ) {
-                showGameMessage( window(), _assets, gameText( "Error" ), gameText( "The entered value is invalid." ), MSG_OK );
+                showGameMessage( window(), _assets, gameText( "Error" ), gameText( "The entered value is invalid." ),
+                                 MSG_OK );
                 return exec();
             }
             if ( v < _min || v > _max ) {
-                const QString text = gameText( "The entered value is out of range.\nIt should be not less than %{minValue} and not more than %{maxValue}." )
+                const QString text = gameText( "The entered value is out of range.\nIt should be not less than "
+                                               "%{minValue} and not more than %{maxValue}." )
                                          .replace( "%{minValue}", QString::number( _min ) )
                                          .replace( "%{maxValue}", QString::number( _max ) );
                 showGameMessage( window(), _assets, gameText( "Error" ), text, MSG_OK );
@@ -834,7 +831,7 @@ public:
         return result;
     }
 
-protected:
+  protected:
     void layoutWidgets() override
     {
         const QRect area = activeArea();
@@ -861,9 +858,10 @@ protected:
         // Text — white, centered on the dark REQBKG field (like TextInputField in
         // fheroes2: there is no white fill over the background).
         const int w = _font.textWidth( _text, GameFont::Size::NORMAL );
-        _font.drawText( p, _inputRect.x() + std::max( 0, ( _inputRect.width() - w ) / 2 ), _inputRect.y() + 2, _text, GameFont::Size::NORMAL,
-                        GameFont::Color::WHITE );
-        const int cx = _inputRect.x() + ( _inputRect.width() - w ) / 2 + _font.textWidth( _text.left( _cursorPos ), GameFont::Size::NORMAL );
+        _font.drawText( p, _inputRect.x() + std::max( 0, ( _inputRect.width() - w ) / 2 ), _inputRect.y() + 2, _text,
+                        GameFont::Size::NORMAL, GameFont::Color::WHITE );
+        const int cx = _inputRect.x() + ( _inputRect.width() - w ) / 2 +
+                       _font.textWidth( _text.left( _cursorPos ), GameFont::Size::NORMAL );
         p.fillRect( cx, _inputRect.y() + 2, 2, 15, QColor( 0, 0, 0, 220 ) );
         p.end();
     }
@@ -931,11 +929,8 @@ protected:
             }
             return;
         case Qt::Key_Return:
-        case Qt::Key_Enter:
-            accept();
-            return;
-        default:
-            break;
+        case Qt::Key_Enter: accept(); return;
+        default: break;
         }
         const QString t = event->text();
         if ( !t.isEmpty() && t.at( 0 ).isDigit() && _text.size() < 10 ) {
@@ -947,7 +942,7 @@ protected:
         GameWindow::keyPressEvent( event );
     }
 
-private:
+  private:
     void insertDigit( QChar ch )
     {
         if ( _text.size() < 10 ) {
@@ -973,25 +968,19 @@ private:
 };
 
 // --- Selection list (port of Dialog::ItemSelectionWindow + Interface::ListBox) ---
-class ItemSelectionDialog : public GameWindow
-{
-public:
+class ItemSelectionDialog : public GameWindow {
+  public:
     struct Item {
         QPixmap icon;
         QString text;
         int id = 0;
     };
 
-    ItemSelectionDialog( const Assets & assets, const QSize & size, const QString & title, const QString & description, int iconOffsetX, int textOffsetX,
-                         int itemHeight, QWidget * parent )
-        : GameWindow( &assets, size, parent )
-        , _font( &assets )
-        , _assets( assets )
-        , _title( title )
-        , _description( description )
-        , _iconOffsetX( iconOffsetX )
-        , _textOffsetX( textOffsetX )
-        , _itemHeight( itemHeight )
+    ItemSelectionDialog( const Assets & assets, const QSize & size, const QString & title, const QString & description,
+                         int iconOffsetX, int textOffsetX, int itemHeight, QWidget * parent )
+        : GameWindow( &assets, size, parent ), _font( &assets ), _assets( assets ), _title( title ),
+          _description( description ), _iconOffsetX( iconOffsetX ), _textOffsetX( textOffsetX ),
+          _itemHeight( itemHeight )
     {
         setMouseTracking( true );
         // Buttons are textual with translation (fheroes2 ItemSelectionWindow:
@@ -1026,16 +1015,13 @@ public:
         update();
     }
 
-    int currentId() const
-    {
-        return _current >= 0 && _current < _items.size() ? _items[_current].id : 0;
-    }
+    int currentId() const { return _current >= 0 && _current < _items.size() ? _items[_current].id : 0; }
 
     void setOnRightClickItem( std::function<void( int id )> handler ) { _onRightClickItem = std::move( handler ); }
 
     int result() const { return _result; }
 
-protected:
+  protected:
     // Items area (SetAreaItems, dialog_selectitems.cpp:927).
     QRect itemsArea() const { return _listRect.adjusted( 5, 5, -5, -5 ); }
 
@@ -1096,11 +1082,13 @@ protected:
         // ItemSelectionWindow geometry (dialog_selectitems.cpp:911-940).
         const QRect area = activeArea();
         const int listOffsetY = _description.isEmpty() ? 0 : _font.lineHeight( GameFont::Size::NORMAL ) + 3;
-        _listRect = QRect( area.x() + 10, area.y() + 30 + listOffsetY, area.width() - 40, area.height() - 70 - listOffsetY );
+        _listRect =
+            QRect( area.x() + 10, area.y() + 30 + listOffsetY, area.width() - 40, area.height() - 70 - listOffsetY );
 
         // gapsFromEdges(20, 7) + Padding::BOTTOM_LEFT/RIGHT (ui_window.cpp:446).
         _btnOk->move( area.x() + 20, area.y() + area.height() - _btnOk->height() - 7 );
-        _btnCancel->move( area.x() + area.width() - _btnCancel->width() - 20, area.y() + area.height() - _btnCancel->height() - 7 );
+        _btnCancel->move( area.x() + area.width() - _btnCancel->width() - 20,
+                          area.y() + area.height() - _btnCancel->height() - 7 );
 
         // Scrollbar: x = area.x + area.width − 25, along the list height.
         _scroll->setGeometry( area.x() + area.width() - 25, _listRect.y(), 16, _listRect.height() );
@@ -1112,9 +1100,11 @@ protected:
         GameWindow::paintEvent( event );
         QPainter p( this );
         const QRect area = activeArea();
-        drawCentered( p, _font, area.x(), area.y() + 10, area.width(), _title, GameFont::Size::NORMAL, GameFont::Color::YELLOW );
+        drawCentered( p, _font, area.x(), area.y() + 10, area.width(), _title, GameFont::Size::NORMAL,
+                      GameFont::Color::YELLOW );
         if ( !_description.isEmpty() )
-            drawCentered( p, _font, area.x(), area.y() + 30, area.width(), _description, GameFont::Size::NORMAL, GameFont::Color::WHITE );
+            drawCentered( p, _font, area.x(), area.y() + 30, area.width(), _description, GameFont::Size::NORMAL,
+                          GameFont::Color::WHITE );
 
         // Darkened list background (applyTextBackgroundShading).
         p.fillRect( _listRect, QColor( 0, 0, 0, 90 ) );
@@ -1131,10 +1121,13 @@ protected:
             const int y = items.y() + i * step;
             const bool current = ( top + i == _current );
             if ( !item.icon.isNull() )
-                p.drawPixmap( items.x() + _iconOffsetX - item.icon.width() / 2, y + _itemHeight / 2 - item.icon.height() / 2, item.icon );
+                p.drawPixmap( items.x() + _iconOffsetX - item.icon.width() / 2,
+                              y + _itemHeight / 2 - item.icon.height() / 2, item.icon );
             // The text is clipped to area.width − textOffsetX − 55 (renderText).
-            _font.drawText( p, items.x() + _textOffsetX, y + _itemHeight / 2 - _font.lineHeight( GameFont::Size::NORMAL ) / 2 + 2, item.text,
-                            GameFont::Size::NORMAL, current ? GameFont::Color::YELLOW : GameFont::Color::WHITE, area.width() - _textOffsetX - 55 );
+            _font.drawText( p, items.x() + _textOffsetX,
+                            y + _itemHeight / 2 - _font.lineHeight( GameFont::Size::NORMAL ) / 2 + 2, item.text,
+                            GameFont::Size::NORMAL, current ? GameFont::Color::YELLOW : GameFont::Color::WHITE,
+                            area.width() - _textOffsetX - 55 );
         }
         p.setClipping( false );
         p.end();
@@ -1265,8 +1258,7 @@ protected:
                 _topId = _topId > maxItems() ? _topId - maxItems() : 0;
                 syncScrollbar();
                 _current = std::clamp( _current - ( prevTop - _topId ), _topId, lastVisibleId() );
-            }
-            else if ( _current != 0 ) {
+            } else if ( _current != 0 ) {
                 _current = 0;
             }
             update();
@@ -1279,8 +1271,7 @@ protected:
                 _topId = std::min( _topId + maxItems(), maxTopId() );
                 syncScrollbar();
                 _current = std::clamp( _current + ( _topId - prevTop ), _topId, lastVisibleId() );
-            }
-            else if ( _current < _items.size() - 1 ) {
+            } else if ( _current < _items.size() - 1 ) {
                 _current = _items.size() - 1;
             }
             update();
@@ -1303,8 +1294,7 @@ protected:
             _result = currentId();
             accept();
             return;
-        default:
-            break;
+        default: break;
         }
         GameWindow::keyPressEvent( event );
     }
@@ -1346,8 +1336,7 @@ QPixmap spellIcon( const Assets & assets, int spellId )
     case 63: base = 7; break;
     case 64: base = 3; break;
     case 65: base = 15; break;
-    default:
-        break;
+    default: break;
     }
     if ( base >= 0 ) {
         const QPixmap basePm = assets.icnPixmap( ICN_SPELLS, base, 1.0 );
@@ -1389,17 +1378,13 @@ int inputContentHeight( const Assets & assets, const QString & title, const QStr
     return h;
 }
 
-class InputStringDialog : public FrameBoxDialog
-{
-public:
-    InputStringDialog( const Assets & assets, const QString & title, const QString & body, const QString & initial, int charLimit, QWidget * parent )
-        : FrameBoxDialog( assets, title, body, MSG_OK_CANCEL, parent, inputContentHeight( assets, title, body ) )
-        , _font( &assets )
-        , _title( title )
-        , _body( body )
-        , _text( initial )
-        , _charLimit( charLimit )
-        , _cursorPos( initial.size() )
+class InputStringDialog : public FrameBoxDialog {
+  public:
+    InputStringDialog( const Assets & assets, const QString & title, const QString & body, const QString & initial,
+                       int charLimit, QWidget * parent )
+        : FrameBoxDialog( assets, title, body, MSG_OK_CANCEL, parent, inputContentHeight( assets, title, body ) ),
+          _font( &assets ), _title( title ), _body( body ), _text( initial ), _charLimit( charLimit ),
+          _cursorPos( initial.size() )
     {
         setFocusPolicy( Qt::StrongFocus );
         _cursorTimer.setInterval( 450 );
@@ -1412,7 +1397,7 @@ public:
 
     QString result() const { return _result == 1 ? _text : QString(); }
 
-protected:
+  protected:
     void drawContent( QPainter & p ) override
     {
         const QRect area = areaRect();
@@ -1423,7 +1408,8 @@ protected:
 
         int y = area.y() + 10;
         if ( !_title.isEmpty() ) {
-            drawCentered( p, _font, area.x(), y, area.width(), _title, GameFont::Size::NORMAL, GameFont::Color::YELLOW );
+            drawCentered( p, _font, area.x(), y, area.width(), _title, GameFont::Size::NORMAL,
+                          GameFont::Color::YELLOW );
             y += _font.lineHeight( GameFont::Size::NORMAL ) + 10;
         }
         if ( !_body.isEmpty() ) {
@@ -1436,7 +1422,8 @@ protected:
         _fieldRect = QRect( area.x() + ( area.width() - field.width() ) / 2, y, field.width(), field.height() );
         p.drawPixmap( _fieldRect.topLeft(), field );
         const QRect textRect = _fieldRect.adjusted( 13, 1, -13, -3 );
-        _font.drawText( p, textRect.x(), textRect.y(), _text, GameFont::Size::NORMAL, GameFont::Color::WHITE, textRect.width() );
+        _font.drawText( p, textRect.x(), textRect.y(), _text, GameFont::Size::NORMAL, GameFont::Color::WHITE,
+                        textRect.width() );
         if ( _cursorOn && hasFocus() ) {
             const int cx = textRect.x() + _font.textWidth( _text.left( _cursorPos ), GameFont::Size::NORMAL );
             p.fillRect( cx, textRect.y() + 2, 2, textRect.height() - 4, QColor( 255, 255, 255, 200 ) );
@@ -1486,13 +1473,13 @@ protected:
                 update();
             }
             return;
-        default:
-            break;
+        default: break;
         }
         const QString t = event->text();
         // 0x7F (DEL) is what macOS sends as text() for Backspace — exclude it
         // from printable characters.
-        if ( !t.isEmpty() && t.at( 0 ).unicode() >= 0x20 && t.at( 0 ).unicode() != 0x7F && ( _charLimit == 0 || encodeCp1251( _text ).size() < _charLimit ) ) {
+        if ( !t.isEmpty() && t.at( 0 ).unicode() >= 0x20 && t.at( 0 ).unicode() != 0x7F &&
+             ( _charLimit == 0 || encodeCp1251( _text ).size() < _charLimit ) ) {
             _text.insert( _cursorPos, t );
             _cursorPos += t.size();
             update();
@@ -1543,15 +1530,10 @@ protected:
 // --- Troop window (port of Dialog::ArmyInfo, BUTTONS | DISMISS mode) ---
 // Animated monster (RandomMonsterAnimation, CASTLE_UNIT_DELAY delay),
 // DrawMonsterStats characteristics, name and count, DISMISS/EXIT buttons.
-class ArmyInfoDialog : public OverlayDialog
-{
-public:
+class ArmyInfoDialog : public OverlayDialog {
+  public:
     ArmyInfoDialog( const Assets & assets, int monsterId, uint32_t count, QWidget * parent )
-        : OverlayDialog( parent )
-        , _font( &assets )
-        , _assets( assets )
-        , _monsterId( monsterId )
-        , _count( count )
+        : OverlayDialog( parent ), _font( &assets ), _assets( assets ), _monsterId( monsterId ), _count( count )
     {
         setMouseTracking( true );
 
@@ -1561,7 +1543,8 @@ public:
         _btnDismiss = makeGameTextButton( assets, _font, uiButtonText( UiButton::Dismiss ), this );
         connect( _btnDismiss, &GameButton::clicked, this, [this]() {
             const QString msg = gameText( "Are you sure you want to dismiss this army?" );
-            if ( showGameMessage( window(), _assets, QString::fromStdString( monsterName( _monsterId ) ), msg, MSG_YES_NO ) == 1 ) {
+            if ( showGameMessage( window(), _assets, QString::fromStdString( monsterName( _monsterId ) ), msg,
+                                  MSG_YES_NO ) == 1 ) {
                 _dismissed = true;
                 accept();
             }
@@ -1596,7 +1579,7 @@ public:
 
     bool dismissed() const { return _dismissed; }
 
-protected:
+  protected:
     QPoint dialogPos() const
     {
         const QPixmap dlg = _assets.icnPixmap( "VIEWARMY.ICN", 0 );
@@ -1627,7 +1610,8 @@ protected:
         const IcnSprite & dlgSprite = _assets.icnSprite( "VIEWARMY.ICN", 0 );
         const IcnSprite & shadowSprite = _assets.icnSprite( "VIEWARMY.ICN", 7 );
         const QPoint dlgPos( pos.x(), pos.y() );
-        const QPoint shadowPos( pos.x() + shadowSprite.offsetX - dlgSprite.offsetX, pos.y() + shadowSprite.offsetY - dlgSprite.offsetY );
+        const QPoint shadowPos( pos.x() + shadowSprite.offsetX - dlgSprite.offsetX,
+                                pos.y() + shadowSprite.offsetY - dlgSprite.offsetY );
         if ( !shadow.isNull() )
             p.drawPixmap( shadowPos, shadow );
         p.drawPixmap( dlgPos, dlg );
@@ -1636,7 +1620,8 @@ protected:
         const QString name = QString::fromStdString( monsterName( _monsterId ) );
         {
             const int w = _font.textWidth( name, GameFont::Size::NORMAL );
-            _font.drawText( p, pos.x() + 29 + ( 227 - w ) / 2, pos.y() + 37 + 2, name, GameFont::Size::NORMAL, GameFont::Color::YELLOW );
+            _font.drawText( p, pos.x() + 29 + ( 227 - w ) / 2, pos.y() + 37 + 2, name, GameFont::Size::NORMAL,
+                            GameFont::Color::YELLOW );
         }
 
         // Statistics (DrawMonsterStats): «:» at x=dst.x−3, labels on the right
@@ -1655,7 +1640,8 @@ protected:
                 if ( _font.textWidth( v, GameFont::Size::NORMAL ) > 114 )
                     v = _font.elideText( v, GameFont::Size::NORMAL, 114 );
                 const int lw = _font.textWidth( l, GameFont::Size::NORMAL );
-                _font.drawText( p, std::max( colonX - lw - 4, pos.x() + 400 - 123 ), y, l, GameFont::Size::NORMAL, GameFont::Color::WHITE );
+                _font.drawText( p, std::max( colonX - lw - 4, pos.x() + 400 - 123 ), y, l, GameFont::Size::NORMAL,
+                                GameFont::Color::WHITE );
                 _font.drawText( p, pos.x() + 400 + 6, y, v, GameFont::Size::NORMAL, GameFont::Color::WHITE );
                 y += offsetY;
             };
@@ -1663,7 +1649,8 @@ protected:
             row( gameText( "Defense Skill" ), QString::number( st->defense ) );
             if ( st->shots > 0 )
                 row( gameText( "Shots" ), QString::number( st->shots ) );
-            const QString dmg = st->dmgMin != st->dmgMax ? QString( "%1-%2" ).arg( st->dmgMin ).arg( st->dmgMax ) : QString::number( st->dmgMin );
+            const QString dmg = st->dmgMin != st->dmgMax ? QString( "%1-%2" ).arg( st->dmgMin ).arg( st->dmgMax )
+                                                         : QString::number( st->dmgMin );
             row( gameText( "Damage" ), dmg );
             row( gameText( "Hit Points" ), QString::number( st->hp ) );
             row( gameText( "Speed" ), QString::fromStdString( speedName( st->speed ) ) );
@@ -1674,8 +1661,8 @@ protected:
             const QString text = QString::number( _count );
             const int w = _font.textWidth( text, GameFont::Size::NORMAL );
             const int h = _font.lineHeight( GameFont::Size::NORMAL );
-            _font.drawText( p, pos.x() + 80 + ( 125 - w ) / 2, pos.y() + 223 + ( 23 - h ) / 2 + 2, text, GameFont::Size::NORMAL,
-                            GameFont::Color::WHITE );
+            _font.drawText( p, pos.x() + 80 + ( 125 - w ) / 2, pos.y() + 223 + ( 23 - h ) / 2 + 2, text,
+                            GameFont::Size::NORMAL, GameFont::Color::WHITE );
         }
 
         // Monster: an animation frame in the area (520/4+16, 175), clipped by the
@@ -1717,14 +1704,10 @@ protected:
 };
 
 // --- Spell book (port of SpellBook::Edit) ---
-class SpellBookDialog : public OverlayDialog
-{
-public:
+class SpellBookDialog : public OverlayDialog {
+  public:
     SpellBookDialog( const Assets & assets, std::vector<int> & spells, QWidget * parent )
-        : OverlayDialog( parent )
-        , _font( &assets )
-        , _assets( assets )
-        , _spells( spells )
+        : OverlayDialog( parent ), _font( &assets ), _assets( assets ), _spells( spells )
     {
         setMouseTracking( true );
         _page = assets.icnPixmap( "BOOK.ICN", 0 );
@@ -1734,7 +1717,8 @@ public:
         _bmClose = assets.icnPixmap( "BOOK.ICN", 5 );
 
         // Book size: two pages wide, height by the bottom bookmark.
-        const int h = std::max( { 273 + _bmInfo.height(), 269 + _bmAdv.height(), 276 + _bmCmbt.height(), 280 + _bmClose.height() } );
+        const int h = std::max(
+            { 273 + _bmInfo.height(), 269 + _bmAdv.height(), 276 + _bmCmbt.height(), 280 + _bmClose.height() } );
         _book = QRect( 0, 0, _page.width() * 2, h );
 
         // Bookmarks (click).
@@ -1752,7 +1736,7 @@ public:
 
     bool modified() const { return _modified; }
 
-protected:
+  protected:
     // Like SpellBook::Open/Edit (spell_book.cpp:235): vertically the book is
     // centered by the PAGE height (306), not by the full book height with the
     // bookmarks (344).
@@ -1794,7 +1778,8 @@ protected:
             const QPoint tp( bp.x() + 123 + 11, bp.y() + 273 + 11 );
             const auto digit = [&]( int d, int y ) {
                 const QString t = d >= 0 ? QString::number( d ) : QStringLiteral( " " );
-                _font.drawText( p, tp.x() - _font.textWidth( t, GameFont::Size::SMALL ) / 2, y, t, GameFont::Size::SMALL, GameFont::Color::WHITE );
+                _font.drawText( p, tp.x() - _font.textWidth( t, GameFont::Size::SMALL ) / 2, y, t,
+                                GameFont::Size::SMALL, GameFont::Color::WHITE );
             };
             digit( _mana >= 100 ? _mana / 100 : -1, tp.y() );
             digit( _mana >= 10 ? ( _mana % 100 ) / 10 : -1, tp.y() + _font.lineHeight( GameFont::Size::SMALL ) );
@@ -1831,9 +1816,11 @@ protected:
                 QString label = name;
                 if ( cost > 0 ) {
                     const bool singleRow = _font.textRows( name, GameFont::Size::SMALL, maxTextWidth ) == 1;
-                    label += ( singleRow ? QLatin1Char( '\n' ) : QLatin1Char( ' ' ) ) + QStringLiteral( "[%1]" ).arg( cost );
+                    label +=
+                        ( singleRow ? QLatin1Char( '\n' ) : QLatin1Char( ' ' ) ) + QStringLiteral( "[%1]" ).arg( cost );
                 }
-                _font.drawTextWrapped( p, bp.x() + px + ox - 40, bp.y() + oy + 2, maxTextWidth, label, GameFont::Size::SMALL, GameFont::Color::WHITE );
+                _font.drawTextWrapped( p, bp.x() + px + ox - 40, bp.y() + oy + 2, maxTextWidth, label,
+                                       GameFont::Size::SMALL, GameFont::Color::WHITE );
             }
         }
 
@@ -1878,7 +1865,8 @@ protected:
             }
             if ( _book.contains( local ) ) {
                 std::set<int> exclude( _spells.begin(), _spells.end() );
-                const int spellId = selectSpellDialog( window(), _assets, std::vector<int>( exclude.begin(), exclude.end() ) );
+                const int spellId =
+                    selectSpellDialog( window(), _assets, std::vector<int>( exclude.begin(), exclude.end() ) );
                 if ( spellId > 0 ) {
                     _spells.push_back( spellId );
                     std::sort( _spells.begin(), _spells.end() );
@@ -1954,15 +1942,16 @@ protected:
 
 // --- Public functions ---
 
-int showGameMessage( QWidget * parent, const Assets & assets, const QString & title, const QString & body, int buttons, const GameMessageElement & element )
+int showGameMessage( QWidget * parent, const Assets & assets, const QString & title, const QString & body, int buttons,
+                     const GameMessageElement & element )
 {
     return showGameMessageImpl( parent, assets, title, body, buttons, element );
 }
 
-bool selectCountDialog( QWidget * parent, const Assets & assets, const QString & header, int min, int max, int & value, int step,
-                        const SelectCountElement & element )
+bool selectCountDialog( QWidget * parent, const Assets & assets, const QString & header, int min, int max, int & value,
+                        int step, const SelectCountElement & element )
 {
-    (void)step;
+    ( void )step;
     SelectCountDialog dlg( assets, header, min, max, value, parent, element );
     dlg.exec();
     if ( dlg.accepted() )
@@ -1978,7 +1967,8 @@ bool openNumpad( QWidget * parent, const Assets & assets, int & value, int min, 
 
 int selectMonsterDialog( QWidget * parent, const Assets & assets, int currentId )
 {
-    ItemSelectionDialog dlg( assets, QSize( 320, listDialogHeight( parent ) ), gameText( "Select Monster:" ), QString(), 22, 50, 43, parent );
+    ItemSelectionDialog dlg( assets, QSize( 320, listDialogHeight( parent ) ), gameText( "Select Monster:" ), QString(),
+                             22, 50, 43, parent );
     QVector<ItemSelectionDialog::Item> items;
     for ( int id : editableMonsters() ) {
         ItemSelectionDialog::Item item;
@@ -1993,9 +1983,12 @@ int selectMonsterDialog( QWidget * parent, const Assets & assets, int currentId 
 
 int selectArtifactDialog( QWidget * parent, const Assets & assets, int currentId, const std::vector<int> & excludeIds )
 {
-    ItemSelectionDialog dlg( assets, QSize( 370, listDialogHeight( parent ) ), gameText( "Select Artifact:" ), QString(), 22, 50, 42, parent );
+    ItemSelectionDialog dlg( assets, QSize( 370, listDialogHeight( parent ) ), gameText( "Select Artifact:" ),
+                             QString(), 22, 50, 42, parent );
     QVector<ItemSelectionDialog::Item> items;
-    const auto excluded = [&]( int id ) { return std::find( excludeIds.begin(), excludeIds.end(), id ) != excludeIds.end(); };
+    const auto excluded = [&]( int id ) {
+        return std::find( excludeIds.begin(), excludeIds.end(), id ) != excludeIds.end();
+    };
 
     // The spell book — first, then the rest (like Dialog::selectArtifact).
     if ( !excluded( ARTIFACT_MAGIC_BOOK ) ) {
@@ -2020,13 +2013,15 @@ int selectArtifactDialog( QWidget * parent, const Assets & assets, int currentId
 
 int selectHeroDialog( QWidget * parent, const Assets & assets, int currentId )
 {
-    ItemSelectionDialog dlg( assets, QSize( 300, listDialogHeight( parent ) ), gameText( "Select Hero:" ), QString(), 22, 50, 35, parent );
+    ItemSelectionDialog dlg( assets, QSize( 300, listDialogHeight( parent ) ), gameText( "Select Hero:" ), QString(),
+                             22, 50, 35, parent );
     QVector<ItemSelectionDialog::Item> items;
     for ( int id = 1; id <= 71; ++id ) {
         auto it = heroDefaultNames().find( id );
         ItemSelectionDialog::Item item;
         item.icon = assets.icnPixmap( ICN_MINIPORT, id - 1, 1.0 );
-        item.text = it != heroDefaultNames().end() ? QString::fromStdString( it->second ) : QStringLiteral( "#%1" ).arg( id );
+        item.text =
+            it != heroDefaultNames().end() ? QString::fromStdString( it->second ) : QStringLiteral( "#%1" ).arg( id );
         item.id = id;
         items.push_back( item );
     }
@@ -2036,7 +2031,8 @@ int selectHeroDialog( QWidget * parent, const Assets & assets, int currentId )
 
 int selectSpellDialog( QWidget * parent, const Assets & assets, const std::vector<int> & excludeSpells )
 {
-    ItemSelectionDialog dlg( assets, QSize( 340, listDialogHeight( parent ) ), gameText( "Select Spell:" ), QString(), 37, 80, 55, parent );
+    ItemSelectionDialog dlg( assets, QSize( 340, listDialogHeight( parent ) ), gameText( "Select Spell:" ), QString(),
+                             37, 80, 55, parent );
     QVector<ItemSelectionDialog::Item> items;
     for ( int id = 1; id <= SPELL_COUNT; ++id ) {
         if ( std::find( excludeSpells.begin(), excludeSpells.end(), id ) != excludeSpells.end() )
@@ -2060,13 +2056,15 @@ int selectSpellDialog( QWidget * parent, const Assets & assets, const std::vecto
     return dlg.exec() == 1 ? dlg.result() : 0;
 }
 
-bool selectSecondarySkillDialog( QWidget * parent, const Assets & assets, int & skillId, int & level, const std::vector<int> & excludeSkillIds )
+bool selectSecondarySkillDialog( QWidget * parent, const Assets & assets, int & skillId, int & level,
+                                 const std::vector<int> & excludeSkillIds )
 {
     // Port of Dialog::selectSecondarySkill + SelectEnumSecSkill
     // (dialog_selectitems.cpp:414): MINISS icons (GetIndexSprite2 = id−1),
     // 42-high rows, right click — skill popup (ActionListPressRight).
     // Skills already added to the hero do not appear in the list (all their levels).
-    ItemSelectionDialog dlg( assets, QSize( 350, listDialogHeight( parent ) ), gameText( "Select Skill:" ), QString(), 22, 50, 42, parent );
+    ItemSelectionDialog dlg( assets, QSize( 350, listDialogHeight( parent ) ), gameText( "Select Skill:" ), QString(),
+                             22, 50, 42, parent );
     QVector<ItemSelectionDialog::Item> items;
     for ( int id = 1; id <= 14; ++id ) {
         if ( std::find( excludeSkillIds.begin(), excludeSkillIds.end(), id ) != excludeSkillIds.end() )
@@ -2097,7 +2095,8 @@ bool selectSecondarySkillDialog( QWidget * parent, const Assets & assets, int & 
     return true;
 }
 
-QString inputStringDialog( QWidget * parent, const Assets & assets, const QString & title, const QString & body, const QString & initial, int charLimit )
+QString inputStringDialog( QWidget * parent, const Assets & assets, const QString & title, const QString & body,
+                           const QString & initial, int charLimit )
 {
     InputStringDialog dlg( assets, title, body, initial, charLimit, parent );
     dlg.exec();

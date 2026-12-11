@@ -17,10 +17,9 @@ struct HeroRecord;
 
 // Central widget: stone background (STONEBAK), game buttons at the top,
 // map name in the game font, hero screen in the center.
-class CentralWidget : public QWidget
-{
+class CentralWidget : public QWidget {
     Q_OBJECT
-public:
+  public:
     CentralWidget( QWidget * parent = nullptr );
 
     void setAssets( const Assets * assets );
@@ -33,18 +32,18 @@ public:
     HeroPanel * heroPanel() { return _heroPanel; }
     void setLayoutBounds();
 
-Q_SIGNALS:
+  Q_SIGNALS:
     void openClicked();
     void saveClicked();
     void posterClicked();
     void dataDirClicked();
     void quitClicked();
 
-protected:
+  protected:
     void paintEvent( QPaintEvent * event ) override;
     void resizeEvent( QResizeEvent * event ) override;
 
-private:
+  private:
     void rebuildButtons();
 
     const Assets * _assets = nullptr;
@@ -68,10 +67,9 @@ private:
     int _panelY = 74;
 };
 
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
-public:
+  public:
     explicit MainWindow( QWidget * parent = nullptr );
     ~MainWindow() override;
 
@@ -81,7 +79,7 @@ public:
     // Returns false if the name is unknown or no resources are loaded.
     bool openDebugDialog( const QString & name );
 
-private Q_SLOTS:
+  private Q_SLOTS:
     void openDialog();
     void saveFile();
 #ifdef FH2_WITH_POSTER
@@ -89,7 +87,7 @@ private Q_SLOTS:
 #endif
     void pickDataDir();
 
-private:
+  private:
     void open( const QString & path );
     void fillHeroes();
     void showHero( int index );

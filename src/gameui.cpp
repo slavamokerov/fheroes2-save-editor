@@ -32,7 +32,8 @@ QPixmap alphaScaled( const QPixmap & pm, QSize size )
 QColor darkenByTransform( QColor c, int transformId )
 {
     const double k = 1.15 - 0.17 * transformId; // t=2: 0.81, t=3: 0.64, t=4: 0.47, t=5: 0.30
-    return QColor( static_cast<int>( c.red() * k ), static_cast<int>( c.green() * k ), static_cast<int>( c.blue() * k ), c.alpha() );
+    return QColor( static_cast<int>( c.red() * k ), static_cast<int>( c.green() * k ), static_cast<int>( c.blue() * k ),
+                   c.alpha() );
 }
 
 } // namespace
@@ -53,7 +54,8 @@ QImage grabBackdrop( QWidget * overlay )
     return shot.toImage().convertToFormat( QImage::Format_RGBA8888 );
 }
 
-void addSilhouetteShadow( QImage & out, const QPoint & outPos, const QImage & in, const QPoint & shadowOffset, const int transformId )
+void addSilhouetteShadow( QImage & out, const QPoint & outPos, const QImage & in, const QPoint & shadowOffset,
+                          const int transformId )
 {
     if ( out.isNull() || in.isNull() || shadowOffset.x() > 0 || shadowOffset.y() < 0 )
         return;
@@ -124,7 +126,8 @@ void drawFogBackground( QPainter & p, const Assets * assets, const QSize & size,
 void addGradientShadow( QImage & out, const QPoint & outPos, const QImage & in, const QPoint & shadowOffset )
 {
     // Port of fheroes2::addGradientShadow (src/engine/image.cpp).
-    if ( in.isNull() || out.isNull() || ( shadowOffset.x() == 0 && shadowOffset.y() == 0 ) || outPos.x() < 0 || outPos.y() < 0 )
+    if ( in.isNull() || out.isNull() || ( shadowOffset.x() == 0 && shadowOffset.y() == 0 ) || outPos.x() < 0 ||
+         outPos.y() < 0 )
         return;
     const int outWidth = out.width();
     int inWidth = in.width();
@@ -152,14 +155,12 @@ void addGradientShadow( QImage & out, const QPoint & outPos, const QImage & in, 
     if ( shadowOffset.x() == 0 ) {
         for ( int y = shadowOffsetY; y <= absOffsetY + shadowOffsetY; ++y )
             shadowLine.emplace_back( 0, y );
-    }
-    else {
+    } else {
         const double slopeFactor = static_cast<double>( shadowOffset.y() ) / shadowOffset.x();
         if ( absOffsetX >= absOffsetY ) {
             for ( int x = shadowOffsetX; x <= absOffsetX + shadowOffsetX; ++x )
                 shadowLine.emplace_back( x, static_cast<int>( std::round( x * slopeFactor ) ) );
-        }
-        else {
+        } else {
             for ( int y = shadowOffsetY; y <= absOffsetY + shadowOffsetY; ++y )
                 shadowLine.emplace_back( static_cast<int>( std::round( y / slopeFactor ) ), y );
         }
@@ -212,7 +213,8 @@ void addGradientShadow( QImage & out, const QPoint & outPos, const QImage & in, 
 // background darkening to the left and below a rectangular area (dialog window
 // shadow). Applied to the background snapshot (grabBackdrop), so we darken RGB,
 // like the engine.
-void addGradientShadowForArea( QImage & out, const QPoint & outPos, const int areaWidth, const int areaHeight, const int shadowOffset )
+void addGradientShadowForArea( QImage & out, const QPoint & outPos, const int areaWidth, const int areaHeight,
+                               const int shadowOffset )
 {
     if ( out.isNull() || outPos.x() < 0 || outPos.y() < 0 || shadowOffset < 1 )
         return;
@@ -256,16 +258,12 @@ void addGradientShadowForArea( QImage & out, const QPoint & outPos, const int ar
 }
 
 GameButton::GameButton( const QPixmap & released, const QPixmap & pressed, QWidget * parent )
-    : QWidget( parent )
-    , _released( released )
-    , _pressed( pressed.isNull() ? released : pressed )
+    : QWidget( parent ), _released( released ), _pressed( pressed.isNull() ? released : pressed )
 {
     setFixedSize( _released.size() );
 }
 
-GameButton::GameButton( const QPixmap & released, QWidget * parent )
-    : GameButton( released, released, parent )
-{}
+GameButton::GameButton( const QPixmap & released, QWidget * parent ) : GameButton( released, released, parent ) {}
 
 void GameButton::drawShadow( QImage & out ) const
 {
@@ -286,7 +284,8 @@ void GameButton::paintEvent( QPaintEvent * )
             for ( int x = 0; x < img.width(); ++x ) {
                 const QColor c = img.pixelColor( x, y );
                 if ( c.alpha() != 0 )
-                    img.setPixelColor( x, y, QColor( c.red() * 2 / 3, c.green() * 2 / 3, c.blue() * 2 / 3, c.alpha() ) );
+                    img.setPixelColor( x, y,
+                                       QColor( c.red() * 2 / 3, c.green() * 2 / 3, c.blue() * 2 / 3, c.alpha() ) );
             }
         }
         pm = QPixmap::fromImage( img );
@@ -345,7 +344,8 @@ struct IndexedImage {
 };
 
 // Port of fheroes2::Copy: copies both the color and the transform (no blending).
-void copyIcnPart( const IcnSprite & src, int inX, int inY, IndexedImage & out, int outX, int outY, int width, int height )
+void copyIcnPart( const IcnSprite & src, int inX, int inY, IndexedImage & out, int outX, int outY, int width,
+                  int height )
 {
     if ( src.idx.isNull() || src.tf.isNull() )
         return;
@@ -410,15 +410,19 @@ IndexedImage resizeButton( const IcnSprite & original, int buttonWidth, int butt
         const int secondHalfWidth = buttonWidth - buttonWidth / 2;
 
         copyIcnPart( original, 0, 0, out, 0, 0, buttonWidth / 2, buttonHeight / 2 );
-        copyIcnPart( original, 0, originalHeight - secondHalfHeight, out, 0, buttonHeight - secondHalfHeight, secondHalfWidth, secondHalfHeight );
-        copyIcnPart( original, originalWidth - secondHalfWidth, 0, out, buttonWidth - secondHalfWidth, 0, secondHalfWidth, secondHalfHeight );
-        copyIcnPart( original, originalWidth - secondHalfWidth, originalHeight - secondHalfHeight, out, buttonWidth - secondHalfWidth,
-                     buttonHeight - secondHalfHeight, secondHalfWidth, secondHalfHeight );
+        copyIcnPart( original, 0, originalHeight - secondHalfHeight, out, 0, buttonHeight - secondHalfHeight,
+                     secondHalfWidth, secondHalfHeight );
+        copyIcnPart( original, originalWidth - secondHalfWidth, 0, out, buttonWidth - secondHalfWidth, 0,
+                     secondHalfWidth, secondHalfHeight );
+        copyIcnPart( original, originalWidth - secondHalfWidth, originalHeight - secondHalfHeight, out,
+                     buttonWidth - secondHalfWidth, buttonHeight - secondHalfHeight, secondHalfWidth,
+                     secondHalfHeight );
         return out;
     }
 
     // The remaining cases never occur in the editor: just copy what is there.
-    copyIcnPart( original, 0, 0, out, 0, 0, std::min( buttonWidth, originalWidth ), std::min( buttonHeight, originalHeight ) );
+    copyIcnPart( original, 0, 0, out, 0, 0, std::min( buttonWidth, originalWidth ),
+                 std::min( buttonHeight, originalHeight ) );
     return out;
 }
 
@@ -531,14 +535,18 @@ QImage indexedToImage( const IndexedImage & in, const Assets & assets )
 // Palette swap tables that turn GOOD-theme graphics into the EVIL (dark)
 // theme. Port of PAL::GetPalette from the engine's pal.cpp.
 const uint8_t kGoodToEvilButtonPalette[256] = {
-    0,   1,   2,   3,   4,   5,   6,   7,   8,   9,   10,  11,  12,  13,  14,  15,  16,  17,  18,  19,  20,  21,  22,  23,  24,  25,  26,  27,  28,  29,  30,  31,
-    32,  33,  34,  35,  36,  14,  15,  16,  17,  17,  18,  19,  22,  21,  22,  23,  24,  25,  26,  26,  27,  28,  29,  30,  31,  32,  58,  59,  60,  35,  35,  63,
-    64,  65,  66,  67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  85,  86,  87,  88,  89,  90,  91,  92,  93,  94,  95,
-    96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,
-    31,  129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159,
-    160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191,
-    192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 31,  214, 215, 216, 217, 218, 219, 220, 221, 222, 223,
-    224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255,
+    0,   1,   2,   3,   4,   5,   6,   7,   8,   9,   10,  11,  12,  13,  14,  15,  16,  17,  18,  19,  20,  21,
+    22,  23,  24,  25,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  14,  15,  16,  17,  17,  18,  19,
+    22,  21,  22,  23,  24,  25,  26,  26,  27,  28,  29,  30,  31,  32,  58,  59,  60,  35,  35,  63,  64,  65,
+    66,  67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  85,  86,  87,
+    88,  89,  90,  91,  92,  93,  94,  95,  96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 108, 109,
+    110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 31,  129, 130, 131,
+    132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153,
+    154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175,
+    176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197,
+    198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 31,  214, 215, 216, 217, 218, 219,
+    220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241,
+    242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255,
 };
 
 // Applies a palette swap table to an indexed sprite (in place).
@@ -551,22 +559,18 @@ void applyPaletteRemap( IndexedImage & img, const uint8_t table[256] )
 // PAL::GetPalette(PaletteType::DARKENING) from the engine's pal.cpp: maps a
 // color to its darker variant. Used for the pressed toolbar buttons.
 const uint8_t kDarkeningPalette[256] = {
-    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  16,  17,  18,  19,  20,  21,
-    22,  23,  24,  25,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  36,
-    36,  36,  36,  36,  36,  43,  44,  45,  46,  47,  48,  49,  50,  51,  52,  53,
-    54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  62,  62,  62,  62,  68,
-    69,  70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,
-    84,  84,  84,  84,  84,  91,  92,  93,  94,  95,  96,  97,  98,  99, 100, 101,
-    102, 103, 104, 105, 106, 107, 107, 107, 107, 107, 107, 107, 114, 115, 116, 117,
-    118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 130, 130,
-    130, 130, 130, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148,
-    149, 150, 151, 151, 151, 151, 151, 151, 158, 159, 160, 161, 162, 163, 164, 165,
-    166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 174, 174, 174, 174, 180,
-    181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196,
-    197, 197, 197, 197, 197, 197, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211,
-    212, 213, 213, 213, 213, 213, 214, 215, 216, 217, 218, 219, 220, 221, 225, 226,
-    227, 228, 229, 230, 230, 230, 230,  73,  75,  77,  79,  81,  76,  78,  74,  76,
-    78,  80, 244, 245, 245, 245,  73,  75,  77,  81, 250, 251, 252, 253,   0,   0,
+    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   16,  17,  18,  19,  20,  21,  22,  23,  24,  25,  26,  27,
+    28,  29,  30,  31,  32,  33,  34,  35,  36,  36,  36,  36,  36,  36,  36,  43,  44,  45,  46,  47,  48,  49,
+    50,  51,  52,  53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  62,  62,  62,  62,  62,  62,  68,  69,  70,
+    71,  72,  73,  74,  75,  76,  77,  78,  79,  80,  81,  82,  83,  84,  84,  84,  84,  84,  84,  91,  92,  93,
+    94,  95,  96,  97,  98,  99,  100, 101, 102, 103, 104, 105, 106, 107, 107, 107, 107, 107, 107, 107, 114, 115,
+    116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 130, 130, 130, 130, 130, 130, 136,
+    137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 151, 151, 151, 151, 151, 158, 159,
+    160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 174, 174, 174, 174, 174, 174, 180,
+    181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 197, 197, 197, 197, 197,
+    202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 213, 213, 213, 213, 214, 215, 216, 217, 218, 219,
+    220, 221, 225, 226, 227, 228, 229, 230, 230, 230, 230, 73,  75,  77,  79,  81,  76,  78,  74,  76,  78,  80,
+    244, 245, 245, 245, 73,  75,  77,  81,  250, 251, 252, 253, 0,   0,
 };
 
 // Builds an IndexedImage (palette indexes + transform) from a decoded ICN sprite.
@@ -589,9 +593,10 @@ IndexedImage indexedFromIcn( const IcnSprite & sprite )
 
 } // namespace
 
-GameButton * makeGameTextButton( const Assets & assets, const GameFont & font, const QString & text, QWidget * parent, int fixedWidth, bool evilTheme )
+GameButton * makeGameTextButton( const Assets & assets, const GameFont & font, const QString & text, QWidget * parent,
+                                 int fixedWidth, bool evilTheme )
 {
-    (void)font; // the button font is a custom one (buttonfont.h), not FONT.ICN
+    ( void )font; // the button font is a custom one (buttonfont.h), not FONT.ICN
 
     // Port of getTextAdaptedSprite (ui_button.cpp:840) for ICN::EMPTY_GOOD_BUTTON:
     // textAreaBorders {8,2}, minimumTextArea {86,15}, maximumTextArea {200,50},
@@ -624,8 +629,7 @@ GameButton * makeGameTextButton( const Assets & assets, const GameFont & font, c
         applyPaletteRemap( released, kGoodToEvilButtonPalette );
         pressed = released;
         applyPaletteRemap( pressed, kDarkeningPalette );
-    }
-    else {
+    } else {
         pressed = resizeButton( framePress, w, h );
         makeTransparentBackground( released, pressed, stone );
     }
@@ -637,7 +641,8 @@ GameButton * makeGameTextButton( const Assets & assets, const GameFont & font, c
     drawButtonText( released.image.data(), released.width, released.height, 6 + 1 + textX, 4 + textY, ascii, false );
     drawButtonText( pressed.image.data(), pressed.width, pressed.height, 5 + 1 + textX, 5 + textY, ascii, true );
 
-    return new GameButton( QPixmap::fromImage( indexedToImage( released, assets ) ), QPixmap::fromImage( indexedToImage( pressed, assets ) ), parent );
+    return new GameButton( QPixmap::fromImage( indexedToImage( released, assets ) ),
+                           QPixmap::fromImage( indexedToImage( pressed, assets ) ), parent );
 }
 
 QPixmap evilThemePixmap( const Assets & assets, const std::string & icnName, int index, double scale )
@@ -656,8 +661,7 @@ QPixmap evilThemePixmap( const Assets & assets, const std::string & icnName, int
 // --- GameWindow ---
 
 GameWindow::GameWindow( const Assets * assets, const QSize & activeSize, QWidget * parent )
-    : QWidget( nullptr )
-    , _assets( assets )
+    : QWidget( nullptr ), _assets( assets )
 {
     // The overlay lives on top of the editor's main window (not a separate macOS window).
     QWidget * top = parent ? parent->window() : nullptr;
@@ -717,8 +721,7 @@ QImage GameWindow::makeBuffer() const
         QPainter dim( &buf );
         dim.fillRect( buf.rect(), QColor( 0, 0, 0, 120 ) );
         dim.end();
-    }
-    else {
+    } else {
         buf.fill( QColor( 0, 0, 0, 120 ) );
     }
     return buf;
@@ -789,16 +792,20 @@ QPixmap makeStandardFrame( const Assets * assets, const QSize & activeSize, bool
 
         // Top and bottom bands from the usable area of SURDRBKG (no black shadow).
         if ( w > 0 ) {
-            const QPixmap top = horizontal.copy( bw, 0, hwUsable - bw, bw ).scaled( w, bw, Qt::IgnoreAspectRatio, Qt::FastTransformation );
-            const QPixmap bottom = horizontal.copy( bw, hh - bw * 2, hwUsable - bw, bw ).scaled( w, bw, Qt::IgnoreAspectRatio, Qt::FastTransformation );
+            const QPixmap top = horizontal.copy( bw, 0, hwUsable - bw, bw )
+                                    .scaled( w, bw, Qt::IgnoreAspectRatio, Qt::FastTransformation );
+            const QPixmap bottom = horizontal.copy( bw, hh - bw * 2, hwUsable - bw, bw )
+                                       .scaled( w, bw, Qt::IgnoreAspectRatio, Qt::FastTransformation );
             p.drawPixmap( bw, 0, top );
             p.drawPixmap( bw, bw + h, bottom );
         }
 
         // Left and right bands from the usable area of WINLOSE.
         if ( h > 0 ) {
-            const QPixmap left = vertical.copy( 0, bw, bw, vhUsable - bw * 2 ).scaled( bw, h, Qt::IgnoreAspectRatio, Qt::FastTransformation );
-            const QPixmap right = vertical.copy( vw - bw, bw, bw, vhUsable - bw * 2 ).scaled( bw, h, Qt::IgnoreAspectRatio, Qt::FastTransformation );
+            const QPixmap left = vertical.copy( 0, bw, bw, vhUsable - bw * 2 )
+                                     .scaled( bw, h, Qt::IgnoreAspectRatio, Qt::FastTransformation );
+            const QPixmap right = vertical.copy( vw - bw, bw, bw, vhUsable - bw * 2 )
+                                      .scaled( bw, h, Qt::IgnoreAspectRatio, Qt::FastTransformation );
             p.drawPixmap( 0, bw, left );
             p.drawPixmap( bw + w, bw, right );
         }
@@ -807,10 +814,7 @@ QPixmap makeStandardFrame( const Assets * assets, const QSize & activeSize, bool
     return framePm;
 }
 
-void GameWindow::buildFrame( const QSize & activeSize )
-{
-    _background = makeStandardFrame( _assets, activeSize );
-}
+void GameWindow::buildFrame( const QSize & activeSize ) { _background = makeStandardFrame( _assets, activeSize ); }
 
 void GameWindow::paintEvent( QPaintEvent * )
 {
@@ -848,8 +852,7 @@ constexpr int SLIDER_PART_HEIGHT = 8; // startSliderArea/middleSliderArea: {0,0,
 
 } // namespace
 
-GameScrollBar::GameScrollBar( const Assets * assets, QWidget * parent )
-    : QWidget( parent )
+GameScrollBar::GameScrollBar( const Assets * assets, QWidget * parent ) : QWidget( parent )
 {
     _up[0] = assets->icnPixmap( ICN_SCROLL, 0 );
     _up[1] = assets->icnPixmap( ICN_SCROLL, 1 );
@@ -1011,7 +1014,8 @@ void GameScrollBar::paintEvent( QPaintEvent * )
     const QRect sr = sliderRect();
     if ( !sr.isEmpty() ) {
         const QPixmap & slider = sliderPixmap();
-        p.drawPixmap( QRect( sr.topLeft(), QSize( slider.width(), sr.height() ) ), slider, QRect( 0, 0, slider.width(), sr.height() ) );
+        p.drawPixmap( QRect( sr.topLeft(), QSize( slider.width(), sr.height() ) ), slider,
+                      QRect( 0, 0, slider.width(), sr.height() ) );
     }
 
     // Arrow buttons: (1,1) and (1, h−15) (dialog_selectitems.cpp:937-938).
@@ -1082,8 +1086,7 @@ void GameScrollBar::mousePressEvent( QMouseEvent * event )
         _draggingSlider = true;
         moveToPos( pos.y() );
         break;
-    default:
-        break;
+    default: break;
     }
 }
 

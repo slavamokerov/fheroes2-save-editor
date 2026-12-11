@@ -7,8 +7,8 @@
 #include <utility>
 #include <vector>
 
-#include <QImage>
 #include <QColor>
+#include <QImage>
 
 namespace fh2 {
 
@@ -29,9 +29,8 @@ struct IcnSprite {
 
 // AGG container: concatenation of files with a (hash, offset, size) table and
 // 8.3 names at the end (format described in FH2_SAVE_FORMAT.md, § "Resources").
-class AggContainer
-{
-public:
+class AggContainer {
+  public:
     bool open( const std::string & path );
     // Opens an AGG from an in-memory buffer (the WASM/web path — a file picked
     // by the user is read into memory and passed here).
@@ -40,7 +39,7 @@ public:
     // Contents of a file from AGG or an empty vector if the file is missing.
     std::vector<uint8_t> read( const std::string & name ) const;
 
-private:
+  private:
     bool parseIndex();
     std::map<std::string, std::pair<uint32_t, uint32_t>, std::less<>> _files; // name → (offset, size)
     std::vector<uint8_t> _data;
