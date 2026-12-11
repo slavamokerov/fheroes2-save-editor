@@ -124,4 +124,9 @@ jobs:
       - name: Build
         run: cmake --build build-fuzz
       - name: Fuzz
-        run: ./build-fuzz/fuzz_savefile -max_total_time=120 tests/fixtures
+        env:
+          # Per-execution allocations pile up in ASan's quarantine and trip
+          # the default RSS limit; keep the quarantine small and the limit
+          # generous.
+          ASAN_OPTIONS: quarantine_size_mb=64
+        run: ./build-fuzz/fuzz_savefile -max_total_time=120 -rss_limit_mb=3072 tests/fixtures
