@@ -29,8 +29,11 @@ moc_*.cpp
 *.zip
 
 # Developer-local test suite (kept locally, not published: tests run against
-# the developer's own save files)
+# the developer's own save files). tests/fixtures/ is the exception: minimal
+# converted saves that make the tests real in CI.
 tests/
+!tests/
+!tests/fixtures/
 
 # Web build output (built by CI / web/build.sh)
 web/deploy/

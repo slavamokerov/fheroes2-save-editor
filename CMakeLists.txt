@@ -5,6 +5,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_compile_definitions(QT_NO_KEYWORDS)
 
+# clangd / clang-tidy / Qt Creator read the compilation database.
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
@@ -61,6 +64,9 @@ set(FH2RESOURCES_HEADERS
 add_library(fh2core STATIC ${FH2CORE_SOURCES})
 target_include_directories(fh2core PUBLIC src)
 target_link_libraries(fh2core PUBLIC zlibstatic)
+if(NOT MSVC)
+    target_compile_options(fh2core PRIVATE -Wall -Wextra)
+endif()
 
 # Resource library (Qt6::Gui) — shared by the application and external consumers.
 add_library(fh2resources STATIC ${FH2RESOURCES_SOURCES})
@@ -137,6 +143,17 @@ elseif(WIN32)
         COMMENT "Copying editor translations next to the executable")
 endif()
 
+# libFuzzer harness for the save parser (tests/fuzz_savefile.cpp). Built with
+# clang:
+#   cmake -S . -B build-fuzz -G Ninja -DFH2_FUZZ=ON \
+#       -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+#       -DCMAKE_CXX_FLAGS="-fsanitize=fuzzer,address -fno-omit-frame-pointer"
+option(FH2_FUZZ "Build the libFuzzer harness" OFF)
+if(FH2_FUZZ)
+    add_executable(fuzz_savefile tests/fuzz_savefile.cpp)
+    target_link_libraries(fuzz_savefile PRIVATE fh2core)
+endif()
+
 # Core tests on real saves (run: FH2_SAVE_DIR=<saves folder> ctest --test-dir build).
 # The tests/ folder is developer-local (kept out of the repository) — it only
 # gets wired into the build when it exists.
@@ -145,5 +162,13 @@ if(BUILD_TESTING AND EXISTS "${CMAKE_SOURCE_DIR}/tests/core_test.cpp")
     add_executable(core_test tests/core_test.cpp)
     target_link_libraries(core_test PRIVATE fh2core)
     target_include_directories(core_test PRIVATE src)
-    add_test(NAME core_test COMMAND core_test)
+    # Committed minimal fixtures (converted by homm2-to-fheroes2 from its
+    # test saves) make the test real in CI. Local save folders still work:
+    # FH2_SAVE_DIR=<folder> ctest --test-dir build, or run the binary with
+    # a folder argument.
+    if(EXISTS "${CMAKE_SOURCE_DIR}/tests/fixtures")
+        add_test(NAME core_test COMMAND core_test "${CMAKE_SOURCE_DIR}/tests/fixtures")
+    else()
+        add_test(NAME core_test COMMAND core_test)
+    endif()
 endif()
