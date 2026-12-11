@@ -146,12 +146,16 @@ endif()
 # libFuzzer harness for the save parser (tests/fuzz_savefile.cpp). Built with
 # clang:
 #   cmake -S . -B build-fuzz -G Ninja -DFH2_FUZZ=ON \
-#       -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
-#       -DCMAKE_CXX_FLAGS="-fsanitize=fuzzer,address -fno-omit-frame-pointer"
+#       -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+# The fuzzer/address flags live on the target, not in CMAKE_CXX_FLAGS:
+# libFuzzer provides its own main(), so global flags break CMake's
+# compiler-check test program ("multiple definition of main").
 option(FH2_FUZZ "Build the libFuzzer harness" OFF)
 if(FH2_FUZZ)
     add_executable(fuzz_savefile tests/fuzz_savefile.cpp)
     target_link_libraries(fuzz_savefile PRIVATE fh2core)
+    target_compile_options(fuzz_savefile PRIVATE -fsanitize=fuzzer,address -fno-omit-frame-pointer)
+    target_link_options(fuzz_savefile PRIVATE -fsanitize=fuzzer,address)
 endif()
 
 # Core tests on real saves (run: FH2_SAVE_DIR=<saves folder> ctest --test-dir build).

@@ -104,8 +104,6 @@ jobs:
         run: >
           cmake -S . -B build-fuzz -G Ninja -DFH2_FUZZ=ON
           -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
-          -DCMAKE_CXX_FLAGS="-fsanitize=fuzzer,address -fno-omit-frame-pointer"
-          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=fuzzer,address"
       - name: Build
         run: cmake --build build-fuzz
       - name: Fuzz
