@@ -1,0 +1,13 @@
+# Typo exceptions, each with a reason. The gate must fail on any new typo:
+# verify with `printf 'fn teh() {}\n' > zz.cpp && typos zz.cpp` (exits non-zero).
+
+[files]
+extend-exclude = [
+    "files/lang/**", # UI translations: non-English strings by design
+]
+
+[default.extend-words]
+sav = "sav" # fheroes2 save file extension (.sav / .savc), referenced everywhere
+
+[default.extend-identifiers]
+SENT_DIPL_BA = "SENT_DIPL_BA" # sentence type constant ("basic" diplomacy)

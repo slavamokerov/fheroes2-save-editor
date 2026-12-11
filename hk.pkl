@@ -1,0 +1,64 @@
+amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+
+// Fast checks for the commit hook; `check` and pre-push run everything.
+local fast = new Mapping<String, Step> {
+  ["clang-format"] {
+    glob = List("**/*.{cpp,h,hpp,cc,cxx,inc}")
+    check = "clang-format --dry-run --Werror {{files}}"
+    fix = "clang-format -i {{files}}"
+  }
+  ["typos"] = Builtins.typos
+}
+
+local all = (fast) {
+  // Whole-project configure + build + tests. Idempotent: the configure step
+  // regenerates compile_commands.json too, which the clang-tidy step reads.
+  // exclusive: it writes the build/ directory, so it must not race other
+  // steps that run cmake (clang-tidy depends on it).
+  ["build-test"] {
+    glob = List("**/*.{cpp,h,hpp,cc,cxx,inc}", "CMakeLists.txt", "**/CMakeLists.txt")
+    check = "bash scripts/check-build-test.sh"
+    exclusive = true
+  }
+  // Static analysis on the changed files only (needs the compile database).
+  // web/ is built by em++ against Emscripten headers, which the native
+  // compile database does not know — excluded.
+  ["clang-tidy"] {
+    glob = List("**/*.{cpp,h,hpp,cc,cxx}")
+    exclude = List("web/**")
+    check = "bash scripts/check-clang-tidy.sh {{files}}"
+    depends = "build-test"
+  }
+  // The Pages workflow builds web/ with em++; a push that breaks it ships a
+  // broken site. Local emsdk required (see scripts/check-web-build.sh).
+  ["web-build"] {
+    glob = List("**/*.{cpp,h,hpp,cc,cxx,inc}", "web/**", "CMakeLists.txt", "**/CMakeLists.txt")
+    check = "bash scripts/check-web-build.sh"
+    exclusive = true
+    depends = "build-test"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = fast
+  }
+  ["pre-push"] {
+    steps = all
+  }
+  ["check"] {
+    steps = all
+  }
+  ["fix"] {
+    fix = true
+    steps = all
+  }
+  ["commit-msg"] {
+    steps {
+      ["conventional-commit"] = Builtins.check_conventional_commit
+    }
+  }
+}

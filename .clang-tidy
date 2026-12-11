@@ -1,0 +1,14 @@
+# Static-analysis checkset for the pre-push clang-tidy step. Deliberately
+# narrow and high-signal for bit-level serialization code: the checks that
+# caught real bugs here (signed operands in bitmasks, accidental copies).
+# Broadened only with a reason and a proven finding.
+Checks: "-*,bugprone-signed-bitwise,bugprone-sizeof-expression,bugprone-integer-division,bugprone-assert-side-effect,performance-unnecessary-copy-initialization,performance-unnecessary-value-param,performance-for-range-copy,performance-move-const-arg"
+WarningsAsErrors: "bugprone-*,performance-*"
+CheckOptions:
+  # Positive literals as operands (e.g. the amount in `v >> 24`) are not the
+  # bug class this check guards against; keep the variable-variable cases.
+  bugprone-signed-bitwise.IgnorePositiveIntegerLiterals: true
+
+# Diagnostics from vendored headers surface through their includers;
+# vendor code is checked in its origin repo.
+HeaderFilterRegex: '^((?!vendor/).)*$'

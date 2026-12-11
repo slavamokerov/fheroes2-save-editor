@@ -1,0 +1,23 @@
+# Toolchain for developer machines and CI (via jdx/mise-action). `mise install`
+# provisions everything; `mise run check` runs every check — the same set CI runs.
+
+[tools]
+python = "3.14"                     # runtime for the pypi-backend tools
+"pypi:clang-format" = "23.1.5"
+"pypi:clang-tidy" = "23.1.6"
+"aqua:Kitware/CMake" = "4.5.1"
+"aqua:ninja-build/ninja" = "1.13.2"
+hk = "2.13.0"
+typos = "1.53.0"
+
+[tasks.setup]
+description = "Install dependencies and git hooks"
+run = "hk install --mise"
+
+[tasks.check]
+description = "Run every check (the same set CI will run)"
+run = "hk check --all"
+
+[tasks.fix]
+description = "Apply automatic fixes (formatting)"
+run = "hk fix --all"

@@ -27,17 +27,18 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v4
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
       - name: Install Qt (Linux)
         if: matrix.qt == 'apt'
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev cmake ninja-build
+          sudo apt-get install -y qt6-base-dev ninja-build
 
       - name: Install Qt (macOS)
         if: matrix.qt == 'brew'
-        run: brew install qt cmake ninja
+        run: brew install qt
 
       - name: Install Qt (Windows)
         if: matrix.qt == 'aqt'
@@ -50,16 +51,57 @@ jobs:
         shell: bash
         run: |
           if [ "${{ matrix.qt }}" = "brew" ]; then
-            cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qt)" -DCMAKE_BUILD_TYPE=Release
+            cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH="$(brew --prefix qt)" \
+              -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Werror"
           elif [ "${{ matrix.qt }}" = "aqt" ]; then
-            cmake -S . -B build -DCMAKE_PREFIX_PATH="${{ runner.tool_cache }}/Qt/6.8.2/msvc2022_64" -DCMAKE_BUILD_TYPE=Release
+            cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH="${{ runner.tool_cache }}/Qt/6.8.2/msvc2022_64" \
+              -DCMAKE_BUILD_TYPE=Release
           else
-            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+            cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Werror"
           fi
 
       - name: Build
-        run: cmake --build build --config Release -j 4
+        run: cmake --build build -j 4
 
       - name: Test
-        # Saves are not present in CI — core_test prints SKIP and exits with code 0.
+        # Tests run against the committed minimal fixtures in tests/fixtures.
         run: ctest --test-dir build -C Release --output-on-failure
+
+  sanitize:
+    name: ASan + UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v4
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Install Qt and clang
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev clang
+      - name: Configure
+        run: >
+          cmake -S . -B build-san -G Ninja
+          -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+      - name: Build
+        run: cmake --build build-san
+      - name: Test
+        run: ctest --test-dir build-san --output-on-failure
+
+  fuzz:
+    name: libFuzzer smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v4
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Install clang
+        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Configure
+        run: >
+          cmake -S . -B build-fuzz -G Ninja -DFH2_FUZZ=ON
+          -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+          -DCMAKE_CXX_FLAGS="-fsanitize=fuzzer,address -fno-omit-frame-pointer"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=fuzzer,address"
+      - name: Build
+        run: cmake --build build-fuzz
+      - name: Fuzz
+        run: ./build-fuzz/fuzz_savefile -max_total_time=120 tests/fixtures

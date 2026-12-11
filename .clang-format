@@ -1,0 +1,19 @@
+# Code style for this repository (the same file is used by
+# homm2-to-fheroes2, fheroes2-save-editor and homm2-screenshot — the shared
+# h2core/fh2core sources must format identically everywhere).
+
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+SpacesInParentheses: true
+SpacesInCStyleCastParentheses: true
+PointerAlignment: Middle
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+# Hand-aligned trailing comments in struct definitions stay as written.
+AlignTrailingComments:
+  Kind: Leave
+# The data tables (type_by_icn.inc and friends) use one line per case.
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortCaseExpressionOnASingleLine: true
